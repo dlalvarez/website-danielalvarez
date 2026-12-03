@@ -1,0 +1,116 @@
+---
+import { NAV, SITE } from '../config/site';
+import LangSwitch from './LangSwitch.astro';
+import type { NavId } from '../types';
+
+interface Props {
+  actif?: NavId;
+  path: string;
+  esIndispo?: boolean;
+}
+const { actif, path, esIndispo = false } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand serif" aria-label={`${SITE.name} — accueil`}>{SITE.name}</a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      {NAV.map((n) => (
+        <a href={n.href} class="ul" aria-current={n.id === actif ? 'page' : undefined}>{n.label}</a>
+      ))}
+    </nav>
+    <div class="right">
+      <div class="lang-wrap"><LangSwitch path={path} esIndispo={esIndispo} variant="header" /></div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-mobile" data-menu-open>
+        Menu
+        <span aria-hidden="true" class="burger"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-mobile" class="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="menu-top">
+      <a href="/" class="brand serif">{SITE.name}</a>
+      <button type="button" class="menu-btn" data-menu-close aria-expanded="true">
+        Fermer
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="#161616" fill="none" stroke-width="1.5"></path></svg>
+      </button>
+    </div>
+    <nav aria-label="Menu mobile" class="menu-nav">
+      <ol>
+        {NAV.map((n, i) => (
+          <li style={`--i:${i}`}>
+            <a href={n.href} aria-current={n.id === actif ? 'page' : undefined}>
+              <span class="n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="serif t">{n.label}</span>
+              {n.id === actif && <span class="dot" aria-hidden="true"></span>}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="menu-foot">
+      <LangSwitch path={path} esIndispo={esIndispo} variant="menu" />
+      <div class="row">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <span class="mut">Montréal · <time data-clock>11 h 02</time></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { initClock } from '../scripts/clock';
+  import { initMenu } from '../scripts/menu';
+  initClock();
+  initMenu();
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 20; background: var(--color-paper); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 88px; }
+  .brand { font-size: 28px; line-height: 1; letter-spacing: -0.01em; text-decoration: none; color: var(--color-ink); }
+  .main-nav { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .main-nav a { font-size: 15px; line-height: 1.4; color: var(--color-ink); }
+  .main-nav a[aria-current='page'] {
+    background-size: 100% 1px;
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  }
+  .right { display: flex; align-items: center; gap: 24px; }
+  .menu-btn {
+    height: 44px; padding: 0 4px; align-items: center; gap: 10px; background: none; border: 0;
+    font: 500 14px Inter, sans-serif; color: var(--color-ink); cursor: pointer; display: none;
+  }
+  .burger { display: flex; flex-direction: column; gap: 5px; }
+  .burger span { width: 20px; height: 1.5px; background: var(--color-ink); display: block; }
+
+  .menu { position: fixed; inset: 0; z-index: 50; background: var(--color-paper); display: flex; flex-direction: column; }
+  .menu[hidden] { display: none; }
+  .menu-top { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid var(--color-line); }
+  .menu-top .brand { font-size: 22px; }
+  .menu-top .menu-btn { display: flex; }
+  .menu-nav { flex: 1; padding: 24px 20px 0; overflow-y: auto; }
+  .menu-nav ol { list-style: none; margin: 0; padding: 0; }
+  .menu-nav li { border-bottom: 1px solid var(--color-line); animation: rise .24s both; animation-delay: calc(var(--i) * 40ms); }
+  .menu-nav a { display: flex; align-items: baseline; gap: 16px; padding: 14px 0; text-decoration: none; color: var(--color-ink); }
+  .menu-nav .n { font-size: 12px; color: var(--color-ink-muted); width: 20px; }
+  .menu-nav .t { font-size: 44px; line-height: 1; }
+  .menu-nav a[aria-current='page'] .t { font-style: italic; }
+  .menu-nav .dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); align-self: center; }
+  .menu-foot { padding: 20px; display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--color-line); }
+  .menu-foot .row { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; flex-wrap: wrap; }
+  .menu-foot .row a { text-decoration: underline; text-underline-offset: 4px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 1099px) {
+    .main-nav { display: none; }
+    .bar { gap: 16px; }
+    .site-header :global(.menu-btn[data-menu-open]) { display: inline-flex; }
+  }
+  @media (max-width: 699px) {
+    .bar { height: 64px; border-bottom: 1px solid var(--color-line); }
+    .brand { font-size: 22px; }
+    .lang-wrap { display: none; }
+  }
+  @media (min-width: 1100px) { .menu { display: none !important; } }
+</style>

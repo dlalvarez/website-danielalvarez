@@ -1,0 +1,63 @@
+---
+---
+
+<figure class="proto" data-proto>
+  <div class="stage">
+    <div class="empty" data-empty>
+      <div aria-hidden="true" class="phone"></div>
+      <div class="card">
+        <span class="lbl">Prototype interactif · 12 écrans</span>
+        <span class="serif t">Parcours « premier mois » de l'application Vériane</span>
+        <span class="d">Hébergé par un service externe : le charger peut déposer des témoins. Rien n'est chargé tant que vous ne cliquez pas.</span>
+        <button type="button" class="load" data-load>Cliquer pour charger <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="loaded" data-loaded hidden>
+      <svg viewBox="0 0 220 460" height="88%" role="img" aria-label="Prototype chargé : écran d'accueil de l'application Vériane" style="display:block">
+        <rect width="220" height="460" rx="34" fill="#0A1626"></rect>
+        <rect x="10" y="10" width="200" height="440" rx="26" fill="#F4F6F2"></rect>
+        <text x="28" y="56" fill="#4A5A6E" style="font:400 11px Inter,sans-serif">Bonjour, Léa</text>
+        <text x="28" y="108" fill="#13243A" style="font:600 42px Inter,sans-serif;letter-spacing:-2px">14,2</text>
+        <text x="120" y="108" fill="#13243A" style="font:500 13px Inter,sans-serif">kWh</text>
+        <text x="28" y="128" fill="#4A5A6E" style="font:400 11px Inter,sans-serif">économisés ce mois-ci</text>
+        <rect x="28" y="150" width="164" height="110" rx="12" fill="#FFFFFF"></rect>
+        <polyline points="40,240 64,226 88,232 112,204 136,210 160,186 182,178" fill="none" stroke="#7FD1B9" style="stroke-width:4;stroke-linecap:round;stroke-linejoin:round"></polyline>
+        <rect x="28" y="276" width="164" height="44" rx="10" fill="#FFFFFF"></rect><text x="42" y="303" fill="#13243A" style="font:400 11px Inter,sans-serif">Chauffage</text><text x="180" y="303" fill="#13243A" style="font:600 11px Inter,sans-serif;text-anchor:end">−8 %</text>
+        <rect x="28" y="328" width="164" height="44" rx="10" fill="#FFFFFF"></rect><text x="42" y="355" fill="#13243A" style="font:400 11px Inter,sans-serif">Chauffe-eau</text><text x="180" y="355" fill="#13243A" style="font:600 11px Inter,sans-serif;text-anchor:end">−12 %</text>
+        <rect x="28" y="390" width="164" height="38" rx="19" fill="#13243A"></rect><text x="110" y="414" fill="#F4F6F2" style="font:500 11px Inter,sans-serif;text-anchor:middle">Voir 2 conseils</text>
+      </svg>
+      <div class="meta"><span>Écran 1 / 12</span><a href="#">Plein écran ↗</a></div>
+    </div>
+  </div>
+  <figcaption>État par défaut : « cliquer pour charger » (aucune requête externe avant l'action). Une fois chargé, le prototype remplace l'aperçu au même format.</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-proto]').forEach((root) => {
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const loaded = root.querySelector<HTMLElement>('[data-loaded]')!;
+    root.querySelector('[data-load]')!.addEventListener('click', () => {
+      empty.hidden = true;
+      loaded.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .proto { margin: 0; width: 100%; display: flex; flex-direction: column; gap: 12px; color: var(--color-ink); }
+  .stage { position: relative; aspect-ratio: 16/10; background: var(--color-surface); overflow: hidden; }
+  .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  .empty[hidden], .loaded[hidden] { display: none; }
+  .phone { position: absolute; left: 50%; top: 8%; bottom: 8%; aspect-ratio: 9/19; transform: translateX(-50%); border: 1px dashed var(--color-line-strong); border-radius: 28px; }
+  .card { position: relative; max-width: 380px; background: var(--color-paper); border: 1px solid var(--color-line); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .t { font-size: 28px; line-height: 1.15; }
+  .d { font-size: 14px; line-height: 1.5; color: #55524C; }
+  .load { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 24px; background: var(--color-ink); color: var(--color-paper); border: 0; font: 500 15px Inter, sans-serif; cursor: pointer; }
+  .load:hover { background: var(--color-accent); }
+  .loaded { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #E7E3DA; }
+  .meta { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 16px; align-items: center; font-size: 13px; }
+  .meta span { color: #55524C; }
+  .meta a { text-decoration: underline; text-underline-offset: 4px; }
+  figcaption { font-size: 13px; color: var(--color-ink-muted); }
+  @media (max-width: 699px) { .stage { aspect-ratio: auto; min-height: 420px; } .phone { display: none; } }
+</style>

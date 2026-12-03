@@ -1,32 +1,33 @@
-# Astro Starter Kit: Basics
+# Portafolio de diseño
 
-```sh
-npm create astro@latest -- --template basics
-```
+Sitio web para publicar el portafolio personal de un diseñador de branding, identidad y otros tipos de diseño.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Objetivo
 
-## 🚀 Project Structure
+- Prototipo del portafolio. El contenido es ficticio, solo de ejemplo.
+- Páginas, estructura y dirección visual vienen de diseños elaborados previamente con Claude Design.
+- Sitio multi idioma.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Stack
+
+- [Astro](https://docs.astro.build) 7, TypeScript estricto.
+- [Tailwind CSS](https://tailwindcss.com) v4, integrado con `@tailwindcss/vite`. Estilos globales en `src/styles/global.css`.
+- Node >= 22.23.4.
+
+## Estructura
 
 ```text
 /
 ├── public/
-│   └── favicon.svg
 ├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+│   ├── components
+│   ├── layouts
+│   ├── pages
+│   └── styles
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Más abajo, en "Filesystem a implementar", están las carpetas previstas.
 
 ## 🧞 Commands
 
@@ -41,6 +42,14 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+## Filesystem a implementar
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+src
+- pages ok
+- components ok
+- layouts ok
+- styles ok
+- scripts ok
+- types ok
+- utils ok
+- config ok
