@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Daniel Alvarez — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {"role":"neutral","displayName":"Warm Paper","canonical":"#F7F5F0","tonalRamp":["#161616","#3D3B37","#6B6862","#8C877F","#DDD8CE","#EFECE5","#F4F1EA","#F7F5F0"]},
+      "surface": {"role":"neutral","displayName":"Plate Stone","canonical":"#EFECE5","tonalRamp":["#2E2A26","#4F4B45","#8C877F","#B5B0A6","#DDD8CE","#E6E2D9","#EFECE5","#F7F5F0"]},
+      "ink": {"role":"neutral","displayName":"Specimen Ink","canonical":"#161616","tonalRamp":["#161616","#2E2A26","#3D3B37","#6B6862","#8C877F","#B5B0A6","#DDD8CE","#F7F5F0"]},
+      "ink-muted": {"role":"neutral","displayName":"Margin Gray","canonical":"#6B6862","tonalRamp":["#2E2A26","#3D3B37","#55524C","#6B6862","#8C877F","#A8A39A","#C9C4BA","#DDD8CE"]},
+      "accent": {"role":"primary","displayName":"Slate Proof","canonical":"#2F4858","tonalRamp":["#142029","#1E303B","#2F4858","#4A6272","#6A8190","#8FA1AD","#BCC8D0","#E3E9ED"]},
+      "line": {"role":"neutral","displayName":"Hairline Sand","canonical":"#DDD8CE","tonalRamp":["#6B6862","#8C877F","#B5B0A6","#C9C4BA","#DDD8CE","#E6E2D9","#EFECE5","#F7F5F0"]},
+      "line-strong": {"role":"neutral","displayName":"Strong Rule","canonical":"#8C877F","tonalRamp":["#3D3B37","#55524C","#6B6862","#8C877F","#A8A39A","#C9C4BA","#DDD8CE","#EFECE5"]},
+      "error": {"role":"semantic","displayName":"Proof Red","canonical":"#9B2C1F","tonalRamp":["#3E1410","#5F1C14","#7D241A","#9B2C1F","#B8584C","#D08A80","#E8BDB6","#F6E4E1"]},
+      "success": {"role":"semantic","displayName":"Proof Green","canonical":"#2E5E3E","tonalRamp":["#122619","#1C3B26","#264E32","#2E5E3E","#52806A","#80A38F","#B3C9BC","#E1EBE5"]}
+    },
+    "typographyMeta": {
+      "display": {"displayName":"Display","purpose":"Home hero and page H1; tight, large Instrument Serif."},
+      "headline": {"displayName":"Headline","purpose":"Section H2."},
+      "title": {"displayName":"Title","purpose":"Project names and card titles."},
+      "body": {"displayName":"Body","purpose":"Running text."},
+      "body-small": {"displayName":"Body small","purpose":"Nav, buttons, link rows."},
+      "label": {"displayName":"Label","purpose":"Numbered uppercase section and index markers."}
+    },
+    "shadows": [],
+    "motion": [
+      {"name":"ease-out-quart","value":"cubic-bezier(.25, 1, .5, 1)","purpose":"Card zoom (0.6s), link underline (0.32s)."},
+      {"name":"menu-rise","value":"0.24s both, 40ms stagger","purpose":"Mobile menu row entrance."}
+    ],
+    "breakpoints": [
+      {"name":"tablet","value":"700px"},
+      {"name":"desktop","value":"1100px"}
+    ]
+  },
+  "components": [
+    {
+      "name":"Primary Button","kind":"button","refersTo":"button-primary",
+      "description":"Form submit: ink block, slate on hover.",
+      "html":"<button class=\"ds-btn\">Envoyer le message</button>",
+      "css":".ds-btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 32px;background:#161616;color:#F7F5F0;border:0;border-radius:0;font:500 15px Inter,sans-serif;cursor:pointer;transition:background .16s}.ds-btn:hover{background:#2F4858}.ds-btn:focus-visible{outline:2px solid #2F4858;outline-offset:3px}"
+    },
+    {
+      "name":"Text Input","kind":"input","refersTo":"input",
+      "description":"Square paper field with strong rule border.",
+      "html":"<div class=\"ds-fld\"><label>Nom</label><input type=\"text\" placeholder=\"Votre nom\"></div>",
+      "css":".ds-fld{display:flex;flex-direction:column;gap:8px}.ds-fld label{font:500 14px Inter,sans-serif;color:#161616}.ds-fld input{height:52px;padding:0 16px;font:400 16px Inter,sans-serif;color:#161616;background:#F7F5F0;border:1px solid #8C877F;border-radius:0;outline:none;box-sizing:border-box;width:100%}.ds-fld input:focus{border-color:#2F4858;box-shadow:inset 0 0 0 1px #2F4858}"
+    },
+    {
+      "name":"Nav Link","kind":"nav","refersTo":"label",
+      "description":"Animated 1px underline; current page keeps slate underline.",
+      "html":"<nav class=\"ds-nav\"><a class=\"ds-ul\" href=\"#\">Projets</a><a class=\"ds-ul cur\" href=\"#\">À propos</a></nav>",
+      "css":".ds-nav{display:flex;gap:32px}.ds-ul{font:400 15px/1.4 Inter,sans-serif;color:#161616;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-position:0 100%;background-size:0 1px;background-repeat:no-repeat;transition:background-size .32s cubic-bezier(.25,1,.5,1)}.ds-ul:hover,.ds-ul:focus-visible{background-size:100% 1px}.ds-ul.cur{background-image:linear-gradient(#2F4858,#2F4858);background-size:100% 1px}"
+    },
+    {
+      "name":"Section Label","kind":"chip","refersTo":"label",
+      "description":"Numbered uppercase index marker.",
+      "html":"<p class=\"ds-lbl\">(01) Travail sélectionné</p>",
+      "css":".ds-lbl{margin:0;font:500 12px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B6862}"
+    },
+    {
+      "name":"Project Card","kind":"card","refersTo":"title",
+      "description":"Borderless plate with caption row: index, title, year.",
+      "html":"<article class=\"ds-card\"><div class=\"ds-media\"></div><div class=\"ds-cap\"><span class=\"ds-lbl\">01</span><div><h3>Brûlerie Ombelle</h3><span>Identité visuelle · Packaging</span></div><span>2025</span></div></article>",
+      "css":".ds-card{width:320px}.ds-media{aspect-ratio:4/5;background:#EFECE5}.ds-cap{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding-top:20px;font:400 14px/1.5 Inter,sans-serif;color:#6B6862}.ds-cap h3{margin:0;font:400 32px/1.15 'Instrument Serif',Georgia,serif;color:#161616}.ds-lbl{font:500 12px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}"
+    },
+    {
+      "name":"Status Line","kind":"custom","refersTo":"accent",
+      "description":"Slate dot plus live text for availability and clock.",
+      "html":"<p class=\"ds-st\"><span class=\"ds-dot\"></span>Disponible pour de nouveaux projets</p>",
+      "css":".ds-st{margin:0;display:flex;align-items:center;gap:12px;font:400 15px/1.4 Inter,sans-serif;color:#161616}.ds-dot{width:8px;height:8px;border-radius:50%;background:#2F4858;flex:none}"
+    }
+  ],
+  "narrative": {
+    "northStar":"The Printed Specimen",
+    "overview":"The site reads like a bound identity manual laid open on a table: warm uncoated paper, near-black ink, one slate-blue accent used as a proofreader's mark. The work is the plate; the interface is the caption.",
+    "keyCharacteristics":["Serif for voice, sans for utility; italic serif for emphasis.","Square corners everywhere; circles only for tiny status dots.","Flat and hairline-ruled; no shadows exist in the system.","Numbered, uppercase micro-labels index the content like a manual.","Slate accent marks state, never decoration."],
+    "rules":[
+      {"name":"The One Mark Rule","body":"Slate Proof appears in small doses: an underline, a dot, a ring, a hover. It never fills a section or a large surface.","section":"colors"},
+      {"name":"The Warm Neutral Rule","body":"No pure white or pure black on the page. Paper and ink are both tinted.","section":"colors"},
+      {"name":"The Work Owns Its Color Rule","body":"Saturated color enters only inside case-study artwork. Chrome stays neutral.","section":"colors"},
+      {"name":"The Italic Emphasis Rule","body":"Emphasis inside serif headlines is italic serif, never bold, never color.","section":"typography"},
+      {"name":"The Two-Voices Rule","body":"Serif for statements and names; sans for everything functional.","section":"typography"},
+      {"name":"The Flat-By-Default Rule","body":"Do not add box-shadows, glows or blurs. Separate with a rule or a tone change.","section":"elevation"}
+    ],
+    "dos":["Do keep every radius at 0 except the small status dots.","Do build structure with 1px Hairline Sand rules and the 12-column grid; break symmetry with staggered spans.","Do index content with numbered uppercase Labels.","Do set emphasis in italic Instrument Serif.","Do honor prefers-reduced-motion and keep focus rings visible.","Do use Proof Red and Proof Green only for error and success feedback."],
+    "donts":["Don't add shadows, gradients, glassmorphism or rounded cards.","Don't use Slate Proof for large fills or as a section background.","Don't introduce pure white, pure black or a second accent into the site chrome.","Don't set body copy in Instrument Serif or headlines in Inter.","Don't let the interface compete with the work.","Don't hard-code colors or font sizes inline when a token exists."]
+  }
+}
