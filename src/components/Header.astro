@@ -16,11 +16,12 @@ const { actif, path, esIndispo = false } = Astro.props;
     <a href="/" class="brand serif" aria-label={`${SITE.name} — accueil`}>{SITE.name}</a>
     <nav class="main-nav" aria-label="Navigation principale">
       {NAV.map((n) => (
-        <a href={n.href} class="ul" aria-current={n.id === actif ? 'page' : undefined}>{n.label}</a>
+        <a href={n.href} class:list={['ul', { cta: n.id === 'contact' }]} aria-current={n.id === actif ? 'page' : undefined}>{n.label}</a>
       ))}
     </nav>
     <div class="right">
       <div class="lang-wrap"><LangSwitch path={path} esIndispo={esIndispo} variant="header" /></div>
+      <a href="/contact" class="bar-cta" aria-current={actif === 'contact' ? 'page' : undefined}>Contact</a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-mobile" data-menu-open>
         Menu
         <span aria-hidden="true" class="burger"><span></span><span></span></span>
@@ -72,17 +73,27 @@ const { actif, path, esIndispo = false } = Astro.props;
   .brand { font-size: 28px; line-height: 1; letter-spacing: -0.01em; text-decoration: none; color: var(--color-ink); }
   .main-nav { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
   .main-nav a { font-size: 15px; line-height: 1.4; color: var(--color-ink); }
+  .main-nav a:not([aria-current='page']):hover, .main-nav a:not([aria-current='page']):focus-visible { color: var(--color-ink); }
   .main-nav a[aria-current='page'] {
     background-size: 100% 1px;
     background-image: linear-gradient(var(--color-accent), var(--color-accent));
   }
+  .main-nav a.cta, .bar-cta {
+    padding: 8px 18px; border: 1px solid var(--color-ink); background-image: none; text-decoration: none;
+    font-size: 15px; line-height: 1.4; color: var(--color-ink);
+    transition: background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out);
+  }
+  .main-nav a.cta:hover, .main-nav a.cta:focus-visible, .bar-cta:hover, .bar-cta:focus-visible,
+  .main-nav a.cta[aria-current='page'], .bar-cta[aria-current='page'] { background-color: var(--color-ink); color: var(--color-paper); }
+  .bar-cta { display: none; }
   .right { display: flex; align-items: center; gap: 24px; }
   .menu-btn {
     height: 44px; padding: 0 4px; align-items: center; gap: 10px; background: none; border: 0;
     font: 500 14px Inter, sans-serif; color: var(--color-ink); cursor: pointer; display: none;
   }
   .burger { display: flex; flex-direction: column; gap: 5px; }
-  .burger span { width: 20px; height: 1.5px; background: var(--color-ink); display: block; }
+  .burger span { width: 20px; height: 1.5px; background: var(--color-ink); display: block; transition: transform var(--t-base) var(--ease-out); transform-origin: left center; }
+  .menu-btn:hover .burger span:last-child { transform: scaleX(.6); }
 
   .menu { position: fixed; inset: 0; z-index: 50; background: var(--color-paper); display: flex; flex-direction: column; }
   .menu[hidden] { display: none; }
@@ -93,6 +104,7 @@ const { actif, path, esIndispo = false } = Astro.props;
   .menu-nav ol { list-style: none; margin: 0; padding: 0; }
   .menu-nav li { border-bottom: 1px solid var(--color-line); animation: rise .24s both; animation-delay: calc(var(--i) * 40ms); }
   .menu-nav a { display: flex; align-items: baseline; gap: 16px; padding: 14px 0; text-decoration: none; color: var(--color-ink); }
+  .menu-nav a:active .t { font-style: italic; }
   .menu-nav .n { font-size: 12px; color: var(--color-ink-muted); width: 20px; }
   .menu-nav .t { font-size: 44px; line-height: 1; }
   .menu-nav a[aria-current='page'] .t { font-style: italic; }
@@ -104,6 +116,8 @@ const { actif, path, esIndispo = false } = Astro.props;
 
   @media (max-width: 1099px) {
     .main-nav { display: none; }
+    .bar-cta { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; box-sizing: border-box; }
+    .right { gap: 16px; }
     .bar { gap: 16px; }
     .site-header :global(.menu-btn[data-menu-open]) { display: inline-flex; }
   }

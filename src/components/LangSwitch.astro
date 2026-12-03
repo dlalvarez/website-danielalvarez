@@ -32,7 +32,7 @@ const links = getLocaleLinks(path).map((l) => ({
 
 <style>
   .lang { display: flex; align-items: center; }
-  .lang a, .lang .off { text-decoration: none; color: var(--color-ink-muted); }
+  .lang a, .lang .off { text-decoration: none; color: var(--color-ink-muted); transition: color var(--t-fast) var(--ease-out); }
   .lang a:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 5px; }
   .lang .cur { color: var(--color-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--color-accent); }
   .lang .off { color: #A8A39A; text-decoration: line-through; }

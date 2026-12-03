@@ -58,7 +58,7 @@ import { GALLERY } from '../config/projects';
   .frame-wrap { height: 100%; display: flex; align-items: center; justify-content: center; padding: 32px 0; box-sizing: border-box; min-height: 0; }
   .frame { position: relative; height: 100%; max-width: 100%; overflow: hidden; background: var(--color-surface); }
   .frame[hidden] { display: none; }
-  .nav { justify-self: center; width: 56px; height: 56px; border: 1px solid var(--color-ink); background: transparent; color: var(--color-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .nav { justify-self: center; width: 56px; height: 56px; border: 1px solid var(--color-ink); background: transparent; color: var(--color-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out); }
   .nav:hover { background: var(--color-ink); color: var(--color-paper); }
   .foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; padding: 24px 40px 0; border-top: 1px solid var(--color-line); }
   .cap { display: flex; flex-direction: column; gap: 4px; max-width: 720px; }

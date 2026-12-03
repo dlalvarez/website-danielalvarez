@@ -125,7 +125,9 @@ const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 
   input[type='text'], input[type='email'], select, textarea {
     font: 400 16px Inter, sans-serif; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-line-strong);
     border-radius: 0; box-sizing: border-box; width: 100%; outline: none; appearance: none; -webkit-appearance: none;
+    transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
   }
+  input:hover:not(:focus):not([aria-invalid='true']), select:hover:not(:focus):not([aria-invalid='true']), textarea:hover:not(:focus):not([aria-invalid='true']) { border-color: var(--color-ink); }
   input[type='text'], input[type='email'], select { height: 52px; padding: 0 16px; }
   select { padding-right: 48px; }
   textarea { min-height: 168px; padding: 14px 16px; line-height: 1.55; resize: vertical; }
@@ -135,26 +137,31 @@ const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 
   .chev { position: absolute; right: 16px; top: 50%; margin-top: -4px; pointer-events: none; }
   .msg { font-size: 13px; line-height: 1.4; display: flex; gap: 8px; align-items: flex-start; color: var(--color-error); }
   .msg[hidden] { display: none; }
+  .msg:not([hidden]) { animation: state-in var(--t-base) var(--ease-out); }
   .msg svg { flex: none; margin-top: 1px; }
   .msgrow { display: flex; justify-content: space-between; gap: 16px; }
   .cnt { font-size: 13px; color: var(--color-ink-muted); margin-left: auto; }
   .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; font-weight: 400 !important; line-height: 1.5; cursor: pointer; position: relative; }
   .consent input { position: absolute; opacity: 0; width: 20px; height: 20px; margin: 0; }
-  .consent .box { width: 20px; height: 20px; flex: none; box-sizing: border-box; margin-top: 1px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-line-strong); }
+  .consent .box { width: 20px; height: 20px; flex: none; box-sizing: border-box; margin-top: 1px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-line-strong); transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out); }
+  .consent:hover .box { border-color: var(--color-ink); }
   .consent .box svg { display: none; }
+  .consent .box svg path { stroke-dasharray: 24; }
   .consent input:checked + .box { background: var(--color-ink); border-color: var(--color-ink); }
   .consent input:checked + .box svg { display: block; }
+  .consent input:checked + .box svg path { animation: tick-in .22s var(--ease-out) both; }
   .consent input:focus-visible + .box { outline: 2px solid var(--color-accent); outline-offset: 3px; }
   .consent input[aria-invalid='true'] + .box { border: 2px solid var(--color-error); }
   .consent a { text-decoration: underline; text-underline-offset: 3px; }
   .consent-msg { padding-left: 32px; }
   .errbox { border: 1px solid var(--color-error); padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; }
   .errbox[hidden] { display: none; }
+  .errbox:not([hidden]) { animation: state-in var(--t-base) var(--ease-out); }
   .errtitle { margin: 0; font-size: 15px; font-weight: 500; color: var(--color-error); }
   .errbox ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
   .errbox :global(a) { color: var(--color-error); }
   .actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding-top: 8px; }
-  .send { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 32px; background: var(--color-ink); color: var(--color-paper); border: 0; font: 500 15px Inter, sans-serif; cursor: pointer; }
+  .send { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 32px; background: var(--color-ink); color: var(--color-paper); border: 0; font: 500 15px Inter, sans-serif; cursor: pointer; transition: background-color var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out); }
   .send[hidden] { display: none; }
   .send:hover { background: var(--color-accent); }
   .spin { width: 14px; height: 14px; border: 1.5px solid var(--color-ink-muted); border-top-color: var(--color-paper); border-radius: 50%; box-sizing: border-box; animation: spin .8s linear infinite; }
@@ -162,6 +169,12 @@ const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 
   .note { font-size: 13px; }
   .success { display: flex; flex-direction: column; gap: 32px; padding-top: 8px; }
   .success[hidden] { display: none; }
+  .success:not([hidden]) > * { animation: state-in .5s var(--ease-out) both; }
+  .success:not([hidden]) > :nth-child(2) { animation-delay: 60ms; }
+  .success:not([hidden]) > :nth-child(3) { animation-delay: 120ms; }
+  .success:not([hidden]) > :nth-child(4) { animation-delay: 180ms; }
+  .success:not([hidden]) > :nth-child(n+5) { animation-delay: 240ms; }
+  .okmark svg path { stroke-dasharray: 32; animation: tick-in .5s .3s var(--ease-out) both; }
   .okmark { width: 64px; height: 64px; border: 1px solid var(--color-success); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
   .success h2 { margin: 0; font-size: 72px; line-height: 1; letter-spacing: -0.02em; }
   .lead { margin: 0; font-size: 19px; line-height: 1.6; max-width: 32em; }
@@ -169,8 +182,10 @@ const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 
   .recap { margin: 0; display: grid; grid-template-columns: 160px 1fr; row-gap: 10px; padding: 24px 0; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); font-size: 15px; }
   .recap dd { margin: 0; }
   .after { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
-  .outline { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 28px; border: 1px solid var(--color-ink); text-decoration: none; font: 500 15px Inter, sans-serif; }
-  .again { background: none; border: 0; padding: 8px 0; font: 400 15px Inter, sans-serif; color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .outline { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 28px; border: 1px solid var(--color-ink); text-decoration: none; font: 500 15px Inter, sans-serif; transition: background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out); }
+  .outline:hover { background: var(--color-ink); color: var(--color-paper); }
+  .again { background: none; border: 0; padding: 8px 0; font: 400 15px Inter, sans-serif; color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; transition: color var(--t-fast); }
+  .again:hover { color: var(--color-accent); }
   @media (max-width: 1099px) {
     .layout { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 20px; }
     .side, .main { grid-column: 1/-1; }
