@@ -1,6 +1,6 @@
 # SPEC 05 — SEO, fuentes autoalojadas y comprobación de tipos
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01, SPEC 02, SPEC 03
 > **Date:** 2026-12-03
 > **Objective:** Dotar al sitio de metadatos SEO y Open Graph por página, sitemap, robots, fuentes autoalojadas y `astro check` sin errores, con una comprobación automática en el build.
@@ -94,22 +94,22 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] `npm run build` termina sin errores y genera `dist/sitemap-index.xml` y `dist/robots.txt`.
-- [ ] `npm run check` (astro check) termina con 0 errores.
-- [ ] `npm run check:seo` termina con código 0.
-- [ ] Con `SITE_URL=https://ejemplo.test`, todas las canónicas y `og:url` empiezan por `https://ejemplo.test`.
-- [ ] Sin `SITE_URL`, el build funciona y usa `http://localhost:4321`.
-- [ ] Cada página HTML de `dist/` tiene `<title>`, `<meta name="description">` y `<link rel="canonical">`.
-- [ ] No hay dos páginas con la misma descripción.
-- [ ] Cada descripción tiene entre 70 y 160 caracteres.
-- [ ] Cada página tiene `og:title`, `og:description`, `og:type`, `og:url`, `og:image` y `twitter:card`.
-- [ ] `og:image` apunta a una URL absoluta y `public/og-default.png` mide 1200×630.
-- [ ] `404.html`, `/galerie/` y `/projets/veriane/prototype/` llevan `noindex` y no aparecen en el sitemap.
-- [ ] `dist/robots.txt` contiene la línea `Sitemap:` con la URL absoluta del sitemap.
-- [ ] La home contiene JSON-LD de tipo `Person` y los artículos del Journal de tipo `Article`, ambos con JSON válido.
-- [ ] `grep -rn 'googleapis\|gstatic' dist` no devuelve resultados.
-- [ ] El texto se renderiza con Instrument Serif e Inter servidas desde `dist/_astro/`.
-- [ ] `.env.example` existe y documenta `SITE_URL`.
+- [x] `npm run build` termina sin errores y genera `dist/sitemap-index.xml` y `dist/robots.txt`.
+- [x] `npm run check` (astro check) termina con 0 errores.
+- [x] `npm run check:seo` termina con código 0.
+- [x] Con `SITE_URL=https://ejemplo.test`, todas las canónicas y `og:url` empiezan por `https://ejemplo.test`.
+- [x] Sin `SITE_URL`, el build funciona y usa `http://localhost:4321`.
+- [x] Cada página HTML de `dist/` tiene `<title>`, `<meta name="description">` y `<link rel="canonical">`.
+- [x] No hay dos páginas con la misma descripción.
+- [x] Cada descripción tiene entre 70 y 160 caracteres.
+- [x] Cada página tiene `og:title`, `og:description`, `og:type`, `og:url`, `og:image` y `twitter:card`.
+- [x] `og:image` apunta a una URL absoluta y `public/og-default.png` mide 1200×630.
+- [x] `404.html`, `/galerie/` y `/projets/veriane/prototype/` llevan `noindex` y no aparecen en el sitemap.
+- [x] `dist/robots.txt` contiene la línea `Sitemap:` con la URL absoluta del sitemap.
+- [x] La home contiene JSON-LD de tipo `Person` y los artículos del Journal de tipo `Article`, ambos con JSON válido.
+- [x] `grep -rn 'googleapis\|gstatic' dist` no devuelve resultados.
+- [x] El texto se renderiza con Instrument Serif e Inter servidas desde `dist/_astro/`.
+- [x] `.env.example` existe y documenta `SITE_URL`.
 
 ## Decisions
 
