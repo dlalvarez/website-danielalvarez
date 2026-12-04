@@ -21,6 +21,7 @@ import TiltGrid from './nuit-oblique/TiltGrid.astro';
 import CoverSystem from './basse-ville/CoverSystem.astro';
 import RangeLineup from './sorbier/RangeLineup.astro';
 import WayfindingMap from './rivard/WayfindingMap.astro';
+import LogoLockups from './lierre/LogoLockups.astro';
 
 export interface BlockEntry {
   component: AstroComponentFactory;
@@ -49,6 +50,7 @@ export const blockRegistry: Record<BlockType, BlockEntry> = {
   coverSystem: { component: CoverSystem, shell: true },
   rangeLineup: { component: RangeLineup, shell: true },
   wayfindingMap: { component: WayfindingMap, shell: true },
+  logoLockups: { component: LogoLockups, shell: true },
 };
 
 /** Résout l'entrée du registre ; échoue le build en nommant le cas et le bloc si le type est inconnu. */

@@ -1,0 +1,63 @@
+---
+interface Props {
+  lockups: Array<{ name: string; usage: string; minSize: string }>;
+}
+const { lockups } = Astro.props;
+
+// La variante dépend du nom : « compact », « mono », sinon version principale.
+const kind = (name: string) => (/compact/i.test(name) ? 'compact' : /mono/i.test(name) ? 'mono' : 'main');
+const LEAF = 'M0 0 C-18 -8 -24 -28 0 -44 C24 -28 18 -8 0 0Z';
+---
+
+<ul aria-label="Déclinaisons du logotype" class="lockups">
+  {lockups.map((l, i) => {
+    const k = kind(l.name);
+    return (
+      <li>
+        <figure>
+          <div class={`stage ${k}`}>
+            <svg viewBox="0 0 240 120" width="100%" aria-hidden="true" style="display:block;max-width:300px">
+              {k === 'main' && (
+                <g>
+                  <g transform="translate(46 84) scale(1.35)"><path d={LEAF} fill="#3E5B3F"></path><line x1="0" y1="0" x2="0" y2="14" stroke="#3E5B3F" style="stroke-width:2.5;stroke-linecap:round"></line></g>
+                  <text x="86" y="66" fill="#3E5B3F" style="font:600 26px Inter,sans-serif;letter-spacing:6px">LIERRE</text>
+                  <text x="87" y="86" fill="#6B6862" style="font:500 8px Inter,sans-serif;letter-spacing:3px">COOP HABITAT</text>
+                </g>
+              )}
+              {k === 'compact' && (
+                <g>
+                  <circle cx="120" cy="60" r="46" fill="none" stroke="#EDE6D8" style="stroke-width:2.5"></circle>
+                  <g transform="translate(120 84) scale(1.6)"><path d={LEAF} fill="#EDE6D8"></path><line x1="0" y1="0" x2="0" y2="10" stroke="#EDE6D8" style="stroke-width:2.5;stroke-linecap:round"></line></g>
+                </g>
+              )}
+              {k === 'mono' && (
+                <g>
+                  <g transform="translate(46 84) scale(1.35)"><path d={LEAF} fill="#161616"></path><line x1="0" y1="0" x2="0" y2="14" stroke="#161616" style="stroke-width:2.5;stroke-linecap:round"></line></g>
+                  <text x="86" y="66" fill="#161616" style="font:600 26px Inter,sans-serif;letter-spacing:6px">LIERRE</text>
+                  <text x="87" y="86" fill="#161616" style="font:500 8px Inter,sans-serif;letter-spacing:3px">COOP HABITAT</text>
+                </g>
+              )}
+            </svg>
+          </div>
+          <figcaption>
+            <span class="lbl">{String(i + 1).padStart(2, '0')} · Taille minimale {l.minSize}</span>
+            <span class="serif name">{l.name}</span>
+            <span class="usage">{l.usage}</span>
+          </figcaption>
+        </figure>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .lockups { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; }
+  figure { margin: 0; }
+  .stage { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  .main { background: #EDE6D8; }
+  .compact { background: #3E5B3F; }
+  .mono { background: var(--color-paper); border: 1px solid var(--color-line); }
+  figcaption { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; }
+  .name { font-size: 28px; line-height: 1.15; }
+  .usage { font-size: 14px; color: var(--color-ink-muted); line-height: 1.45; }
+</style>
