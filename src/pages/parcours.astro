@@ -1,5 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
+import { GALLERY } from '../config/projects';
+import type { VisualId } from '../types';
+
+/** Lien de la galerie vers la pièce `visual` (index 1-based, calculé depuis GALLERY). */
+const galerie = (visual: VisualId) => {
+  const i = GALLERY.findIndex((g) => g.visual === visual);
+  if (i < 0) throw new Error(`parcours: aucune pièce de galerie pour « ${visual} »`);
+  return `/galerie?i=${i + 1}`;
+};
 import Visuel from '../components/Visuel.astro';
 ---
 
@@ -17,9 +27,9 @@ import Visuel from '../components/Visuel.astro';
 <div><h2>Designer indépendant</h2><span class="mut" style="font-size:15px">Studio Daniel Alvarez</span></div>
 <p>Identités visuelles et direction artistique pour des clients culturels, des commerces de quartier et des jeunes pousses technologiques.</p>
 <div class="gal" aria-label="Galerie — studio">
-<a href="/galerie" aria-label="Agrandir : Brûlerie Ombelle"><Visuel projet="ombelle" /></a>
-<a href="/galerie" aria-label="Agrandir : Vériane"><Visuel projet="veriane" /></a>
-<a href="/galerie" aria-label="Agrandir : Maison Sorbier"><Visuel projet="sorbier" /></a>
+<a href={galerie("ombelle")} aria-label="Agrandir : Brûlerie Ombelle"><Visuel projet="ombelle" /></a>
+<a href={galerie("veriane")} aria-label="Agrandir : Vériane"><Visuel projet="veriane" /></a>
+<a href={galerie("sorbier")} aria-label="Agrandir : Maison Sorbier"><Visuel projet="sorbier" /></a>
 </div>
 </div>
 </li>
@@ -29,9 +39,9 @@ import Visuel from '../components/Visuel.astro';
 <div><h2>Directeur artistique</h2><span class="mut" style="font-size:15px">Atelier Boréal — agence de marque</span></div>
 <p>Direction de onze refontes d'identité pour des clients culturels et institutionnels ; mise en place d'une méthode de systèmes graphiques partagée par six designers.</p>
 <div class="gal" aria-label="Galerie — Atelier Boréal">
-<a href="/galerie" aria-label="Agrandir : Éditions Basse-Ville"><Visuel projet="basseville" /></a>
-<a href="/galerie" aria-label="Agrandir : Nuit Oblique"><Visuel projet="nuit" /></a>
-<a href="/galerie" aria-label="Agrandir : présentation client"><span class="lbl" style="position:absolute;left:12px;bottom:10px">Photo — présentation client, 3:2</span></a>
+<a href={galerie("basseville")} aria-label="Agrandir : Éditions Basse-Ville"><Visuel projet="basseville" /></a>
+<a href={galerie("nuit")} aria-label="Agrandir : Nuit Oblique"><Visuel projet="nuit" /></a>
+<figure class="fig"><span class="lbl" style="position:absolute;left:12px;bottom:10px">Photo — présentation client, 3:2</span></figure>
 </div>
 </div>
 </li>
@@ -58,7 +68,7 @@ import Visuel from '../components/Visuel.astro';
 </ol>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:120px;padding-top:40px;border-top:1px solid #161616">
 <p class="serif" style="margin:0;font-size:40px;line-height:1.1">Le parcours complet, en une page.</p>
-<a href="#" download="" style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 28px;border:1px solid #161616;text-decoration:none;font:500 15px Inter,sans-serif;color:#161616">Télécharger le CV <span class="mut" style="font-weight:400">PDF · 180 Ko</span></a>
+<a href={SITE.cv.href} download style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 28px;border:1px solid #161616;text-decoration:none;font:500 15px Inter,sans-serif;color:#161616">Télécharger le CV <span class="mut" style="font-weight:400">{SITE.cv.label}</span></a>
 </div>
 </main>
 </Layout>
@@ -78,7 +88,7 @@ import Visuel from '../components/Visuel.astro';
 .it h2{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:40px;line-height:1.1}
 .it p{margin:0;max-width:36em}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
-.gal a{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;background:#EFECE5}
+.gal a,.gal .fig{display:block;margin:0;position:relative;aspect-ratio:3/2;overflow:hidden;background:#EFECE5}
 a:focus-visible,button:focus-visible{outline:2px solid #2F4858;outline-offset:3px}
 @media (max-width:1099px){.wrap{padding-inline:40px}.g12{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:20px}.g12>*,.it .d,.it .c{grid-column:1/-1 !important}}
 @media (max-width:699px){.wrap{padding-inline:20px}.g12{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}}

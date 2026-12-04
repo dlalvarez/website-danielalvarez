@@ -1,4 +1,10 @@
 ---
+import PrototypeScreen from './PrototypeScreen.astro';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
 ---
 
 <figure class="proto" data-proto>
@@ -13,20 +19,8 @@
       </div>
     </div>
     <div class="loaded" data-loaded hidden>
-      <svg viewBox="0 0 220 460" height="88%" role="img" aria-label="Prototype chargé : écran d'accueil de l'application Vériane" style="display:block">
-        <rect width="220" height="460" rx="34" fill="#0A1626"></rect>
-        <rect x="10" y="10" width="200" height="440" rx="26" fill="#F4F6F2"></rect>
-        <text x="28" y="56" fill="#4A5A6E" style="font:400 11px Inter,sans-serif">Bonjour, Léa</text>
-        <text x="28" y="108" fill="#13243A" style="font:600 42px Inter,sans-serif;letter-spacing:-2px">14,2</text>
-        <text x="120" y="108" fill="#13243A" style="font:500 13px Inter,sans-serif">kWh</text>
-        <text x="28" y="128" fill="#4A5A6E" style="font:400 11px Inter,sans-serif">économisés ce mois-ci</text>
-        <rect x="28" y="150" width="164" height="110" rx="12" fill="#FFFFFF"></rect>
-        <polyline points="40,240 64,226 88,232 112,204 136,210 160,186 182,178" fill="none" stroke="#7FD1B9" style="stroke-width:4;stroke-linecap:round;stroke-linejoin:round"></polyline>
-        <rect x="28" y="276" width="164" height="44" rx="10" fill="#FFFFFF"></rect><text x="42" y="303" fill="#13243A" style="font:400 11px Inter,sans-serif">Chauffage</text><text x="180" y="303" fill="#13243A" style="font:600 11px Inter,sans-serif;text-anchor:end">−8 %</text>
-        <rect x="28" y="328" width="164" height="44" rx="10" fill="#FFFFFF"></rect><text x="42" y="355" fill="#13243A" style="font:400 11px Inter,sans-serif">Chauffe-eau</text><text x="180" y="355" fill="#13243A" style="font:600 11px Inter,sans-serif;text-anchor:end">−12 %</text>
-        <rect x="28" y="390" width="164" height="38" rx="19" fill="#13243A"></rect><text x="110" y="414" fill="#F4F6F2" style="font:500 11px Inter,sans-serif;text-anchor:middle">Voir 2 conseils</text>
-      </svg>
-      <div class="meta"><span>Écran 1 / 12</span><a href="#">Plein écran ↗</a></div>
+      <div class="screen"><PrototypeScreen /></div>
+      <div class="meta"><span>Écran 1 / 12</span><a href={`/projets/${slug}/prototype`}>Plein écran ↗</a></div>
     </div>
   </div>
   <figcaption>État par défaut : « cliquer pour charger » (aucune requête externe avant l'action). Une fois chargé, le prototype remplace l'aperçu au même format.</figcaption>
@@ -55,6 +49,7 @@
   .load { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 24px; background: var(--color-ink); color: var(--color-paper); border: 0; font: 500 15px Inter, sans-serif; cursor: pointer; transition: background-color var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out); }
   .load:hover { background: var(--color-accent); }
   .loaded { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #E7E3DA; }
+  .screen { height: 88%; aspect-ratio: 220/460; }
   .meta { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 16px; align-items: center; font-size: 13px; }
   .meta span { color: #55524C; }
   .meta a { text-decoration: underline; text-underline-offset: 4px; }

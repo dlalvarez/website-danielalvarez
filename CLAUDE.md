@@ -11,6 +11,7 @@ Portfolio website built on the Astro "basics" starter (Astro 7, Node >=22.23.4, 
 - `npm run dev` — dev server at `localhost:4321`
 - `npm run build` — production build to `./dist/`
 - `npm run preview` — serve the built site
+- `npm run check:links` — after `npm run build`, fail on `href="#"`, internal links with no file in `dist/`, and `#id` anchors missing on the same page (documented exception: the EN link in journal articles, SPEC 07)
 - `npx astro check` — type check (needs `@astrojs/check` + `typescript`, not installed yet)
 
 Per `AGENTS.md`, start the dev server in background mode: `astro dev --background`. Manage it with `astro dev stop`, `astro dev status`, `astro dev logs`.
@@ -21,11 +22,11 @@ Standard Astro layout: file-based routing in `src/pages/`, shared page shell in 
 
 ### Case studies (`/projets/<slug>`)
 
-One dynamic route, `src/pages/projets/[slug].astro`, renders every case study. It is the only case template: never add a per-project `.astro` page.
+One dynamic route, `src/pages/projets/[slug].astro`, renders every case study. It is the only case template: never add a per-project `.astro` page. `src/pages/projets/[slug]/prototype.astro` renders the full-screen prototype (`bare` layout) for every case with a `prototype` block.
 
 - **Content:** one `CaseStudy` per project in `src/config/projects/<slug>.ts` (types in `src/types/index.ts`: `CaseStudy`, `Block`, `CaseSection`). Register it in `CASES` in `src/config/projects.ts`; `getStaticPaths()` builds pages from `CASES`. `slug` must match the `PROJECTS` entry (`href: '/projets/<slug>'`).
 - **Blocks:** `CaseStudy.blocks` is an ordered list of typed blocks. `src/components/case/blockRegistry.ts` maps each `type` to a component and `BlockRenderer.astro` renders it. An unregistered `type` fails the build, naming the case `slug` and block `id`.
-- **Generic blocks** (`src/components/case/blocks/`): `text`, `figure`, `gallery`, `quote`, `video`, plus `CaseHero`, `CaseFacts`, `SectionHeader`, `BlockShell`, `NextProject`. **Custom blocks** (`case/ombelle/`, `case/veriane/`, no props) are registered with `shell: true` and rendered inside `BlockShell` (section + numbered header from `section`).
+- **Generic blocks** (`src/components/case/blocks/`): `text`, `figure`, `gallery`, `quote`, `video`, plus `CaseHero`, `CaseFacts`, `SectionHeader`, `BlockShell`, `NextProject`. **Custom blocks** (`case/ombelle/`, `case/veriane/`; the only prop is `slug`, passed by `BlockRenderer`) are registered with `shell: true` and rendered inside `BlockShell` (section + numbered header from `section`).
 - **New block type:** add the component, add the type to `BlockType`/`Block`, register it in `blockRegistry`. Case components are imported only from `blockRegistry`, never from a page.
 - **Layout:** `joinPrev` (px) glues a block to the previous one (`tight` is computed in `[slug].astro`); `quote.size` is `'lg' | 'md'`; `CaseStudy.heroSplit` sets the hero title columns (default 8); `metaTitle` overrides the tab title.
 - **Styles:** shared case styles live in `src/styles/case.css`, imported only by `[slug].astro` (`.cap`, `.ph`, `.next` clash with other pages, so keep them out of `global.css`).

@@ -23,7 +23,7 @@ const { path, esIndispo = false } = Astro.props;
       </div>
       <div class="c3">
         <p class="lbl">Ailleurs</p>
-        {SITE.social.map((s) => <a href={s.href} class="ul">{s.label}</a>)}
+        {SITE.social.map((s) => <a href={s.href} class="ul" target="_blank" rel="noopener noreferrer">{s.label}<span class="sr-only-text"> (nouvel onglet)</span></a>)}
       </div>
       <div class="c4">
         <p class="lbl">Atelier</p>

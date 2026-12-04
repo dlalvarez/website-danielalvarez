@@ -1,12 +1,12 @@
 ---
-import '../../styles/case.css';
-import Layout from '../../layouts/Layout.astro';
-import CaseHero from '../../components/case/blocks/CaseHero.astro';
-import CaseFacts from '../../components/case/blocks/CaseFacts.astro';
-import NextProject from '../../components/case/blocks/NextProject.astro';
-import BlockRenderer from '../../components/case/BlockRenderer.astro';
-import { CASES, getNextProject } from '../../config/projects';
-import type { CaseStudy } from '../../types';
+import '../../../styles/case.css';
+import Layout from '../../../layouts/Layout.astro';
+import CaseHero from '../../../components/case/blocks/CaseHero.astro';
+import CaseFacts from '../../../components/case/blocks/CaseFacts.astro';
+import NextProject from '../../../components/case/blocks/NextProject.astro';
+import BlockRenderer from '../../../components/case/BlockRenderer.astro';
+import { CASES, getNextProject } from '../../../config/projects';
+import type { CaseStudy } from '../../../types';
 
 export function getStaticPaths() {
   return Object.values(CASES).map((cas) => ({ params: { slug: cas.slug }, props: { cas } }));

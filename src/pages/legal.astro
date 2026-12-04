@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
 
 ---
 
@@ -23,7 +24,7 @@ import Layout from '../layouts/Layout.astro';
 <article class="doc">
 <h2 id="conf">Politique de confidentialité</h2>
 <p>Ce site appartient à Daniel Alvarez, designer graphique établi à Montréal. Je recueille le moins de renseignements personnels possible, et uniquement pour répondre à vos demandes.</p>
-<p>Responsable de la protection des renseignements personnels : Daniel Alvarez — <a href="#" style="text-decoration:underline;text-underline-offset:3px">hola@danielalvarez.ca</a>.</p>
+<p>Responsable de la protection des renseignements personnels : Daniel Alvarez — <a href={`mailto:${SITE.email}`} style="text-decoration:underline;text-underline-offset:3px">{SITE.email}</a>.</p>
 <h3 id="donnees">Données recueillies</h3>
 <p>Lorsque vous utilisez le formulaire de contact, je reçois :</p>
 <ul><li>votre nom et votre adresse courriel ;</li><li>le nom de votre organisation, si vous l'indiquez ;</li><li>le type de projet, le budget, le délai et votre message.</li></ul>
