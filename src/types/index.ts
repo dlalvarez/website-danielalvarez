@@ -21,7 +21,9 @@ export type VisualId =
   | 'nuit'
   | 'basseville'
   | 'sorbier'
-  | 'ombelle-grille';
+  | 'ombelle-grille'
+  | 'rivard'
+  | 'lierre';
 
 export type Discipline =
   | 'Identité visuelle'
@@ -52,7 +54,9 @@ export interface GalleryItem {
 export type BlockType =
   | 'text' | 'figure' | 'gallery' | 'quote' | 'video'
   | 'logo' | 'palette' | 'specimen' | 'applications'
-  | 'metrics' | 'beforeAfter' | 'prototype';
+  | 'metrics' | 'beforeAfter' | 'prototype'
+  | 'posterSeries' | 'tiltGrid' | 'coverSystem'          // SPEC 02 : composants à données
+  | 'rangeLineup' | 'wayfindingMap' | 'logoLockups';
 
 export interface CaseSection {
   eyebrow?: string;
@@ -75,13 +79,24 @@ export interface GalleryBlockItem {
   alt?: string;
 }
 
+/** Blocs sur mesure dont le contenu vient des données du cas (SPEC 02). */
+export type CustomBlock = BlockBase & { section?: CaseSection } & (
+  | { type: 'posterSeries'; posters: Array<{ visual?: VisualId; label: string; format: string; technique: string }> }
+  | { type: 'tiltGrid'; angle: number; days: Array<{ day: string; items: string[] }> }
+  | { type: 'coverSystem'; covers: Array<{ genre: string; title: string; author: string; color: string }> }
+  | { type: 'rangeLineup'; pieces: Array<{ name: string; format: string; note: string }> }
+  | { type: 'wayfindingMap'; points: Array<{ n: number; x: number; y: number; label: string }> }
+  | { type: 'logoLockups'; lockups: Array<{ name: string; usage: string; minSize: string }> }
+);
+
 export type Block =
   | (BlockBase & { type: 'text'; title: string; paragraphs: string[]; link?: { href: string; label: string } })
   | (BlockBase & { type: 'figure'; visual?: VisualId; placeholder?: string; ratio: string; caption?: string })
   | (BlockBase & { type: 'gallery'; columns: 2 | 3; items: GalleryBlockItem[]; label?: string })
   | (BlockBase & { type: 'quote'; text: string; author: string; role: string; size?: 'lg' | 'md' })
   | (BlockBase & { type: 'video'; placeholder: string; ratio: string; caption: string; playLabel?: string; background?: string })
-  | (BlockBase & { type: 'logo' | 'palette' | 'specimen' | 'applications' | 'metrics' | 'beforeAfter' | 'prototype'; section?: CaseSection });
+  | (BlockBase & { type: 'logo' | 'palette' | 'specimen' | 'applications' | 'metrics' | 'beforeAfter' | 'prototype'; section?: CaseSection })
+  | CustomBlock;
 
 export interface CaseStudy {
   slug: string;
