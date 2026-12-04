@@ -9,6 +9,8 @@ export default defineConfig({
     locales: ['fr', 'en', 'es'],
     routing: { prefixDefaultLocale: false },
   },
+  // Texte du Journal : guillemets et apostrophes droits, comme dans la maquette.
+  markdown: { smartypants: false },
   vite: {
     plugins: [tailwindcss()],
   },
