@@ -7,8 +7,11 @@ interface Props {
   variant?: 'header' | 'footer' | 'menu';
 }
 const { path, esIndispo = false, variant = 'header' } = Astro.props;
+// La page 404 n'existe pas à /404/ dans dist/ : le lien de la langue courante mène à l'accueil.
+const is404 = path.replace(/\/$/, '') === '/404';
 const links = getLocaleLinks(path).map((l) => ({
   ...l,
+  href: is404 && l.current ? '/' : l.href,
   available: l.available && !(l.code === 'es' && esIndispo),
 }));
 ---
