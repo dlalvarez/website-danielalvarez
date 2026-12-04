@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
 
 ---
 
@@ -75,7 +76,7 @@ import Layout from '../layouts/Layout.astro';
 <div class="g12" style="background:#EFECE5;padding:56px;row-gap:24px;align-items:center;box-sizing:border-box">
 <div style="grid-column:1/8;display:flex;flex-direction:column;gap:8px"><h2 class="serif" style="margin:0;font-size:40px;line-height:1.1">Curriculum vitæ</h2><p class="mut" style="margin:0;font-size:15px">Parcours complet, distinctions et références — mis à jour en novembre 2026.</p></div>
 <div style="grid-column:8/13;justify-self:end;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-<a href="#" class="btn" download="" style="border:1px solid #161616;color:#161616">Télécharger le CV <span class="mut" style="font-weight:400">PDF · 180 Ko</span></a>
+<a href={SITE.cv.href} class="btn" download style="border:1px solid #161616;color:#161616">Télécharger le CV <span class="mut" style="font-weight:400">{SITE.cv.label}</span></a>
 <span class="mut" style="font-size:13px">Aussi en EN · ES</span>
 </div>
 </div>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
 import Visuel from '../components/Visuel.astro';
 ---
 
@@ -58,7 +59,7 @@ import Visuel from '../components/Visuel.astro';
 </ol>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:120px;padding-top:40px;border-top:1px solid #161616">
 <p class="serif" style="margin:0;font-size:40px;line-height:1.1">Le parcours complet, en une page.</p>
-<a href="#" download="" style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 28px;border:1px solid #161616;text-decoration:none;font:500 15px Inter,sans-serif;color:#161616">Télécharger le CV <span class="mut" style="font-weight:400">PDF · 180 Ko</span></a>
+<a href={SITE.cv.href} download style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 28px;border:1px solid #161616;text-decoration:none;font:500 15px Inter,sans-serif;color:#161616">Télécharger le CV <span class="mut" style="font-weight:400">{SITE.cv.label}</span></a>
 </div>
 </main>
 </Layout>
