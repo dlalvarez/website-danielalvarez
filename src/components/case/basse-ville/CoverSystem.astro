@@ -1,4 +1,6 @@
 ---
+import { t } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
 interface Props {
   covers: Array<{ genre: string; title: string; author: string; color: string }>;
 }
@@ -10,9 +12,10 @@ const ink = (hex: string) => {
   const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
   return lum > 0.6 ? '#1E1E1E' : '#F6F0E6';
 };
+const { lang = 'fr' } = Astro.props as { lang?: LocaleCode };
 ---
 
-<ul aria-label="Couvertures de la collection" class="covers">
+<ul aria-label={t(lang).caseUi.aria.cover} class="covers">
   {covers.map((c) => (
     <li>
       <figure style={`--bg:${c.color};--fg:${ink(c.color)}`}>

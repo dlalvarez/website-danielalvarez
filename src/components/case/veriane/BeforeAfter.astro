@@ -1,9 +1,13 @@
 ---
+import { t } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
+const { lang = 'fr' } = Astro.props as { lang?: LocaleCode };
+const d = t(lang).caseUi.verianeBA;
 ---
 
 <figure style="margin:0;width:100%;display:flex;flex-direction:column;gap:12px;font-family:Inter,system-ui,sans-serif;color:#161616">
 <div class="cmp" data-compare style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#E9ECEF">
-<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label="Avant : ancienne interface dense, tableau de chiffres et alertes" style="position:absolute;inset:0;display:block">
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label={d.aria1} style="position:absolute;inset:0;display:block">
 <rect width="800" height="500" fill="#E4E7EB"></rect>
 <rect width="800" height="44" fill="#5B6B7F"></rect>
 <text x="20" y="28" fill="#FFFFFF" style="font:600 14px Arial,sans-serif">ÉnerSuivi v2.3</text>
@@ -24,10 +28,10 @@
 <path d="M673 200 L650 266 A70 70 0 0 1 606 220 Z" fill="#F1C40F"></path>
 <rect x="562" y="314" width="222" height="166" fill="#FFFFFF"></rect>
 <g fill="#4A5561" style="font:400 10px Arial,sans-serif"><text x="574" y="338">Tarif D — période hiver</text><text x="574" y="356">Prix 1re tranche : 0,0678 $</text><text x="574" y="374">Prix 2e tranche : 0,1046 $</text><text x="574" y="392">Redevance : 0,4381 $ / jour</text><text x="574" y="410">Puissance souscrite : n.d.</text></g>
-<rect x="12" y="452" width="62" height="22" rx="2" fill="#161616"></rect><text x="43" y="467" fill="#FFFFFF" style="font:600 10px Inter,sans-serif;letter-spacing:1.5px;text-anchor:middle">AVANT</text>
+<rect x="12" y="452" width="62" height="22" rx="2" fill="#161616"></rect><text x="43" y="467" fill="#FFFFFF" style="font:600 10px Inter,sans-serif;letter-spacing:1.5px;text-anchor:middle">{d.before}</text>
 </svg>
 <div data-after style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)">
-<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label="Après : tableau de bord épuré centré sur l'économie réalisée" style="position:absolute;inset:0;display:block">
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label={d.aria2} style="position:absolute;inset:0;display:block">
 <rect width="800" height="500" fill="#F4F6F2"></rect>
 <rect width="72" height="500" fill="#13243A"></rect>
 <polyline points="24,34 36,56 48,34" fill="none" stroke="#7FD1B9" style="stroke-width:5;stroke-linecap:round;stroke-linejoin:round"></polyline>
@@ -47,15 +51,15 @@
 <rect x="556" y="261" width="208" height="58" rx="12" fill="#FFFFFF"></rect><circle cx="580" cy="290" r="7" fill="#13243A"></circle><text x="596" y="295" fill="#13243A" style="font:400 13px Inter,sans-serif">Chauffe-eau</text><text x="748" y="295" fill="#13243A" style="font:600 13px Inter,sans-serif;text-anchor:end">−12 %</text>
 <rect x="556" y="332" width="208" height="58" rx="12" fill="#FFFFFF"></rect><circle cx="580" cy="361" r="7" fill="#E9E3D3" stroke="#13243A"></circle><text x="596" y="366" fill="#13243A" style="font:400 13px Inter,sans-serif">Électroménagers</text><text x="748" y="366" fill="#13243A" style="font:600 13px Inter,sans-serif;text-anchor:end">−4 %</text>
 <rect x="112" y="414" width="196" height="44" rx="22" fill="#13243A"></rect><text x="210" y="441" fill="#F4F6F2" style="font:500 13px Inter,sans-serif;text-anchor:middle">Voir 2 conseils simples</text>
-<rect x="726" y="452" width="62" height="22" rx="2" fill="#161616"></rect><text x="757" y="467" fill="#FFFFFF" style="font:600 10px Inter,sans-serif;letter-spacing:1.5px;text-anchor:middle">APRÈS</text>
+<rect x="726" y="452" width="62" height="22" rx="2" fill="#161616"></rect><text x="757" y="467" fill="#FFFFFF" style="font:600 10px Inter,sans-serif;letter-spacing:1.5px;text-anchor:middle">{d.after}</text>
 </svg>
 </div>
 <div data-handle aria-hidden="true" style="position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#161616;pointer-events:none">
 <span style="position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;background:#F7F5F0;border:1px solid #161616;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:14px">⟷</span>
 </div>
-<input type="range" min="0" max="100" step="1" value="50" aria-label="Comparer l'interface avant et après" aria-valuetext="50 % de l’écran montre la version avant" data-range>
+<input type="range" min="0" max="100" step="1" value="50" aria-label={d.aria3} aria-valuetext="50 % de l’écran montre la version avant" data-range>
 </div>
-<figcaption style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#6B6862"><span>Tableau de bord client — avant (2023) et après la refonte (2025)</span><span>Glisser, ou flèches ← → au clavier</span></figcaption>
+<figcaption style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#6B6862"><span>{d.caption}</span><span>{d.hint}</span></figcaption>
 </figure>
 
 <script>

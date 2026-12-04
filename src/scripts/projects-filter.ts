@@ -6,16 +6,22 @@ export function initProjectsFilter() {
 
   const apply = (filter: string) => {
     let visible = 0;
+    let label = '';
     items.forEach((li) => {
-      const show = filter === 'Tous' || (li.dataset.disciplines ?? '').split('|').includes(filter);
+      const show = filter === 'all' || (li.dataset.disciplines ?? '').split('|').includes(filter);
       li.hidden = !show;
       if (show) visible++;
     });
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    buttons.forEach((b) => {
+      const on = b.dataset.filter === filter;
+      b.setAttribute('aria-pressed', String(on));
+      if (on) label = b.dataset.label ?? '';
+    });
     if (count) {
-      count.textContent = `${visible} ${visible > 1 ? 'projets' : 'projet'}${filter === 'Tous' ? '' : ` en ${filter}`}`;
+      const noun = visible > 1 ? count.dataset.many : count.dataset.one;
+      count.textContent = `${visible} ${noun}${filter === 'all' ? '' : ` ${count.dataset.in} ${label}`}`;
     }
   };
 
-  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'Tous')));
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
 }

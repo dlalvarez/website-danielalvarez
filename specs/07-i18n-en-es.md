@@ -1,6 +1,6 @@
 # SPEC 07 — Sitio trilingüe FR / EN / ES
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01, SPEC 02, SPEC 03, SPEC 04, SPEC 05, SPEC 06
 > **Date:** 2026-12-03
 > **Objective:** Publicar todo el sitio (interfaz, páginas, 8 casos de estudio y 6 artículos) en francés, inglés y español, con URLs traducidas por idioma, selector de idioma real y `hreflang`.

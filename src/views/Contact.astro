@@ -1,0 +1,223 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
+
+import { CONTACT_TYPE_IDS, CONTACT_BUDGET_IDS, CONTACT_DELAY_IDS, CONTACT_LIMITS } from '../config/contact';
+import { t, fmt, localizedPath } from '../i18n/utils';
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+}
+const { lang, urls } = Astro.props;
+const d = t(lang).contact;
+const opt = t(lang).options as Record<'type' | 'budget' | 'delay', Record<string, string>>;
+// Textes dont le script du formulaire a besoin (erreurs, état d'envoi).
+const clientStrings = { errors: d.errors, busyNote: d.busyNote, fallbackName: d.success.fallbackName };
+---
+
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description} actif="contact">
+  <main class="wrap page">
+    <div class="g12 layout">
+      <aside class="side">
+        <div class="head">
+          <p class="lbl">{d.eyebrow}</p>
+          <h1 class="serif">{d.h1}</h1>
+          <p>{d.lead}</p>
+        </div>
+        <dl class="facts">
+          <div><dt class="lbl">{d.facts.email}</dt><dd><a href={`mailto:${SITE.email}`} class="mail">{SITE.email}</a></dd></div>
+          <div><dt class="lbl">{d.facts.availability}</dt><dd class="avail"><span aria-hidden="true" class="pt"></span>{d.facts.availText}</dd></div>
+          <div><dt class="lbl">{d.facts.studio}</dt><dd>{d.facts.studioText} <time data-clock>11 h 02</time></dd></div>
+          <div><dt class="lbl">{d.facts.elsewhere}</dt><dd class="soc">{SITE.social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span class="sr-only-text"> ({t(lang).common.newTab})</span></a>)}</dd></div>
+        </dl>
+      </aside>
+
+      <div class="main">
+        <form id="contact-form" aria-label={d.formLabel} novalidate>
+          <div id="form-errors" role="alert" class="errbox" hidden>
+            <p class="errtitle"></p>
+            <ul></ul>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="c-web">{d.honeypot}</label><input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <p class="mut req">{d.required}</p>
+          <div class="fg">
+            <div class="fld"><label for="c-nom">{d.name}</label><input id="c-nom" name="nom" type="text" autocomplete="name" placeholder={d.namePh} /></div>
+            <div class="fld">
+              <label for="c-mail">{d.mail}</label>
+              <input id="c-mail" name="mail" type="email" autocomplete="email" placeholder={d.mailPh} aria-describedby="e-mail" />
+              <span class="msg" id="e-mail" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#9B2C1F" stroke-width="1.5"></circle><path d="M8 4.5 V9" stroke="#9B2C1F" stroke-width="1.5"></path><circle cx="8" cy="11.5" r="1" fill="#9B2C1F"></circle></svg>{d.mailHint}</span>
+            </div>
+            <div class="fld"><label for="c-ent">{d.company} <span class="opt">{d.optional}</span></label><input id="c-ent" name="entreprise" type="text" autocomplete="organization" placeholder={d.companyPh} /></div>
+            <div class="fld">
+              <label for="c-type">{d.type}</label>
+              <div class="sel"><select id="c-type" name="type"><option value="">{d.choose}</option>{CONTACT_TYPE_IDS.map((id) => <option value={id}>{opt.type[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
+            </div>
+            <div class="fld">
+              <label for="c-bud">{d.budget} <span class="opt">{d.indicative}</span></label>
+              <div class="sel"><select id="c-bud" name="budget"><option value="">{d.choose}</option>{CONTACT_BUDGET_IDS.map((id) => <option value={id}>{opt.budget[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
+            </div>
+            <div class="fld">
+              <label for="c-del">{d.delay}</label>
+              <div class="sel"><select id="c-del" name="delai"><option value="">{d.choose}</option>{CONTACT_DELAY_IDS.map((id) => <option value={id}>{opt.delay[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
+            </div>
+            <div class="fld full">
+              <label for="c-msg">{d.message}</label>
+              <textarea id="c-msg" name="message" maxlength={CONTACT_LIMITS.messageMax} placeholder={d.messagePh} aria-describedby="e-msg"></textarea>
+              <div class="msgrow">
+                <span class="msg" id="e-msg" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#9B2C1F" stroke-width="1.5"></circle><path d="M8 4.5 V9" stroke="#9B2C1F" stroke-width="1.5"></path><circle cx="11.5" cy="11.5" r="0"></circle><circle cx="8" cy="11.5" r="1" fill="#9B2C1F"></circle></svg>{d.messageHint}</span>
+                <span class="cnt"><span data-count>0</span> / {CONTACT_LIMITS.messageMax}</span>
+              </div>
+            </div>
+            <div class="fld full">
+              <label class="consent" for="c-ok">
+                <input id="c-ok" name="consentement" type="checkbox" aria-describedby="e-ok" />
+                <span class="box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2 L4.8 9 L10 3" fill="none" stroke="#F7F5F0" stroke-width="1.6"></path></svg></span>
+                <span set:html={fmt(d.consent, { legal: localizedPath('legal', lang) })}></span>
+              </label>
+              <span class="msg consent-msg" id="e-ok" hidden>{d.consentHint}</span>
+            </div>
+          </div>
+          <div id="send-error" role="alert" class="errbox" hidden>
+            <p class="errtitle">{d.sendError.title}</p>
+            <p class="errtxt">{d.sendError.text}<a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+          </div>
+          <div class="actions">
+            <button type="submit" class="send" data-send>{d.send} <span aria-hidden="true">→</span></button>
+            <button type="button" class="send busy" data-busy aria-busy="true" disabled hidden><span aria-hidden="true" class="spin"></span>{d.busy}</button>
+            <span role="status" class="mut note" data-status>{d.note}</span>
+          </div>
+        </form>
+
+        <section id="contact-success" role="status" aria-labelledby="ok-t" class="success" hidden>
+          <span aria-hidden="true" class="okmark"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M6 14.5 L11.5 20 L22 8.5" fill="none" stroke="#2E5E3E" stroke-width="1.8"></path></svg></span>
+          <h2 id="ok-t" class="serif"><Fragment set:html={d.success.title} /></h2>
+          <p class="lead"><Fragment set:html={d.success.lead} /></p>
+          <p class="demo" data-demo hidden>{d.success.demo}</p>
+          <dl class="recap">
+            <dt class="mut">{d.success.project}</dt><dd data-type>—</dd>
+            <dt class="mut">{d.success.budget}</dt><dd data-budget>—</dd>
+            <dt class="mut">{d.success.delay}</dt><dd data-delai>—</dd>
+          </dl>
+          <div class="after">
+            <a href={localizedPath('projects', lang)} class="outline">{d.success.projects} <span aria-hidden="true">→</span></a>
+            <button type="button" class="again" data-again>{d.success.again}</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="application/json" id="contact-i18n" set:html={JSON.stringify(clientStrings)} />
+</Layout>
+
+<script>
+  import { initContactForm } from '../scripts/contact-form';
+  initContactForm();
+</script>
+
+<style>
+  .page { padding-top: 120px; padding-bottom: 160px; }
+  .layout { row-gap: 64px; }
+  .side { grid-column: 1/5; display: flex; flex-direction: column; gap: 40px; }
+  .head { display: flex; flex-direction: column; gap: 24px; }
+  h1 { margin: 0; font-size: 88px; line-height: 1; letter-spacing: -0.02em; }
+  .head p:last-child { margin: 0; }
+  .facts { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--color-line); }
+  .facts > div { padding: 16px 0; border-bottom: 1px solid var(--color-line); display: flex; flex-direction: column; gap: 4px; }
+  .facts dd { margin: 0; font-size: 15px; }
+  .facts .mail { font-size: 17px; text-decoration: underline; text-underline-offset: 4px; }
+  .avail { display: flex; gap: 10px; align-items: center; }
+  .pt { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); flex: none; }
+  .soc { display: flex; gap: 20px; }
+  .soc a { text-decoration: none; }
+  .main { grid-column: 6/13; }
+  form { display: flex; flex-direction: column; gap: 32px; }
+  .req { margin: 0; font-size: 13px; }
+  .fg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  .fld { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .fld.full { grid-column: 1/-1; }
+  .fld label { font-size: 14px; font-weight: 500; }
+  .opt { font-weight: 400; color: var(--color-ink-muted); }
+  input[type='text'], input[type='email'], select, textarea {
+    font: 400 16px Inter, sans-serif; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-line-strong);
+    border-radius: 0; box-sizing: border-box; width: 100%; outline: none; appearance: none; -webkit-appearance: none;
+    transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+  }
+  input:hover:not(:focus):not([aria-invalid='true']), select:hover:not(:focus):not([aria-invalid='true']), textarea:hover:not(:focus):not([aria-invalid='true']) { border-color: var(--color-ink); }
+  input[type='text'], input[type='email'], select { height: 52px; padding: 0 16px; }
+  select { padding-right: 48px; }
+  textarea { min-height: 168px; padding: 14px 16px; line-height: 1.55; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
+  [aria-invalid='true'] { border-color: var(--color-error) !important; box-shadow: inset 0 0 0 1px var(--color-error); }
+  .sel { position: relative; }
+  .chev { position: absolute; right: 16px; top: 50%; margin-top: -4px; pointer-events: none; }
+  .msg { font-size: 13px; line-height: 1.4; display: flex; gap: 8px; align-items: flex-start; color: var(--color-error); }
+  .msg[hidden] { display: none; }
+  .msg:not([hidden]) { animation: state-in var(--t-base) var(--ease-out); }
+  .msg svg { flex: none; margin-top: 1px; }
+  .msgrow { display: flex; justify-content: space-between; gap: 16px; }
+  .cnt { font-size: 13px; color: var(--color-ink-muted); margin-left: auto; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; font-weight: 400 !important; line-height: 1.5; cursor: pointer; position: relative; }
+  .consent input { position: absolute; opacity: 0; width: 20px; height: 20px; margin: 0; }
+  .consent .box { width: 20px; height: 20px; flex: none; box-sizing: border-box; margin-top: 1px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-line-strong); transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out); }
+  .consent:hover .box { border-color: var(--color-ink); }
+  .consent .box svg { display: none; }
+  .consent .box svg path { stroke-dasharray: 24; }
+  .consent input:checked + .box { background: var(--color-ink); border-color: var(--color-ink); }
+  .consent input:checked + .box svg { display: block; }
+  .consent input:checked + .box svg path { animation: tick-in .22s var(--ease-out) both; }
+  .consent input:focus-visible + .box { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .consent input[aria-invalid='true'] + .box { border: 2px solid var(--color-error); }
+  .consent a { text-decoration: underline; text-underline-offset: 3px; }
+  .consent-msg { padding-left: 32px; }
+  .errbox { border: 1px solid var(--color-error); padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .errbox[hidden] { display: none; }
+  .errbox:not([hidden]) { animation: state-in var(--t-base) var(--ease-out); }
+  .errtitle { margin: 0; font-size: 15px; font-weight: 500; color: var(--color-error); }
+  .errbox ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
+  .errbox :global(a) { color: var(--color-error); }
+  .actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding-top: 8px; }
+  .send { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 32px; background: var(--color-ink); color: var(--color-paper); border: 0; font: 500 15px Inter, sans-serif; cursor: pointer; transition: background-color var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+  .send[hidden] { display: none; }
+  .send:hover { background: var(--color-accent); }
+  .spin { width: 14px; height: 14px; border: 1.5px solid var(--color-ink-muted); border-top-color: var(--color-paper); border-radius: 50%; box-sizing: border-box; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .note { font-size: 13px; }
+  .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .errtxt { margin: 0; font-size: 14px; line-height: 1.6; }
+  .demo { margin: 0; padding: 12px 16px; border: 1px dashed var(--color-line-strong); font-size: 14px; }
+  .demo[hidden] { display: none; }
+  .success { display: flex; flex-direction: column; gap: 32px; padding-top: 8px; }
+  .success[hidden] { display: none; }
+  .success:not([hidden]) > * { animation: state-in .5s var(--ease-out) both; }
+  .success:not([hidden]) > :nth-child(2) { animation-delay: 60ms; }
+  .success:not([hidden]) > :nth-child(3) { animation-delay: 120ms; }
+  .success:not([hidden]) > :nth-child(4) { animation-delay: 180ms; }
+  .success:not([hidden]) > :nth-child(n+5) { animation-delay: 240ms; }
+  .okmark svg path { stroke-dasharray: 32; animation: tick-in .5s .3s var(--ease-out) both; }
+  .okmark { width: 64px; height: 64px; border: 1px solid var(--color-success); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .success h2 { margin: 0; font-size: 72px; line-height: 1; letter-spacing: -0.02em; }
+  .lead { margin: 0; font-size: 19px; line-height: 1.6; max-width: 32em; }
+  .lead strong { font-weight: 500; }
+  .recap { margin: 0; display: grid; grid-template-columns: 160px 1fr; row-gap: 10px; padding: 24px 0; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); font-size: 15px; }
+  .recap dd { margin: 0; }
+  .after { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .outline { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 28px; border: 1px solid var(--color-ink); text-decoration: none; font: 500 15px Inter, sans-serif; transition: background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out); }
+  .outline:hover { background: var(--color-ink); color: var(--color-paper); }
+  .again { background: none; border: 0; padding: 8px 0; font: 400 15px Inter, sans-serif; color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; transition: color var(--t-fast); }
+  .again:hover { color: var(--color-accent); }
+  @media (max-width: 1099px) {
+    .layout { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 20px; }
+    .side, .main { grid-column: 1/-1; }
+    h1 { font-size: 64px; }
+  }
+  @media (max-width: 699px) {
+    .page { padding-top: 64px; padding-bottom: 96px; }
+    .fg { grid-template-columns: 1fr; }
+    h1 { font-size: 44px; line-height: 1.05; }
+    .success h2 { font-size: 44px; }
+    .recap { grid-template-columns: 110px 1fr; }
+  }
+</style>

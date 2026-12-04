@@ -1,4 +1,6 @@
 ---
+import { t } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
 interface Props {
   lockups: Array<{ name: string; usage: string; minSize: string }>;
 }
@@ -7,9 +9,10 @@ const { lockups } = Astro.props;
 // La variante dépend du nom : « compact », « mono », sinon version principale.
 const kind = (name: string) => (/compact/i.test(name) ? 'compact' : /mono/i.test(name) ? 'mono' : 'main');
 const LEAF = 'M0 0 C-18 -8 -24 -28 0 -44 C24 -28 18 -8 0 0Z';
+const { lang = 'fr' } = Astro.props as { lang?: LocaleCode };
 ---
 
-<ul aria-label="Déclinaisons du logotype" class="lockups">
+<ul aria-label={t(lang).caseUi.aria.lockups} class="lockups">
   {lockups.map((l, i) => {
     const k = kind(l.name);
     return (

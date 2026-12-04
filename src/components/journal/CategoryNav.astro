@@ -1,21 +1,25 @@
 ---
 import { JOURNAL_CATEGORIES, type JournalCategory } from '../../config/journal';
-import { categoryHref } from '../../utils/journal';
+import { categoryHref, categoryLabel, journalHref } from '../../utils/journal';
+import { t } from '../../i18n/utils';
+import type { LocaleCode } from '../../types';
 
 interface Props {
+  lang: LocaleCode;
   /** Catégorie active ; absente sur l'index ("Tout"). */
   current?: JournalCategory;
 }
-const { current } = Astro.props;
+const { lang, current } = Astro.props;
+const d = t(lang).journal;
 const items = [
-  { href: '/journal', label: 'Tout', active: !current },
-  ...(Object.entries(JOURNAL_CATEGORIES) as [JournalCategory, { label: string }][]).map(([slug, c]) => ({
-    href: categoryHref(slug), label: c.label, active: slug === current,
+  { href: journalHref(lang), label: d.all, active: !current },
+  ...(Object.keys(JOURNAL_CATEGORIES) as JournalCategory[]).map((id) => ({
+    href: categoryHref(lang, id), label: categoryLabel(lang, id), active: id === current,
   })),
 ];
 ---
 
-<nav aria-label="Catégories" class="cats">
+<nav aria-label={d.categoriesNav} class="cats">
   {items.map((i) => <a href={i.href} aria-current={i.active ? 'page' : undefined} class:list={{ on: i.active }}>{i.label}</a>)}
 </nav>
 

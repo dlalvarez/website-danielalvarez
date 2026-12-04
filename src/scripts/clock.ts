@@ -3,7 +3,7 @@ const TZ = 'America/Toronto';
 function tick() {
   let text: string;
   try {
-    text = new Intl.DateTimeFormat('fr-CA', {
+    text = new Intl.DateTimeFormat(document.documentElement.lang === 'es' ? 'es-419' : document.documentElement.lang === 'en' ? 'en-CA' : 'fr-CA', {
       timeZone: TZ,
       hour: '2-digit',
       minute: '2-digit',

@@ -8,12 +8,6 @@ export type NavId =
   | 'apropos'
   | 'contact';
 
-export interface NavItem {
-  id: NavId;
-  label: string;
-  href: string;
-}
-
 export type VisualId =
   | 'ombelle'
   | 'lisiere'
@@ -25,22 +19,15 @@ export type VisualId =
   | 'rivard'
   | 'lierre';
 
-export type Discipline =
-  | 'Identité visuelle'
-  | 'Design graphique'
-  | 'Direction artistique'
-  | 'Édition'
-  | 'UX/UI';
+export type DisciplineId = 'identity' | 'graphic' | 'art-direction' | 'editorial' | 'ux-ui';
 
 export interface Project {
   num: string;
   title: string;
-  disciplines: Discipline[];
-  category: string;
+  disciplines: DisciplineId[];
+  slug: string;
   year: string;
   visual?: VisualId;
-  placeholder?: string;
-  href: string;
 }
 
 export interface GalleryItem {

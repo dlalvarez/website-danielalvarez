@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
+import { t } from '../i18n/utils';
+
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+}
+const { lang, urls } = Astro.props;
+const d = t(lang).legal;
+---
+
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description}>
+<main class="wrap" style="padding-top:120px;padding-bottom:160px">
+<div class="g12" style="row-gap:24px;padding-bottom:96px">
+<p class="lbl" style="grid-column:1/13">{d.updated}</p>
+<h1 class="serif" style="grid-column:1/10;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">{d.h1}</h1>
+<p class="mut" style="grid-column:1/8;margin:0;font-size:15px">{d.draft}</p>
+{d.priority && <p class="mut" style="grid-column:1/8;margin:0;font-size:15px">{d.priority}</p>}
+</div>
+<div class="g12" style="row-gap:48px">
+<nav class="toc" aria-label={d.tocLabel}>
+<span class="lbl" style="margin-bottom:8px">{d.tocLabel}</span>
+<a href="#conf">{d.toc.conf}</a>
+<a href="#donnees" class="mut" style="padding-left:16px;color:#6B6862">{d.toc.donnees}</a>
+<a href="#usage" style="padding-left:16px;color:#6B6862">{d.toc.usage}</a>
+<a href="#temoins" style="padding-left:16px;color:#6B6862">{d.toc.temoins}</a>
+<a href="#droits" style="padding-left:16px;color:#6B6862">{d.toc.droits}</a>
+<a href="#mentions" style="margin-top:12px">{d.toc.mentions}</a>
+</nav>
+<article class="doc">
+<h2 id="conf">{d.conf.h2}</h2>
+<p>{d.conf.p1}</p>
+<p>{d.conf.p2}<a href={`mailto:${SITE.email}`} style="text-decoration:underline;text-underline-offset:3px">{SITE.email}</a>.</p>
+<h3 id="donnees">{d.data.h3}</h3>
+<p>{d.data.intro}</p>
+<ul><li>{d.data.i1}</li><li>{d.data.i2}</li><li>{d.data.i3}</li></ul>
+<p>{d.data.p}</p>
+<h3 id="usage">{d.usage.h3}</h3>
+<p>{d.usage.p1}</p>
+<p set:html={d.usage.p2}></p>
+<h3 id="temoins">{d.cookies.h3}</h3>
+<p>{d.cookies.p}</p>
+<h3 id="droits">{d.rights.h3}</h3>
+<p>{d.rights.p}</p>
+
+<h2 id="mentions" style="margin-top:96px">{d.notice.h2}</h2>
+<h3>{d.notice.editor}</h3>
+<p set:html={d.notice.editorP}></p>
+<h3>{d.notice.ip}</h3>
+<p>{d.notice.ipP}</p>
+<h3>{d.notice.credits}</h3>
+<p>{d.notice.creditsP}</p>
+</article>
+</div>
+</main>
+</Layout>
+
+<style>
+.wrap{max-width:1440px;margin:0 auto;padding-inline:80px;box-sizing:border-box}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.lbl{font:500 12px/1.3 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B6862;margin:0}
+.serif{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400}
+.mut{color:#6B6862}
+.toc{grid-column:1/4;display:flex;flex-direction:column;gap:4px;font-size:15px;align-self:start}
+.toc a{text-decoration:none;padding:6px 0;color:#161616}
+.doc{grid-column:5/11;font-size:17px;line-height:1.65;max-width:38em}
+.doc h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:44px;line-height:1.05;margin:0 0 24px;padding-top:32px;border-top:1px solid #161616}
+.doc h3{font-size:19px;font-weight:500;line-height:1.35;margin:2em 0 0.5em}
+.doc p{margin:0 0 1em}
+.doc ul{margin:0 0 1em;padding-left:20px}
+.doc li{margin-bottom:6px}
+.ph{background:#EFECE5;padding:0 6px;font-size:15px}
+a:focus-visible{outline:2px solid #2F4858;outline-offset:3px}
+@media (max-width:1099px){.wrap{padding-inline:40px}.g12{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:20px}.g12>*,.toc,.doc{grid-column:1/-1 !important}}
+@media (max-width:699px){.wrap{padding-inline:20px}}
+</style>

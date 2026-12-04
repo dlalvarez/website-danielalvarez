@@ -1,4 +1,6 @@
 ---
+import { t } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
 interface Props {
   points: Array<{ n: number; x: number; y: number; label: string }>;
 }
@@ -8,11 +10,12 @@ const { points } = Astro.props;
 const H = 56.25;
 const ordered = [...points].sort((a, b) => a.n - b.n);
 const route = ordered.map((p) => `${p.x},${(p.y * H) / 100}`).join(' ');
+const { lang = 'fr' } = Astro.props as { lang?: LocaleCode };
 ---
 
 <div class="wrap-map">
   <figure class="plan">
-    <svg viewBox={`0 0 100 ${H}`} width="100%" role="img" aria-label="Plan de l'atelier avec le parcours de fabrication" style="display:block">
+    <svg viewBox={`0 0 100 ${H}`} width="100%" role="img" aria-label={t(lang).caseUi.aria.map} style="display:block">
       <rect width="100" height={H} fill="#EFECE5"></rect>
       <g fill="none" stroke="#26292C" style="stroke-width:0.5">
         <rect x="3" y="3" width="94" height={H - 6}></rect>
@@ -33,7 +36,7 @@ const route = ordered.map((p) => `${p.x},${(p.y * H) / 100}`).join(' ');
       ))}
     </svg>
   </figure>
-  <ol class="legend" aria-label="Points du parcours">
+  <ol class="legend" aria-label={t(lang).caseUi.aria.points}>
     {ordered.map((p) => (
       <li><span class="num" aria-hidden="true">{p.n}</span><span>{p.label}</span></li>
     ))}

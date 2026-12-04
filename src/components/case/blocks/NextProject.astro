@@ -1,18 +1,20 @@
 ---
 import Visuel from '../../Visuel.astro';
-import type { VisualId } from '../../../types';
+import { t } from '../../../i18n/utils';
+import type { LocaleCode, VisualId } from '../../../types';
 
 interface Props {
+  lang: LocaleCode;
   title: string;
   href: string;
   visual?: VisualId;
 }
-const { title, href, visual } = Astro.props;
+const { lang, title, href, visual } = Astro.props;
 ---
 
-<section aria-label="Projet suivant" style="border-top:1px solid #161616">
+<section aria-label={t(lang).caseUi.next} style="border-top:1px solid #161616">
   <a href={href} class="next" style="display:block;text-decoration:none;color:inherit">
-    <div class="wrap" style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-top:40px;padding-bottom:40px"><span class="lbl">Projet suivant</span><span class="serif" style="font-size:88px;line-height:1;letter-spacing:-0.02em">{title} <span aria-hidden="true">→</span></span></div>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-top:40px;padding-bottom:40px"><span class="lbl">{t(lang).caseUi.next}</span><span class="serif" style="font-size:88px;line-height:1;letter-spacing:-0.02em">{title} <span aria-hidden="true">→</span></span></div>
     <div class="media" style="aspect-ratio:21/9"><div class="zoom">{visual && <Visuel projet={visual} />}</div></div>
   </a>
 </section>

@@ -1,6 +1,7 @@
 ---
 import Visuel from '../Visuel.astro';
-import type { VisualId } from '../../types';
+import { t } from '../../i18n/utils';
+import type { LocaleCode, VisualId } from '../../types';
 
 type Hero =
   | { kind: 'construction'; caption: string }
@@ -12,20 +13,22 @@ type Hero =
 
 interface Props {
   hero: Hero;
+  lang?: LocaleCode;
   /** 'card' : vignette d'index ; 'header' : visuel large d'en-tête d'article. */
   variant?: 'card' | 'header';
 }
-const { hero, variant = 'card' } = Astro.props;
+const { hero, variant = 'card', lang = 'fr' } = Astro.props;
+const v = t(lang).journal.visual;
 const header = variant === 'header';
 ---
 
 {hero.kind === 'construction' && (header ? (
-  <svg viewBox="0 0 480 270" width="100%" height="100%" role="img" aria-label="Tracé de construction d'un symbole : cercles et diagonales" style="display:block">
+  <svg viewBox="0 0 480 270" width="100%" height="100%" role="img" aria-label={v.constructionAria} style="display:block">
     <rect width="480" height="270" fill="#EFECE5"></rect>
     <g fill="none" stroke="#C9C3B7" style="stroke-width:0.7"><line x1="0" y1="135" x2="480" y2="135"></line><line x1="240" y1="0" x2="240" y2="270"></line><line x1="105" y1="0" x2="375" y2="270"></line><line x1="375" y1="0" x2="105" y2="270"></line><circle cx="240" cy="135" r="110"></circle><circle cx="240" cy="135" r="20"></circle></g>
     <g fill="none" stroke="#161616" style="stroke-width:1.6"><circle cx="240" cy="135" r="66"></circle><circle cx="286" cy="135" r="20"></circle></g>
     <circle cx="286" cy="135" r="3" fill="#2F4858"></circle>
-    <text x="24" y="250" fill="#6B6862" style="font:500 8px Inter,sans-serif;letter-spacing:1.5px">TRACÉ DE CONSTRUCTION — MODULE 1/3</text>
+    <text x="24" y="250" fill="#6B6862" style="font:500 8px Inter,sans-serif;letter-spacing:1.5px">{v.constructionLabel}</text>
   </svg>
 ) : (
   <svg viewBox="0 0 300 187" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:block">
@@ -37,7 +40,7 @@ const header = variant === 'header';
 ))}
 
 {hero.kind === 'specimen' && (
-  <svg viewBox="0 0 300 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role={header ? 'img' : undefined} aria-label={header ? "Spécimen typographique : É é ç" : undefined} aria-hidden={header ? undefined : 'true'} style="display:block">
+  <svg viewBox="0 0 300 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role={header ? 'img' : undefined} aria-label={header ? v.specimenAria : undefined} aria-hidden={header ? undefined : 'true'} style="display:block">
     <rect width="300" height="200" fill="#E7E2D8"></rect>
     <line x1="20" y1="132" x2="280" y2="132" stroke="#B9B2A5" style="stroke-width:1"></line>
     <line x1="20" y1="66" x2="280" y2="66" stroke="#B9B2A5" style="stroke-width:1"></line>

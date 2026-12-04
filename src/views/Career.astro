@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Visuel from '../components/Visuel.astro';
+import { SITE } from '../config/site';
+import { PROJECTS, getGallery } from '../config/projects';
+import { t, fmt, localizedPath } from '../i18n/utils';
+import type { LocaleCode, VisualId } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+}
+const { lang, urls } = Astro.props;
+const d = t(lang).career;
+const GALLERY = getGallery(lang);
+/** Lien de la galerie vers la pièce `visual` (index 1-based, calculé depuis GALLERY). */
+const galerie = (visual: VisualId) => {
+  const i = GALLERY.findIndex((g) => g.visual === visual);
+  if (i < 0) throw new Error(`parcours: aucune pièce de galerie pour « ${visual} »`);
+  return `${localizedPath('gallery', lang)}?i=${i + 1}`;
+};
+const titleOf = (visual: VisualId) => PROJECTS.find((p) => p.visual === visual)!.title;
+const zoom = (visual: VisualId) => fmt(d.zoom, { title: titleOf(visual) });
+---
+
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description} actif="parcours">
+<main class="wrap" style="padding-top:120px;padding-bottom:120px">
+<div class="g12" style="row-gap:32px;padding-bottom:96px">
+<p class="lbl" style="grid-column:1/13">{d.eyebrow}</p>
+<h1 class="serif" style="grid-column:1/10;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">{d.h1}</h1>
+<p style="grid-column:1/7;margin:0;font-size:19px">{d.lead}</p>
+</div>
+<ol style="list-style:none;margin:0;padding:0">
+{d.items.map((it, i) => (
+<li class:list={['g12 it', { now: i === 0 }]} style={i === d.items.length - 1 ? 'padding-bottom:0' : undefined}>
+<div class="d"><span style="font-size:15px;font-weight:500">{it.dates}</span><span class="mut" style="font-size:14px">{it.place}</span></div>
+<div class="c">
+<div><h2>{it.role}</h2><span class="mut" style="font-size:15px">{it.org}</span></div>
+{it.text && <p>{it.text}</p>}
+{i === 0 && (
+<div class="gal" aria-label={it.gal}>
+{(['ombelle', 'veriane', 'sorbier'] as VisualId[]).map((v) => <a href={galerie(v)} aria-label={zoom(v)}><Visuel projet={v} /></a>)}
+</div>
+)}
+{i === 1 && (
+<div class="gal" aria-label={it.gal}>
+{(['basseville', 'nuit'] as VisualId[]).map((v) => <a href={galerie(v)} aria-label={zoom(v)}><Visuel projet={v} /></a>)}
+<figure class="fig"><span class="lbl" style="position:absolute;left:12px;bottom:10px">{d.photoClient}</span></figure>
+</div>
+)}
+</div>
+</li>
+))}
+</ol>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:120px;padding-top:40px;border-top:1px solid #161616">
+<p class="serif" style="margin:0;font-size:40px;line-height:1.1">{d.cvTitle}</p>
+<a href={SITE.cv.href} download style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 28px;border:1px solid #161616;text-decoration:none;font:500 15px Inter,sans-serif;color:#161616">{d.cvDownload} <span class="mut" style="font-weight:400">{fmt(t(lang).cvLabel, { n: SITE.cv.sizeKb })}</span></a>
+</div>
+</main>
+</Layout>
+
+<style>
+.wrap{max-width:1440px;margin:0 auto;padding-inline:80px;box-sizing:border-box}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.lbl{font:500 12px/1.3 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B6862;margin:0}
+.serif{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400}
+.mut{color:#6B6862}
+.media{position:relative;overflow:hidden;background:#EFECE5}
+.it{position:relative;padding:0 0 88px}
+.it .d{grid-column:1/4;display:flex;flex-direction:column;gap:4px;padding-top:4px}
+.it .c{grid-column:4/12;display:flex;flex-direction:column;gap:16px;padding-left:40px;border-left:1px solid #DDD8CE;position:relative}
+.it .c::before{content:"";position:absolute;left:-5px;top:12px;width:9px;height:9px;border-radius:50%;background:#F7F5F0;border:1px solid #161616;box-sizing:border-box}
+.it.now .c::before{background:#2F4858;border-color:#2F4858}
+.it h2{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:40px;line-height:1.1}
+.it p{margin:0;max-width:36em}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.gal a,.gal .fig{display:block;margin:0;position:relative;aspect-ratio:3/2;overflow:hidden;background:#EFECE5}
+a:focus-visible,button:focus-visible{outline:2px solid #2F4858;outline-offset:3px}
+@media (max-width:1099px){.wrap{padding-inline:40px}.g12{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:20px}.g12>*,.it .d,.it .c{grid-column:1/-1 !important}}
+@media (max-width:699px){.wrap{padding-inline:20px}.g12{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}}
+</style>

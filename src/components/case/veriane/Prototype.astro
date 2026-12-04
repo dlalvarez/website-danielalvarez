@@ -1,10 +1,14 @@
 ---
+import { t, prototypePath } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
 import PrototypeScreen from './PrototypeScreen.astro';
 
 interface Props {
   slug: string;
 }
 const { slug } = Astro.props;
+const { lang = 'fr' } = Astro.props as { lang?: LocaleCode };
+const d = t(lang).caseUi.verianeProto;
 ---
 
 <figure class="proto" data-proto>
@@ -12,18 +16,18 @@ const { slug } = Astro.props;
     <div class="empty" data-empty>
       <div aria-hidden="true" class="phone"></div>
       <div class="card">
-        <span class="lbl">Prototype interactif · 12 écrans</span>
-        <span class="serif t">Parcours « premier mois » de l'application Vériane</span>
-        <span class="d">Hébergé par un service externe : le charger peut déposer des témoins. Rien n'est chargé tant que vous ne cliquez pas.</span>
-        <button type="button" class="load" data-load>Cliquer pour charger <span aria-hidden="true">→</span></button>
+        <span class="lbl">{d.label}</span>
+        <span class="serif t">{d.title}</span>
+        <span class="d">{d.text}</span>
+        <button type="button" class="load" data-load>{d.load} <span aria-hidden="true">→</span></button>
       </div>
     </div>
     <div class="loaded" data-loaded hidden>
       <div class="screen"><PrototypeScreen /></div>
-      <div class="meta"><span>Écran 1 / 12</span><a href={`/projets/${slug}/prototype`}>Plein écran ↗</a></div>
+      <div class="meta"><span>{d.screen}</span><a href={prototypePath(lang, slug)}>{d.full}</a></div>
     </div>
   </div>
-  <figcaption>État par défaut : « cliquer pour charger » (aucune requête externe avant l'action). Une fois chargé, le prototype remplace l'aperçu au même format.</figcaption>
+  <figcaption>{d.caption}</figcaption>
 </figure>
 
 <script>

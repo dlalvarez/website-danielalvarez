@@ -1,0 +1,27 @@
+---
+// Routeur unique : génère chaque page dans chaque langue à partir de `allPages()` (SPEC 07).
+import Home from '../views/Home.astro';
+import Projects from '../views/Projects.astro';
+import Career from '../views/Career.astro';
+import Awards from '../views/Awards.astro';
+import About from '../views/About.astro';
+import Gallery from '../views/Gallery.astro';
+import Contact from '../views/Contact.astro';
+import Legal from '../views/Legal.astro';
+import Case from '../views/Case.astro';
+import Prototype from '../views/Prototype.astro';
+import JournalIndex from '../views/JournalIndex.astro';
+import JournalArticle from '../views/JournalArticle.astro';
+import { allPages, pathParam, type PageDef, type ViewId } from '../i18n/pages';
+
+export async function getStaticPaths() {
+  const pages = await allPages();
+  return pages.map((page) => ({ params: { path: pathParam(page.urls[page.lang]) }, props: { page } }));
+}
+
+const VIEWS = { Home, Projects, Career, Awards, About, Gallery, Contact, Legal, Case, Prototype, JournalIndex, JournalArticle } as Record<ViewId, any>;
+const { page } = Astro.props as { page: PageDef };
+const View = VIEWS[page.view];
+---
+
+<View lang={page.lang} urls={page.urls} {...page.props} />

@@ -1,8 +1,11 @@
 ---
+import { t, localizedPath } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
 import Visuel from '../../Visuel.astro';
 import type { VisualId } from '../../../types';
 
 interface Props {
+  lang: LocaleCode;
   slug: string;
   title: string;
   tagline: string;
@@ -10,14 +13,15 @@ interface Props {
   visual?: VisualId;
   split?: number;
 }
-const { slug, title, tagline, taglineEm, visual, split = 8 } = Astro.props;
+const { lang, slug, title, tagline, taglineEm, visual, split = 8 } = Astro.props;
+const d = t(lang).caseUi;
 const at = taglineEm ? tagline.indexOf(taglineEm) : -1;
 const before = at >= 0 ? tagline.slice(0, at) : tagline;
 const after = at >= 0 ? tagline.slice(at + (taglineEm as string).length) : '';
 ---
 
 <section class="wrap" style="padding-top:96px;padding-bottom:64px">
-  <nav aria-label="Fil d'Ariane" style="font-size:14px;margin-bottom:48px"><a href="/projets" style="color:#6B6862;text-decoration:none">Projets</a> <span class="mut" aria-hidden="true">/</span> <span aria-current="page">{title}</span></nav>
+  <nav aria-label={d.breadcrumb} style="font-size:14px;margin-bottom:48px"><a href={localizedPath('projects', lang)} style="color:#6B6862;text-decoration:none">{d.projects}</a> <span class="mut" aria-hidden="true">/</span> <span aria-current="page">{title}</span></nav>
   <div class="g12" style="row-gap:24px;align-items:end">
     <h1 class="serif" style={`grid-column:1/${split + 1};margin:0;font-size:136px;line-height:0.95;letter-spacing:-0.025em`}>{title}</h1>
     <p class="serif" style={`grid-column:${split + 1}/13;margin:0;font-size:28px;line-height:1.2`}>{before}{at >= 0 && <em>{taglineEm}</em>}{after}</p>

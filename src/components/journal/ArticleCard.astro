@@ -1,35 +1,39 @@
 ---
 import JournalVisual from './JournalVisual.astro';
 import { formatDate, categoryLabel, articleHref, type JournalEntry } from '../../utils/journal';
+import { t, fmt } from '../../i18n/utils';
+import type { LocaleCode } from '../../types';
 
 interface Props {
+  lang: LocaleCode;
   entry: JournalEntry;
   featured?: boolean;
 }
-const { entry, featured = false } = Astro.props;
+const { lang, entry, featured = false } = Astro.props;
+const d = t(lang).journal;
 const { data } = entry;
-const meta = `${categoryLabel(data.category)} · ${data.readingMinutes} min`;
+const meta = `${categoryLabel(lang, data.category)} · ${fmt(d.minutes, { n: data.readingMinutes })}`;
 const zoom = data.hero.kind !== 'photo';
 ---
 
 {featured ? (
-<a href={articleHref(entry)} class="card g12 feat">
+<a href={articleHref(lang, entry)} class="card g12 feat">
   <div class="media" style="grid-column:1/8;aspect-ratio:16/10">
-    {zoom ? <div class="zoom"><JournalVisual hero={data.hero} /></div> : <JournalVisual hero={data.hero} />}
+    {zoom ? <div class="zoom"><JournalVisual hero={data.hero} lang={lang} /></div> : <JournalVisual hero={data.hero} lang={lang} />}
   </div>
   <div class="feat-text">
-    <span class="lbl">À la une · {meta}</span>
+    <span class="lbl">{d.featured} · {meta}</span>
     <h2 class="serif">{data.title}</h2>
     <p class="mut">{data.description}</p>
-    <span style="font-size:14px">{formatDate(data.date)}</span>
+    <span style="font-size:14px">{formatDate(lang, data.date)}</span>
   </div>
 </a>
 ) : (
-<a href={articleHref(entry)} class="card std">
+<a href={articleHref(lang, entry)} class="card std">
   <div class="media" style="aspect-ratio:3/2">
-    {zoom ? <div class="zoom"><JournalVisual hero={data.hero} /></div> : <JournalVisual hero={data.hero} />}
+    {zoom ? <div class="zoom"><JournalVisual hero={data.hero} lang={lang} /></div> : <JournalVisual hero={data.hero} lang={lang} />}
   </div>
-  <span class="lbl">{formatDate(data.date)} · {meta}</span>
+  <span class="lbl">{formatDate(lang, data.date)} · {meta}</span>
   <h3 class="serif">{data.title}</h3>
   <p class="mut">{data.description}</p>
 </a>

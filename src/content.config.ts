@@ -3,8 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const journal = defineCollection({
-  loader: glob({ base: './src/content/journal', pattern: '*.md' }),
+  loader: glob({ base: './src/content/journal', pattern: '**/*.md' }),
   schema: z.object({
+    translationKey: z.string(),                 // identique dans les trois langues
     title: z.string(),
     description: z.string(),                    // chapô
     date: z.coerce.date(),

@@ -1,4 +1,6 @@
 ---
+import { t } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
 import Visuel from '../../Visuel.astro';
 import type { VisualId } from '../../../types';
 
@@ -6,9 +8,10 @@ interface Props {
   posters: Array<{ visual?: VisualId; label: string; format: string; technique: string }>;
 }
 const { posters } = Astro.props;
+const { lang = 'fr' } = Astro.props as { lang?: LocaleCode };
 ---
 
-<ul aria-label="Série d'affiches" class="series">
+<ul aria-label={t(lang).caseUi.aria.posters} class="series">
   {posters.map((p, i) => (
     <li>
       <figure>

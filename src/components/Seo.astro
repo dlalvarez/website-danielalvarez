@@ -1,7 +1,11 @@
 ---
 import { SITE } from '../config/site';
+import { LOCALES, OG_LOCALES, DEFAULT_LOCALE } from '../i18n/utils';
+import type { LocaleCode } from '../types';
 
 interface Props {
+  lang?: LocaleCode;
+  urls?: Record<LocaleCode, string>;
   title: string;
   description: string;
   image?: string;
@@ -10,14 +14,17 @@ interface Props {
   jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, image = SITE.ogImage, type = 'website', noindex = false, jsonLd } = Astro.props;
+const { lang = DEFAULT_LOCALE, urls, title, description, image = SITE.ogImage, type = 'website', noindex = false, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const abs = (path: string) => new URL(path === '/' ? '/' : path + '/', Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+{urls && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(urls[l])} />)}
+{urls && <link rel="alternate" hreflang="x-default" href={abs(urls[DEFAULT_LOCALE])} />}
 <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'} />
 
 <meta property="og:title" content={title} />
@@ -25,7 +32,8 @@ const ogImage = new URL(image, Astro.site).href;
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:locale" content={SITE.ogLocale} />
+<meta property="og:locale" content={OG_LOCALES[lang]} />
+{urls && LOCALES.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALES[l]} />)}
 <meta property="og:site_name" content={SITE.name} />
 
 <meta name="twitter:card" content="summary_large_image" />

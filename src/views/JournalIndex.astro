@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import JournalList from '../components/journal/JournalList.astro';
+import { JOURNAL_PAGE_SIZE, type JournalCategory } from '../config/journal';
+import { categoryLabel, getJournalEntries } from '../utils/journal';
+import { t, fmt } from '../i18n/utils';
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+  kind: 'index' | 'page' | 'category';
+  page?: number;
+  category?: JournalCategory;
+}
+const { lang, urls, kind, page = 1, category } = Astro.props;
+const d = t(lang).journal;
+const all = await getJournalEntries(lang);
+const total = Math.ceil(all.length / JOURNAL_PAGE_SIZE);
+const slice = all.slice((page - 1) * JOURNAL_PAGE_SIZE, page * JOURNAL_PAGE_SIZE);
+const entries = category ? all.filter((e) => e.data.category === category) : slice;
+const label = category ? categoryLabel(lang, category) : '';
+const title = kind === 'index' ? d.indexTitle : kind === 'page' ? fmt(d.pageTitle, { page }) : fmt(d.categoryTitle, { label });
+const description =
+  kind === 'index'
+    ? d.indexDescription
+    : kind === 'page'
+      ? fmt(d.pageDescription, { page, total })
+      : fmt(entries.length > 1 ? d.categoryDescriptionMany : d.categoryDescriptionOne, { label, n: entries.length });
+---
+
+<Layout lang={lang} urls={urls} title={title} description={description} noindex={kind === 'page'} actif="journal">
+{kind === 'category' ? (
+  <JournalList lang={lang} title={`${label}.`} intro={fmt(d.categoryIntro, { label })} entries={entries} current={category} />
+) : (
+  <JournalList lang={lang} title={d.listTitle} intro={d.intro} entries={entries} featured={kind === 'index'} page={page} total={total} />
+)}
+</Layout>

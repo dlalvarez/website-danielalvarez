@@ -1,5 +1,8 @@
 ---
+import { localizeHref } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
 interface Props {
+  lang: LocaleCode;
   id: string;
   title: string;
   paragraphs: string[];
@@ -7,7 +10,7 @@ interface Props {
   joinPrev?: number;
   tight?: boolean;
 }
-const { id, title, paragraphs, link, joinPrev, tight = false } = Astro.props;
+const { lang, id, title, paragraphs, link, joinPrev, tight = false } = Astro.props;
 ---
 
 <section class:list={['wrap', 'blk', { tight }]} style={joinPrev ? `margin-top:${joinPrev}px` : undefined} aria-labelledby={id}>
@@ -15,7 +18,7 @@ const { id, title, paragraphs, link, joinPrev, tight = false } = Astro.props;
     <h2 id={id}>{title}</h2>
     <div class="body">
       {paragraphs.map((p) => <p set:html={p} />)}
-      {link && <a href={link.href} style="font-size:15px;text-decoration:underline;text-underline-offset:5px">{link.label}</a>}
+      {link && <a href={localizeHref(lang, link.href)} style="font-size:15px;text-decoration:underline;text-underline-offset:5px">{link.label}</a>}
     </div>
   </div>
 </section>

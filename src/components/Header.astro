@@ -1,43 +1,48 @@
 ---
-import { NAV, SITE } from '../config/site';
+import { SITE } from '../config/site';
+import { navItems, t, localizedPath } from '../i18n/utils';
 import LangSwitch from './LangSwitch.astro';
-import type { NavId } from '../types';
+import type { LocaleCode, NavId } from '../types';
 
 interface Props {
   actif?: NavId;
-  path: string;
-  esIndispo?: boolean;
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
 }
-const { actif, path, esIndispo = false } = Astro.props;
+const { actif, lang, urls } = Astro.props;
+const d = t(lang);
+const NAV = navItems(lang);
+const home = localizedPath('home', lang);
+const contactHref = localizedPath('contact', lang);
 ---
 
 <header class="site-header">
   <div class="wrap bar">
-    <a href="/" class="brand serif" aria-label={`${SITE.name} — accueil`}>{SITE.name}</a>
-    <nav class="main-nav" aria-label="Navigation principale">
+    <a href={home} class="brand serif" aria-label={`${SITE.name} — ${d.header.home}`}>{SITE.name}</a>
+    <nav class="main-nav" aria-label={d.header.mainNav}>
       {NAV.map((n) => (
         <a href={n.href} class:list={['ul', { cta: n.id === 'contact' }]} aria-current={n.id === actif ? 'page' : undefined}>{n.label}</a>
       ))}
     </nav>
     <div class="right">
-      <div class="lang-wrap"><LangSwitch path={path} esIndispo={esIndispo} variant="header" /></div>
-      <a href="/contact" class="bar-cta" aria-current={actif === 'contact' ? 'page' : undefined}>Contact</a>
+      <div class="lang-wrap"><LangSwitch lang={lang} urls={urls} variant="header" /></div>
+      <a href={contactHref} class="bar-cta" aria-current={actif === 'contact' ? 'page' : undefined}>{d.nav.contact}</a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-mobile" data-menu-open>
-        Menu
+        {d.header.menu}
         <span aria-hidden="true" class="burger"><span></span><span></span></span>
       </button>
     </div>
   </div>
 
-  <div id="menu-mobile" class="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div id="menu-mobile" class="menu" role="dialog" aria-modal="true" aria-label={d.header.menu} hidden>
     <div class="menu-top">
-      <a href="/" class="brand serif">{SITE.name}</a>
+      <a href={home} class="brand serif">{SITE.name}</a>
       <button type="button" class="menu-btn" data-menu-close aria-expanded="true">
-        Fermer
+        {d.header.close}
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="#161616" fill="none" stroke-width="1.5"></path></svg>
       </button>
     </div>
-    <nav aria-label="Menu mobile" class="menu-nav">
+    <nav aria-label={d.header.mobileNav} class="menu-nav">
       <ol>
         {NAV.map((n, i) => (
           <li style={`--i:${i}`}>
@@ -51,10 +56,10 @@ const { actif, path, esIndispo = false } = Astro.props;
       </ol>
     </nav>
     <div class="menu-foot">
-      <LangSwitch path={path} esIndispo={esIndispo} variant="menu" />
+      <LangSwitch lang={lang} urls={urls} variant="menu" />
       <div class="row">
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        <span class="mut">Montréal · <time data-clock>11 h 02</time></span>
+        <span class="mut">{d.header.cityShort} · <time data-clock>11 h 02</time></span>
       </div>
     </div>
   </div>
