@@ -1,3 +1,4 @@
+import { ombelle } from './projects/ombelle';
 import type { CaseStudy, Discipline, GalleryItem, Project, VisualId } from '../types';
 
 export const DISCIPLINES: Array<'Tous' | Discipline> = [
@@ -30,7 +31,9 @@ export const GALLERY: GalleryItem[] = [
 ];
 
 /** Cas d'étude publiés, par slug. Chaque entrée vit dans `src/config/projects/<slug>.ts`. */
-export const CASES: Record<string, CaseStudy> = {};
+export const CASES: Record<string, CaseStudy> = {
+  ombelle,
+};
 
 /** Projet suivant dans l'ordre de PROJECTS (circulaire), en sautant ceux sans cas d'étude. */
 export function getNextProject(slug: string): { title: string; href: string; visual?: VisualId } | undefined {
