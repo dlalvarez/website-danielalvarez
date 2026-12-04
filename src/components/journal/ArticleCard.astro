@@ -1,0 +1,53 @@
+---
+import JournalVisual from './JournalVisual.astro';
+import { formatDate, categoryLabel, articleHref, type JournalEntry } from '../../utils/journal';
+
+interface Props {
+  entry: JournalEntry;
+  featured?: boolean;
+}
+const { entry, featured = false } = Astro.props;
+const { data } = entry;
+const meta = `${categoryLabel(data.category)} · ${data.readingMinutes} min`;
+const zoom = data.hero.kind !== 'photo';
+---
+
+{featured ? (
+<a href={articleHref(entry)} class="card g12 feat">
+  <div class="media" style="grid-column:1/8;aspect-ratio:16/10">
+    {zoom ? <div class="zoom"><JournalVisual hero={data.hero} /></div> : <JournalVisual hero={data.hero} />}
+  </div>
+  <div class="feat-text">
+    <span class="lbl">À la une · {meta}</span>
+    <h2 class="serif">{data.title}</h2>
+    <p class="mut">{data.description}</p>
+    <span style="font-size:14px">{formatDate(data.date)}</span>
+  </div>
+</a>
+) : (
+<a href={articleHref(entry)} class="card std">
+  <div class="media" style="aspect-ratio:3/2">
+    {zoom ? <div class="zoom"><JournalVisual hero={data.hero} /></div> : <JournalVisual hero={data.hero} />}
+  </div>
+  <span class="lbl">{formatDate(data.date)} · {meta}</span>
+  <h3 class="serif">{data.title}</h3>
+  <p class="mut">{data.description}</p>
+</a>
+)}
+
+<style>
+.card{text-decoration:none;color:inherit}
+.feat{grid-column:1/13;row-gap:24px;align-items:end}
+.feat-text{grid-column:9/13;display:flex;flex-direction:column;gap:16px}
+.feat h2{margin:0;font-size:48px;line-height:1.05}
+.feat p{margin:0;font-size:17px}
+.std{display:flex;flex-direction:column;gap:14px}
+.std h3{margin:0;font-size:30px;line-height:1.12}
+.std p{margin:0;font-size:15px;line-height:1.55}
+.zoom{position:absolute;inset:0;transition:transform .6s cubic-bezier(.25,1,.5,1)}
+.card:hover .zoom{transform:scale(1.03)}
+.card:hover h2,.card:hover h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.card:focus-visible{outline:2px solid #2F4858;outline-offset:3px}
+@media (max-width:1099px){.feat{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:20px}.feat>*{grid-column:1/-1 !important}.feat h2{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.zoom{transition:none}}
+</style>
