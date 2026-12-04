@@ -6,9 +6,9 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
-const DIST = join(process.cwd(), 'dist');
+const DIST = join(process.cwd(), 'dist', 'client');
 if (!existsSync(DIST)) {
-  console.error("check-seo: dist/ introuvable. Lancer `npm run build` d'abord.");
+  console.error("check-seo: dist/client/ introuvable. Lancer `npm run build` d'abord.");
   process.exit(2);
 }
 
@@ -40,7 +40,7 @@ const inSitemap = new Set();
 for (const f of walk(DIST).filter((f) => /sitemap-\d+\.xml$/.test(f))) {
   for (const [, loc] of readFileSync(f, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) inSitemap.add(normalize(decode(loc)));
 }
-if (!inSitemap.size) console.warn('check-seo: aucun sitemap-N.xml trouvé dans dist/.');
+if (!inSitemap.size) console.warn('check-seo: aucun sitemap-N.xml trouvé dans dist/client/.');
 
 const errors = [];
 const seenDescriptions = new Map();
