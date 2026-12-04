@@ -7,10 +7,17 @@ import { validateContact, type ContactPayload } from '../utils/contact-validatio
 // Fixé au build ; sans valeur, le formulaire fonctionne en mode démo.
 const ENDPOINT: string = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 
+interface Strings {
+  errors: Record<string, Record<string, string>> & { title: { one: string; many: string } };
+  busyNote: string;
+  fallbackName: string;
+}
+
 export function initContactForm() {
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const success = document.getElementById('contact-success');
   if (!form || !success) return;
+  const I18N: Strings = JSON.parse(document.getElementById('contact-i18n')!.textContent!);
 
   const $ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)!;
   const mail = $<HTMLInputElement>('#c-mail');
@@ -51,16 +58,25 @@ export function initContactForm() {
     };
   }
 
+  type Errors = Record<string, string>;
+  const label = (field: string, code: string) => I18N.errors[field]?.[code] ?? code;
+
+  // Transforme les codes d'erreur (client ou serveur) en liste affichable.
+  function toList(e: Errors) {
+    const list: Array<{ id: string; label: string }> = [];
+    if (e.mail) list.push({ id: 'c-mail', label: label('mail', e.mail) });
+    if (e.message) list.push({ id: 'c-msg', label: label('message', e.message) });
+    if (e.consentement) list.push({ id: 'c-ok', label: label('consentement', e.consentement) });
+    if (e.type) list.push({ id: 'c-type', label: label('type', e.type) });
+    return list;
+  }
+
   function validate() {
     const e = validateContact(readPayload());
-    const errors: Array<{ id: string; label: string }> = [];
     setInvalid(mail, '#e-mail', !!e.mail);
     setInvalid(msg, '#e-msg', !!e.message);
     setInvalid(ok, '#e-ok', !!e.consentement);
-    if (e.mail) errors.push({ id: 'c-mail', label: e.mail });
-    if (e.message) errors.push({ id: 'c-msg', label: e.message });
-    if (e.consentement) errors.push({ id: 'c-ok', label: e.consentement });
-    return errors;
+    return toList(e);
   }
 
   function showErrors(errors: Array<{ id: string; label: string }>) {
@@ -68,7 +84,7 @@ export function initContactForm() {
       box.hidden = true;
       return;
     }
-    $('.errtitle', box).textContent = `${errors.length} champ${errors.length > 1 ? 's' : ''} à corriger avant l'envoi :`;
+    $('.errtitle', box).textContent = errors.length > 1 ? I18N.errors.title.many.replace('{n}', String(errors.length)) : I18N.errors.title.one;
     const ul = $('ul', box);
     ul.replaceChildren(
       ...errors.map((e) => {
@@ -91,14 +107,14 @@ export function initContactForm() {
       else if (el.type === 'checkbox') el.disabled = busy;
       else el.readOnly = busy;
     });
-    status.textContent = busy ? 'Merci de patienter, ne fermez pas la page.' : IDLE_NOTE;
+    status.textContent = busy ? I18N.busyNote : IDLE_NOTE;
   }
 
   function showSuccess(demo: boolean) {
     // Réactiver les champs d'abord : FormData ignore les <select> désactivés.
     setBusy(false);
     const data = new FormData(form!);
-    $('[data-name]', success!).textContent = String(data.get('nom') || '').split(' ')[0] || 'vous';
+    $('[data-name]', success!).textContent = String(data.get('nom') || '').split(' ')[0] || I18N.fallbackName;
     // Libellés visibles (pas les identifiants) pour le récapitulatif.
     const label = (name: string) => {
       const sel = form!.elements.namedItem(name) as HTMLSelectElement;
@@ -132,15 +148,11 @@ export function initContactForm() {
         showSuccess(false);
       } else if (res.status === 400 && data?.errors) {
         setBusy(false);
-        const e = data.errors as Record<string, string>;
+        const e = data.errors as Errors;
         setInvalid(mail, '#e-mail', !!e.mail);
         setInvalid(msg, '#e-msg', !!e.message);
         setInvalid(ok, '#e-ok', !!e.consentement);
-        const list: Array<{ id: string; label: string }> = [];
-        if (e.mail) list.push({ id: 'c-mail', label: e.mail });
-        if (e.message) list.push({ id: 'c-msg', label: e.message });
-        if (e.consentement) list.push({ id: 'c-ok', label: e.consentement });
-        if (e.type) list.push({ id: 'c-type', label: e.type });
+        const list = toList(e);
         if (list.length) showErrors(list);
         else failSend();
       } else {

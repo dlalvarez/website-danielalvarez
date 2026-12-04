@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { DISTINCTION_LINKS } from '../config/distinctions';
+import { t, localizedPath } from '../i18n/utils';
 
 import type { LocaleCode } from '../types';
 
@@ -9,44 +10,33 @@ interface Props {
   urls: Record<LocaleCode, string>;
 }
 const { lang, urls } = Astro.props;
+const d = t(lang).awards;
+const newTab = t(lang).common.newTab;
 ---
 
-<Layout lang={lang} urls={urls} title="Distinctions — Daniel Alvarez"
-  description="Prix, jurys, conférences et passages en balado : les distinctions et les prises de parole de Daniel Alvarez, designer graphique à Montréal." actif="distinctions">
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description} actif="distinctions">
 <main class="wrap" style="padding-top:120px;padding-bottom:120px">
 <div class="g12" style="row-gap:32px;padding-bottom:96px;align-items:end">
-<p class="lbl" style="grid-column:1/13">Distinctions</p>
-<h1 class="serif" style="grid-column:1/9;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">Prix, conférences, jurys.</h1>
-<nav aria-label="Aller à une catégorie" style="grid-column:9/13;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;justify-content:flex-end">
-<a href="#prix" style="text-decoration:none">Prix</a><a href="#nom" style="text-decoration:none">Nominations</a><a href="#conf" style="text-decoration:none">Conférences</a><a href="#expo" style="text-decoration:none">Expositions</a><a href="#jury" style="text-decoration:none">Jurys</a>
+<p class="lbl" style="grid-column:1/13">{d.eyebrow}</p>
+<h1 class="serif" style="grid-column:1/9;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">{d.h1}</h1>
+<nav aria-label={d.navLabel} style="grid-column:9/13;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;justify-content:flex-end">
+{d.groups.map((g) => <a href={`#${g.id}`} style="text-decoration:none">{g.label}</a>)}
 </nav>
 </div>
 
-<section class="g12 grp" aria-labelledby="prix"><h2 id="prix">Prix <span class="mut" style="font-family:Inter,sans-serif;font-size:15px;vertical-align:super">2</span></h2><ul>
-<li><span style="font-size:15px;font-weight:500">2025</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">Prix Grand Nord du design graphique</span><span class="mut" style="font-size:14px">Lauréat — catégorie Identité visuelle</span></div><a href="/projets/ombelle" style="font-size:15px;text-decoration:underline;text-underline-offset:4px;justify-self:end">Brûlerie Ombelle →</a></li>
-<li><span style="font-size:15px;font-weight:500">2023</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">Concours Graphisme d'ici</span><span class="mut" style="font-size:14px">Mention — catégorie Édition</span></div><span style="font-size:15px;justify-self:end">Éditions Basse-Ville</span></li>
+{d.groups.map((g, gi) => (
+<section class="g12 grp" aria-labelledby={g.id} style={gi === d.groups.length - 1 ? 'padding-bottom:0' : undefined}><h2 id={g.id}>{g.label} <span class="mut" style="font-family:Inter,sans-serif;font-size:15px;vertical-align:super">{g.items.length}</span></h2><ul>
+{g.items.map((it) => (
+<li><span style="font-size:15px;font-weight:500">{it.year}</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t" set:html={it.title}></span><span class="mut" style="font-size:14px" set:html={it.sub}></span></div>
+{it.kind === 'p' && <a href={localizedPath('projects', lang, it.ref)} style="font-size:15px;text-decoration:underline;text-underline-offset:4px;justify-self:end">{it.text}</a>}
+{it.kind === 'x' && <a href={DISTINCTION_LINKS[it.ref as keyof typeof DISTINCTION_LINKS]} target="_blank" rel="noopener noreferrer" style="font-size:15px;text-decoration:underline;text-underline-offset:4px;justify-self:end">{it.text}<span class="sr-only-text"> ({newTab})</span></a>}
+{it.kind === 't' && <span style="font-size:15px;justify-self:end">{it.text}</span>}
+{it.kind === 'm' && <span class="mut" style="font-size:15px;justify-self:end">{it.text}</span>}
+</li>
+))}
 </ul></section>
-
-<section class="g12 grp" aria-labelledby="nom"><h2 id="nom">Nominations <span class="mut" style="font-family:Inter,sans-serif;font-size:15px;vertical-align:super">2</span></h2><ul>
-<li><span style="font-size:15px;font-weight:500">2025</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">Rencontres Écrans clairs</span><span class="mut" style="font-size:14px">Finaliste — interface de service public ou privé</span></div><a href="/projets/veriane" style="font-size:15px;text-decoration:underline;text-underline-offset:4px;justify-self:end">Vériane →</a></li>
-<li><span style="font-size:15px;font-weight:500">2024</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">Biennale Lettres d'ici</span><span class="mut" style="font-size:14px">Sélection officielle — affiches</span></div><span style="font-size:15px;justify-self:end">Galerie Lisière</span></li>
-</ul></section>
-
-<section class="g12 grp" aria-labelledby="conf"><h2 id="conf">Conférences <span class="mut" style="font-family:Inter,sans-serif;font-size:15px;vertical-align:super">3</span></h2><ul>
-<li><span style="font-size:15px;font-weight:500">2025</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">« Les identités qui vieillissent bien »</span><span class="mut" style="font-size:14px">Rencontres Forme &amp; Fonction, Montréal</span></div><a href={DISTINCTION_LINKS.captation} target="_blank" rel="noopener noreferrer" style="font-size:15px;text-decoration:underline;text-underline-offset:4px;justify-self:end">Voir la captation ↗<span class="sr-only-text"> (nouvel onglet)</span></a></li>
-<li><span style="font-size:15px;font-weight:500">2024</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">« Concevoir pour trois langues »</span><span class="mut" style="font-size:14px">Atelier, Journées graphiques de l'Estrie</span></div><span class="mut" style="font-size:15px;justify-self:end">Atelier pratique</span></li>
-<li><span style="font-size:15px;font-weight:500">2023</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">« Le papier, ce professeur »</span><span class="mut" style="font-size:14px">Balado Marges, épisode 12</span></div><a href={DISTINCTION_LINKS.balado} target="_blank" rel="noopener noreferrer" style="font-size:15px;text-decoration:underline;text-underline-offset:4px;justify-self:end">Écouter ↗<span class="sr-only-text"> (nouvel onglet)</span></a></li>
-</ul></section>
-
-<section class="g12 grp" aria-labelledby="expo"><h2 id="expo">Expositions <span class="mut" style="font-family:Inter,sans-serif;font-size:15px;vertical-align:super">2</span></h2><ul>
-<li><span style="font-size:15px;font-weight:500">2024</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">Affiches d'ici, 2014 — 2024</span><span class="mut" style="font-size:14px">Exposition collective — Centre d'art La Fabrique Nord</span></div><span class="mut" style="font-size:15px;justify-self:end">3 affiches exposées</span></li>
-<li><span style="font-size:15px;font-weight:500">2023</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">Le livre comme objet</span><span class="mut" style="font-size:14px">Exposition collective — Salon du livre d'artiste de Québec</span></div><span class="mut" style="font-size:15px;justify-self:end">Collection Rive</span></li>
-</ul></section>
-
-<section class="g12 grp" aria-labelledby="jury" style="padding-bottom:0"><h2 id="jury">Jurys <span class="mut" style="font-family:Inter,sans-serif;font-size:15px;vertical-align:super">2</span></h2><ul>
-<li><span style="font-size:15px;font-weight:500">2026</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">Concours Graphisme d'ici</span><span class="mut" style="font-size:14px">Membre du jury — catégorie Identité</span></div><span class="mut" style="font-size:15px;justify-self:end">Mars 2026</span></li>
-<li><span style="font-size:15px;font-weight:500">2024</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">Prix des finissants</span><span class="mut" style="font-size:14px">Président du jury — École de design Riverain</span></div><span class="mut" style="font-size:15px;justify-self:end">Design graphique</span></li>
-</ul></section>
+))}
 </main>
 </Layout>
 

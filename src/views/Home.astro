@@ -2,17 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Visuel from '../components/Visuel.astro';
 import { SITE } from '../config/site';
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE.name,
-  jobTitle: 'Designer graphique',
-  description: SITE.tagline,
-  url: new URL('/', Astro.site).href,
-  email: SITE.email,
-  address: { '@type': 'PostalAddress', addressLocality: 'Montréal', addressRegion: 'QC', addressCountry: 'CA' },
-};
+import { PROJECTS } from '../config/projects';
+import { categoryLabel, formatDate, getJournalEntries, articleHref, journalHref } from '../utils/journal';
+import { t, fmt, localizedPath } from '../i18n/utils';
 import type { LocaleCode } from '../types';
 
 interface Props {
@@ -20,22 +12,55 @@ interface Props {
   urls: Record<LocaleCode, string>;
 }
 const { lang, urls } = Astro.props;
+const d = t(lang).home;
+const projectsHref = localizedPath('projects', lang);
+const href = (slug: string) => localizedPath('projects', lang, slug);
+const byslug = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: d.jobTitle,
+  description: t(lang).site.tagline,
+  url: new URL('/', Astro.site).href,
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Montréal', addressRegion: 'QC', addressCountry: 'CA' },
+};
+
+// Sélection : mise en page éditoriale (colonnes, décalages) propre à chaque carte.
+const SELECTION = [
+  { slug: 'ombelle', cls: 't-p1', style: 'grid-column:1/8', ratio: '4/5' },
+  { slug: 'lisiere', cls: 't-p2', style: 'grid-column:9/13;margin-top:280px', ratio: '3/4' },
+  { slug: 'veriane', cls: 't-p3', style: 'grid-column:3/13', ratio: '16/10' },
+  { slug: 'nuit-oblique', cls: 't-p4', style: 'grid-column:1/6', ratio: '4/5' },
+  { slug: 'basse-ville', cls: 't-p5', style: 'grid-column:7/13;margin-top:200px', ratio: '1/1' },
+  { slug: 'sorbier', cls: 't-p6', style: 'grid-column:4/11', ratio: '3/2' },
+];
+const entries = await getJournalEntries(lang);
+const teaser = (key: string) => {
+  const e = entries.find((x) => x.data.translationKey === key)!;
+  return { href: articleHref(lang, e), meta: `${formatDate(lang, e.data.date)} · ${categoryLabel(lang, e.data.category)}`, ...d.journal.items[key as keyof typeof d.journal.items] };
+};
+const j1 = teaser('logo-never-finished');
+const j2 = teaser('three-languages');
+const j3 = teaser('paper-and-screen');
 ---
 
-<Layout lang={lang} urls={urls} title="Accueil — Daniel Alvarez"
-  description="Designer graphique à Montréal : identités visuelles, direction artistique et interfaces pour des clients culturels, des commerces et des jeunes pousses."
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description}
   jsonLd={jsonLd}>
 <main>
-<section aria-label="Présentation" style="padding:40px 0 48px">
+<section aria-label={d.hero.aria} style="padding:40px 0 48px">
 <div class="wrap">
 <div class="g12" style="row-gap:32px">
-<p class="lbl" style="grid-column:1/13">Designer — Identité visuelle & direction artistique · Montréal</p>
-<h1 class="serif ts-display" style="grid-column:1/12;margin:0;font-size:136px;line-height:0.95;letter-spacing:-0.025em;text-wrap:balance">Je conçois des identités qui <em style="font-style:italic">durent.</em></h1>
+<p class="lbl" style="grid-column:1/13">{d.hero.eyebrow}</p>
+<h1 class="serif ts-display" style="grid-column:1/12;margin:0;font-size:136px;line-height:0.95;letter-spacing:-0.025em;text-wrap:balance"><Fragment set:html={d.hero.h1} /></h1>
 <div style="grid-column:1/6;display:flex;flex-direction:column;gap:20px;margin-top:24px">
-<p style="margin:0;display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.4"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--color-accent);flex:none"></span>Nouveaux projets à partir du printemps 2027</p>
-<a href="#selection" class="ul" style="align-self:flex-start;font-size:15px;line-height:1.4;color:var(--color-ink)">Voir le travail sélectionné ↓</a>
+<p style="margin:0;display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.4"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--color-accent);flex:none"></span>{d.hero.availability}</p>
+<a href="#selection" class="ul" style="align-self:flex-start;font-size:15px;line-height:1.4;color:var(--color-ink)">{d.hero.seeWork}</a>
 </div>
-<p style="grid-column:7/12;margin:24px 0 0;font-size:19px;line-height:1.6;color:var(--color-ink);max-width:34em">J'accompagne entreprises, institutions culturelles et jeunes pousses dans la création de marques claires et durables, du nom au système complet, de l'affiche à l'écran.</p>
+<p style="grid-column:7/12;margin:24px 0 0;font-size:19px;line-height:1.6;color:var(--color-ink);max-width:34em">{d.hero.lead}</p>
 </div>
 </div>
 </section>
@@ -43,78 +68,26 @@ const { lang, urls } = Astro.props;
 <section id="selection" aria-labelledby="sel-t" style="padding:0 0 160px">
 <div class="wrap">
 <div class="g12" style="align-items:end;row-gap:24px;padding:32px 0 40px;border-top:1px solid var(--color-line)">
-<p class="lbl" style="grid-column:1/4">(01) Travail sélectionné</p>
-<h2 id="sel-t" class="serif ts-h2" style="grid-column:4/11;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">Six projets récents, de la marque au système.</h2>
-<a href="/projets" class="ul" style="grid-column:11/13;justify-self:end;font-size:15px;line-height:1.4;color:var(--color-ink)">Tous les projets →</a>
+<p class="lbl" style="grid-column:1/4">{d.selection.eyebrow}</p>
+<h2 id="sel-t" class="serif ts-h2" style="grid-column:4/11;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">{d.selection.h2}</h2>
+<a href={projectsHref} class="ul" style="grid-column:11/13;justify-self:end;font-size:15px;line-height:1.4;color:var(--color-ink)">{d.selection.all}</a>
 </div>
 <div class="g12" style="row-gap:120px">
-
-<article class="t-p1" style="grid-column:1/8">
-<a href="/projets/ombelle" class="card pcard" aria-label="Brûlerie Ombelle, étude de cas">
-<div class="media" style="aspect-ratio:4/5"><div class="zoom"><Visuel projet="ombelle" /></div></div>
+{SELECTION.map((it) => {
+  const p = byslug(it.slug);
+  return (
+<article class={it.cls} style={it.style}>
+<a href={href(it.slug)} class="card pcard" aria-label={fmt(d.caseAria, { title: p.title })}>
+<div class="media" style={`aspect-ratio:${it.ratio}`}><div class="zoom"><Visuel projet={p.visual!} /></div></div>
 <div class="pm">
-<span class="lbl">01</span>
-<div class="pt"><h3 class="serif">Brûlerie Ombelle</h3><span class="psub">Identité visuelle · Packaging</span></div>
-<span class="pyr">2025</span>
+<span class="lbl">{p.num}</span>
+<div class="pt"><h3 class="serif">{p.title}</h3><span class="psub">{t(lang).projects.categories[it.slug as keyof ReturnType<typeof t>['projects']['categories']]}</span></div>
+<span class="pyr">{p.year}</span>
 </div>
 </a>
 </article>
-
-<article class="t-p2" style="grid-column:9/13;margin-top:280px">
-<a href="/projets/lisiere" class="card pcard" aria-label="Galerie Lisière, étude de cas">
-<div class="media" style="aspect-ratio:3/4"><div class="zoom"><Visuel projet="lisiere" /></div></div>
-<div class="pm">
-<span class="lbl">02</span>
-<div class="pt"><h3 class="serif">Galerie Lisière</h3><span class="psub">Identité visuelle · Affiches</span></div>
-<span class="pyr">2024</span>
-</div>
-</a>
-</article>
-
-<article class="t-p3" style="grid-column:3/13">
-<a href="/projets/veriane" class="card pcard" aria-label="Vériane, étude de cas">
-<div class="media" style="aspect-ratio:16/10"><div class="zoom"><Visuel projet="veriane" /></div></div>
-<div class="pm">
-<span class="lbl">03</span>
-<div class="pt"><h3 class="serif">Vériane</h3><span class="psub">Identité visuelle · UX/UI</span></div>
-<span class="pyr">2025</span>
-</div>
-</a>
-</article>
-
-<article class="t-p4" style="grid-column:1/6">
-<a href="/projets/nuit-oblique" class="card pcard" aria-label="Nuit Oblique, étude de cas">
-<div class="media" style="aspect-ratio:4/5"><div class="zoom"><Visuel projet="nuit" /></div></div>
-<div class="pm">
-<span class="lbl">04</span>
-<div class="pt"><h3 class="serif">Nuit Oblique</h3><span class="psub">Direction artistique · Festival</span></div>
-<span class="pyr">2024</span>
-</div>
-</a>
-</article>
-
-<article class="t-p5" style="grid-column:7/13;margin-top:200px">
-<a href="/projets/basse-ville" class="card pcard" aria-label="Éditions Basse-Ville, étude de cas">
-<div class="media" style="aspect-ratio:1/1"><div class="zoom"><Visuel projet="basseville" /></div></div>
-<div class="pm">
-<span class="lbl">05</span>
-<div class="pt"><h3 class="serif">Éditions Basse-Ville</h3><span class="psub">Édition · Collection Rive</span></div>
-<span class="pyr">2023</span>
-</div>
-</a>
-</article>
-
-<article class="t-p6" style="grid-column:4/11">
-<a href="/projets/sorbier" class="card pcard" aria-label="Maison Sorbier, étude de cas">
-<div class="media" style="aspect-ratio:3/2"><div class="zoom"><Visuel projet="sorbier" /></div></div>
-<div class="pm">
-<span class="lbl">06</span>
-<div class="pt"><h3 class="serif">Maison Sorbier</h3><span class="psub">Identité visuelle · Packaging</span></div>
-<span class="pyr">2025</span>
-</div>
-</a>
-</article>
-
+  );
+})}
 </div>
 </div>
 </section>
@@ -122,19 +95,14 @@ const { lang, urls } = Astro.props;
 <section aria-labelledby="idx-t" style="padding:0 0 160px">
 <div class="wrap">
 <div class="g12" style="align-items:end;row-gap:24px;padding:40px 0 56px;border-top:1px solid var(--color-line)">
-<p class="lbl" style="grid-column:1/4">(02) Index</p>
-<h2 id="idx-t" class="serif ts-h2" style="grid-column:4/11;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">Tous les projets, depuis 2018.</h2>
-<a href="/projets" class="ul" style="grid-column:11/13;justify-self:end;font-size:15px;line-height:1.4;color:var(--color-ink)">Voir l’index complet →</a>
+<p class="lbl" style="grid-column:1/4">{d.index.eyebrow}</p>
+<h2 id="idx-t" class="serif ts-h2" style="grid-column:4/11;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">{d.index.h2}</h2>
+<a href={projectsHref} class="ul" style="grid-column:11/13;justify-self:end;font-size:15px;line-height:1.4;color:var(--color-ink)">{d.index.all}</a>
 </div>
 <ul class="idx-list">
-<li><a href="/projets/ombelle" class="g12 idx"><span>01</span><span class="serif">Brûlerie Ombelle</span><span>Identité visuelle</span><span><span class="idx-arrow" aria-hidden="true">→</span>2025</span></a><div class="idx-prev hide-m" aria-hidden="true"><Visuel projet="ombelle" /></div></li>
-<li><a href="/projets/lisiere" class="g12 idx"><span>02</span><span class="serif">Galerie Lisière</span><span>Identité visuelle</span><span><span class="idx-arrow" aria-hidden="true">→</span>2024</span></a><div class="idx-prev hide-m" aria-hidden="true"><Visuel projet="lisiere" /></div></li>
-<li><a href="/projets/veriane" class="g12 idx"><span>03</span><span class="serif">Vériane</span><span>Identité visuelle · UX/UI</span><span><span class="idx-arrow" aria-hidden="true">→</span>2025</span></a><div class="idx-prev hide-m" aria-hidden="true"><Visuel projet="veriane" /></div></li>
-<li><a href="/projets/nuit-oblique" class="g12 idx"><span>04</span><span class="serif">Nuit Oblique</span><span>Direction artistique</span><span><span class="idx-arrow" aria-hidden="true">→</span>2024</span></a><div class="idx-prev hide-m" aria-hidden="true"><Visuel projet="nuit" /></div></li>
-<li><a href="/projets/basse-ville" class="g12 idx"><span>05</span><span class="serif">Éditions Basse-Ville</span><span>Édition</span><span><span class="idx-arrow" aria-hidden="true">→</span>2023</span></a><div class="idx-prev hide-m" aria-hidden="true"><Visuel projet="basseville" /></div></li>
-<li><a href="/projets/sorbier" class="g12 idx"><span>06</span><span class="serif">Maison Sorbier</span><span>Identité visuelle · Packaging</span><span><span class="idx-arrow" aria-hidden="true">→</span>2025</span></a><div class="idx-prev hide-m" aria-hidden="true"><Visuel projet="sorbier" /></div></li>
-<li><a href="/projets/rivard" class="g12 idx"><span>07</span><span class="serif">Fonderie Rivard</span><span>Design graphique · Signalétique</span><span><span class="idx-arrow" aria-hidden="true">→</span>2022</span></a><div class="idx-prev hide-m" aria-hidden="true"><Visuel projet="rivard" /></div></li>
-<li><a href="/projets/lierre" class="g12 idx"><span>08</span><span class="serif">Coop Habitat Lierre</span><span>Identité visuelle</span><span><span class="idx-arrow" aria-hidden="true">→</span>2021</span></a><div class="idx-prev hide-m" aria-hidden="true"><Visuel projet="lierre" /></div></li>
+{PROJECTS.map((p) => (
+<li><a href={href(p.slug)} class="g12 idx"><span>{p.num}</span><span class="serif">{p.title}</span><span>{d.index.categories[p.slug as keyof typeof d.index.categories]}</span><span><span class="idx-arrow" aria-hidden="true">→</span>{p.year}</span></a><div class="idx-prev hide-m" aria-hidden="true"><Visuel projet={p.visual!} /></div></li>
+))}
 </ul>
 </div>
 </section>
@@ -143,10 +111,10 @@ const { lang, urls } = Astro.props;
 <div class="wrap">
 <div class="g12" style="row-gap:40px;padding-top:40px;border-top:1px solid var(--color-line)">
 <div style="grid-column:1/4;display:flex;flex-direction:column;gap:16px">
-<p class="lbl">(03) Clients</p>
-<h2 id="conf-t" class="serif ts-h2b" style="margin:0;font-size:44px;line-height:1.1;letter-spacing:-0.01em">Ils m'ont confié leur image.</h2>
+<p class="lbl">{d.clients.eyebrow}</p>
+<h2 id="conf-t" class="serif ts-h2b" style="margin:0;font-size:44px;line-height:1.1;letter-spacing:-0.01em">{d.clients.h2}</h2>
 </div>
-<ul aria-label="Clients" class="clients" style="grid-column:4/13;list-style:none;margin:0;padding:0;border-top:1px solid var(--color-line);border-left:1px solid var(--color-line)">
+<ul aria-label={d.clients.aria} class="clients" style="grid-column:4/13;list-style:none;margin:0;padding:0;border-top:1px solid var(--color-line);border-left:1px solid var(--color-line)">
 <li style="height:136px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--color-line);border-bottom:1px solid var(--color-line);color:var(--color-ink-soft)"><span style="font:600 17px Inter,sans-serif;letter-spacing:.34em">OMBELLE</span></li>
 <li style="height:136px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--color-line);border-bottom:1px solid var(--color-line);color:var(--color-ink-soft)"><span class="serif" style="font-size:36px;font-style:italic;letter-spacing:-0.01em">Lisière</span></li>
 <li style="height:136px;display:flex;align-items:center;justify-content:center;gap:10px;border-right:1px solid var(--color-line);border-bottom:1px solid var(--color-line);color:var(--color-ink-soft)"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><polyline points="3,4 11,16 19,4" fill="none" stroke="currentColor" style="stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"></polyline><circle cx="23" cy="3" r="2.5" fill="currentColor"></circle></svg><span style="font:600 26px Inter,sans-serif;letter-spacing:-0.04em">vériane</span></li>
@@ -155,13 +123,13 @@ const { lang, urls } = Astro.props;
 <li style="height:136px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--color-line);border-bottom:1px solid var(--color-line);color:var(--color-ink-soft)"><span class="serif" style="font-size:22px;letter-spacing:.16em">MAISON SORBIER</span></li>
 </ul>
 <div style="grid-column:1/4;display:flex;flex-direction:column;gap:16px;margin-top:56px">
-<p class="lbl">(04) Distinctions</p>
-<a href="/distinctions" class="ul" style="align-self:flex-start;font-size:15px;line-height:1.4;color:var(--color-ink)">Toutes les distinctions →</a>
+<p class="lbl">{d.awards.eyebrow}</p>
+<a href={localizedPath('awards', lang)} class="ul" style="align-self:flex-start;font-size:15px;line-height:1.4;color:var(--color-ink)">{d.awards.all}</a>
 </div>
 <ol class="awards" style="grid-column:4/13;list-style:none;margin:56px 0 0;padding:0">
-<li style="display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--color-ink)"><span class="lbl">2025 · Lauréat</span><span class="serif" style="font-size:28px;line-height:1.15">Prix Grand Nord du design graphique</span><span class="psub">Catégorie Identité visuelle · Brûlerie Ombelle</span></li>
-<li style="display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--color-ink)"><span class="lbl">2024 · Sélection officielle</span><span class="serif" style="font-size:28px;line-height:1.15">Biennale Lettres d'ici</span><span class="psub">Affiches · Galerie Lisière, « Hors champ »</span></li>
-<li style="display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--color-ink)"><span class="lbl">2025 · Conférence</span><span class="serif" style="font-size:28px;line-height:1.15">Rencontres Forme &amp; Fonction</span><span class="psub">« Les identités qui vieillissent bien », Montréal</span></li>
+{d.awards.items.map((a) => (
+<li style="display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--color-ink)"><span class="lbl">{a.meta}</span><span class="serif" style="font-size:28px;line-height:1.15" set:html={a.title}></span><span class="psub" set:html={a.sub}></span></li>
+))}
 </ol>
 </div>
 </div>
@@ -171,26 +139,26 @@ const { lang, urls } = Astro.props;
 <div class="wrap">
 <div class="g12" style="row-gap:40px;padding-top:40px;border-top:1px solid var(--color-line)">
 <div class="t-a1" style="grid-column:1/4;display:flex;flex-direction:column;gap:16px">
-<p class="lbl">(05) À propos</p>
-<div style="position:relative;aspect-ratio:4/5;background:var(--color-surface);margin-top:24px"><span class="lbl" style="position:absolute;left:16px;bottom:14px">Photo — portrait 4:5</span></div>
+<p class="lbl">{d.about.eyebrow}</p>
+<div style="position:relative;aspect-ratio:4/5;background:var(--color-surface);margin-top:24px"><span class="lbl" style="position:absolute;left:16px;bottom:14px">{d.about.photo}</span></div>
 </div>
 <div class="t-a2" style="grid-column:5/12;display:flex;flex-direction:column;gap:32px;padding-top:56px">
-<h2 id="apropos-t" class="serif ts-h2b" style="margin:0;font-size:44px;line-height:1.2;letter-spacing:-0.01em;max-width:22em;text-wrap:pretty">Depuis dix ans, j'aide des marques à trouver une forme juste : des identités simples, solides, pensées pour bien vieillir, bien au-delà du lancement.</h2>
-<p style="margin:0;font-size:19px;line-height:1.6;max-width:36em">Basé à Montréal, je travaille en français, en anglais et en espagnol, seul ou avec un réseau fidèle de photographes, rédacteurs et développeurs.</p>
-<a href="/a-propos" class="btn btn-ghost">En savoir plus sur moi <span aria-hidden="true">→</span></a>
+<h2 id="apropos-t" class="serif ts-h2b" style="margin:0;font-size:44px;line-height:1.2;letter-spacing:-0.01em;max-width:22em;text-wrap:pretty">{d.about.h2}</h2>
+<p style="margin:0;font-size:19px;line-height:1.6;max-width:36em">{d.about.p}</p>
+<a href={localizedPath('about', lang)} class="btn btn-ghost">{d.about.more} <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </div>
 </section>
 
-<section aria-label="Témoignage" style="background:var(--color-surface);padding:144px 0">
+<section aria-label={d.quote.aria} style="background:var(--color-surface);padding:144px 0">
 <div class="wrap">
 <figure class="g12" style="margin:0;row-gap:32px">
-<p class="lbl" style="grid-column:1/3">(06) Témoignage</p>
-<blockquote class="serif ts-quote" style="grid-column:3/12;margin:0;font-size:52px;line-height:1.15;letter-spacing:-0.01em;text-wrap:pretty">« Daniel a traduit vingt ans d'histoire en un système d'une simplicité désarmante. Un an plus tard, toute l'équipe l'utilise sans même y penser. »</blockquote>
+<p class="lbl" style="grid-column:1/3">{d.quote.eyebrow}</p>
+<blockquote class="serif ts-quote" style="grid-column:3/12;margin:0;font-size:52px;line-height:1.15;letter-spacing:-0.01em;text-wrap:pretty">{d.quote.text}</blockquote>
 <figcaption style="grid-column:3/12;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--color-line)">
-<span style="display:flex;flex-direction:column"><span style="font-size:15px;font-weight:500">Hélène Marchand-Roy</span><span class="pyr">Directrice générale, Brûlerie Ombelle</span></span>
-<a href="/projets/ombelle" class="ul" style="font-size:15px;line-height:1.4;color:var(--color-ink)">Voir le projet →</a>
+<span style="display:flex;flex-direction:column"><span style="font-size:15px;font-weight:500">Hélène Marchand-Roy</span><span class="pyr">{d.quote.role}</span></span>
+<a href={href('ombelle')} class="ul" style="font-size:15px;line-height:1.4;color:var(--color-ink)">{d.quote.link}</a>
 </figcaption>
 </figure>
 </div>
@@ -199,28 +167,28 @@ const { lang, urls } = Astro.props;
 <section aria-labelledby="journal-t" style="padding:160px 0">
 <div class="wrap">
 <div class="g12" style="align-items:end;row-gap:24px;padding:40px 0 64px;border-top:1px solid var(--color-line)">
-<p class="lbl" style="grid-column:1/4">(07) Journal</p>
-<h2 id="journal-t" class="serif ts-h2" style="grid-column:4/11;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">Notes d'atelier.</h2>
-<a href="/journal" class="ul" style="grid-column:11/13;justify-self:end;font-size:15px;line-height:1.4;color:var(--color-ink)">Tous les articles →</a>
+<p class="lbl" style="grid-column:1/4">{d.journal.eyebrow}</p>
+<h2 id="journal-t" class="serif ts-h2" style="grid-column:4/11;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">{d.journal.h2}</h2>
+<a href={journalHref(lang)} class="ul" style="grid-column:11/13;justify-self:end;font-size:15px;line-height:1.4;color:var(--color-ink)">{d.journal.all}</a>
 </div>
 <div class="g12" style="row-gap:56px">
-<article class="t-j1" style="grid-column:1/5"><a href="/journal/pourquoi-un-logo-nest-jamais-termine" class="card jcard" aria-label="Pourquoi un logo n’est jamais vraiment terminé, article du journal">
+<article class="t-j1" style="grid-column:1/5"><a href={j1.href} class="card jcard" aria-label={j1.aria}>
 <div class="media" style="aspect-ratio:3/2"><div class="zoom"><svg viewBox="0 0 300 200" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="300" height="200" fill="#EFECE5"></rect><g fill="none" stroke="#C9C3B7" style="stroke-width:1"><line x1="0" y1="100" x2="300" y2="100"></line><line x1="150" y1="0" x2="150" y2="200"></line><line x1="70" y1="20" x2="230" y2="180"></line><line x1="230" y1="20" x2="70" y2="180"></line><circle cx="150" cy="100" r="76"></circle></g><g fill="none" stroke="#161616" style="stroke-width:2"><circle cx="150" cy="100" r="46"></circle><circle cx="182" cy="100" r="14"></circle></g><circle cx="182" cy="100" r="2.5" fill="#2F4858"></circle></svg></div></div>
-<span class="lbl">12 novembre 2026 · Méthode</span>
-<h3 class="serif" style="margin:0;font-size:28px;line-height:1.15">Pourquoi un logo n'est jamais vraiment terminé</h3>
-<p style="margin:0;font-size:15px;line-height:1.55;color:var(--color-ink-muted)">Une identité vit, s'use et s'ajuste. Ce qui compte, c'est de prévoir comment elle évoluera.</p>
+<span class="lbl">{j1.meta}</span>
+<h3 class="serif" style="margin:0;font-size:28px;line-height:1.15">{j1.title}</h3>
+<p style="margin:0;font-size:15px;line-height:1.55;color:var(--color-ink-muted)">{j1.text}</p>
 </a></article>
 <article class="t-j2" style="grid-column:5/9"><div class="jcard">
-<div class="media" style="aspect-ratio:3/2"><div class="zoom"><svg viewBox="0 0 300 200" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="300" height="200" fill="#E7E2D8"></rect><line x1="20" y1="132" x2="280" y2="132" stroke="#B9B2A5" style="stroke-width:1"></line><line x1="20" y1="66" x2="280" y2="66" stroke="#B9B2A5" style="stroke-width:1"></line><text x="150" y="132" fill="#161616" style="font:400 120px 'Instrument Serif',Georgia,serif;text-anchor:middle">Éé ç</text><text x="20" y="178" fill="#6B6862" style="font:500 9px Inter,sans-serif;letter-spacing:1.5px">FR · EN · ES — CAPITALES ACCENTUÉES</text></svg></div></div>
-<span class="lbl">28 octobre 2026 · Typographie</span>
-<h3 class="serif" style="margin:0;font-size:28px;line-height:1.15">Composer en trois langues sans trahir la grille</h3>
-<p style="margin:0;font-size:15px;line-height:1.55;color:var(--color-ink-muted)">Accents, longueurs de mots, guillemets : ce que le bilinguisme québécois exige d'un système typographique.</p>
+<div class="media" style="aspect-ratio:3/2"><div class="zoom"><svg viewBox="0 0 300 200" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="300" height="200" fill="#E7E2D8"></rect><line x1="20" y1="132" x2="280" y2="132" stroke="#B9B2A5" style="stroke-width:1"></line><line x1="20" y1="66" x2="280" y2="66" stroke="#B9B2A5" style="stroke-width:1"></line><text x="150" y="132" fill="#161616" style="font:400 120px 'Instrument Serif',Georgia,serif;text-anchor:middle">Éé ç</text><text x="20" y="178" fill="#6B6862" style="font:500 9px Inter,sans-serif;letter-spacing:1.5px">{d.journal.specimen}</text></svg></div></div>
+<span class="lbl">{j2.meta}</span>
+<h3 class="serif" style="margin:0;font-size:28px;line-height:1.15">{j2.title}</h3>
+<p style="margin:0;font-size:15px;line-height:1.55;color:var(--color-ink-muted)">{j2.text}</p>
 </div></article>
 <article class="t-j3" style="grid-column:9/13"><div class="jcard">
-<div class="media" style="aspect-ratio:3/2"><span class="lbl" style="position:absolute;left:16px;bottom:14px">Photo — atelier, papier 3:2</span></div>
-<span class="lbl">3 octobre 2026 · Matière</span>
-<h3 class="serif" style="margin:0;font-size:28px;line-height:1.15">Ce que le papier m'apprend sur l'écran</h3>
-<p style="margin:0;font-size:15px;line-height:1.55;color:var(--color-ink-muted)">Grammages, marges, silences : quelques leçons d'imprimerie qui rendent une interface plus calme.</p>
+<div class="media" style="aspect-ratio:3/2"><span class="lbl" style="position:absolute;left:16px;bottom:14px">{d.journal.photo}</span></div>
+<span class="lbl">{j3.meta}</span>
+<h3 class="serif" style="margin:0;font-size:28px;line-height:1.15">{j3.title}</h3>
+<p style="margin:0;font-size:15px;line-height:1.55;color:var(--color-ink-muted)">{j3.text}</p>
 </div></article>
 </div>
 </div>
@@ -229,11 +197,11 @@ const { lang, urls } = Astro.props;
 <section aria-labelledby="cta-t" style="padding:0 0 160px">
 <div class="wrap">
 <div class="g12" style="row-gap:48px;padding-top:40px;border-top:1px solid var(--color-ink)">
-<p class="lbl" style="grid-column:1/13">(08) Contact</p>
-<h2 id="cta-t" style="grid-column:1/13;margin:0"><a href="/contact" class="serif ts-xl" style="display:inline-block;font-size:clamp(112px,12.8vw,184px);line-height:0.92;letter-spacing:-0.03em;color:var(--color-ink);text-decoration:none">Travaillons <br><em style="font-style:italic">ensemble</em> <span aria-hidden="true" style="font-style:normal">→</span></a></h2>
-<p style="grid-column:1/6;margin:0;font-size:19px;line-height:1.6">Une identité à créer, une marque à refondre, une collaboration en agence ? Parlons-en : je réponds sous 48 heures.</p>
+<p class="lbl" style="grid-column:1/13">{d.cta.eyebrow}</p>
+<h2 id="cta-t" style="grid-column:1/13;margin:0"><a href={localizedPath('contact', lang)} class="serif ts-xl" style="display:inline-block;font-size:clamp(112px,12.8vw,184px);line-height:0.92;letter-spacing:-0.03em;color:var(--color-ink);text-decoration:none"><Fragment set:html={d.cta.h2} /></a></h2>
+<p style="grid-column:1/6;margin:0;font-size:19px;line-height:1.6">{d.cta.text}</p>
 <div style="grid-column:7/13;display:flex;align-items:center;gap:32px;flex-wrap:wrap;justify-self:end;align-self:end">
-<a href="/contact" class="btn btn-primary">Démarrer un projet <span aria-hidden="true">→</span></a>
+<a href={localizedPath('contact', lang)} class="btn btn-primary">{d.cta.button} <span aria-hidden="true">→</span></a>
 <a href="mailto:hola@danielalvarez.ca" class="ul" style="font-size:17px;line-height:1.4;color:var(--color-ink)">hola@danielalvarez.ca</a>
 </div>
 </div>

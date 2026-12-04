@@ -6,6 +6,7 @@ import { basseVille } from './projects/basse-ville';
 import { sorbier } from './projects/sorbier';
 import { rivard } from './projects/rivard';
 import { lierre } from './projects/lierre';
+import { t } from '../i18n/utils';
 import type { CaseStudy, DisciplineId, GalleryItem, LocaleCode, Project, VisualId } from '../types';
 
 export const DISCIPLINES: Array<'all' | DisciplineId> = ['all', 'identity', 'graphic', 'art-direction', 'editorial', 'ux-ui'];
@@ -21,16 +22,22 @@ export const PROJECTS: Project[] = [
   { num: '08', title: 'Coop Habitat Lierre', disciplines: ['identity'], year: '2021', visual: 'lierre', slug: 'lierre' },
 ];
 
-export const GALLERY: GalleryItem[] = [
-  { visual: 'ombelle', ratio: '4/5', project: 'Brûlerie Ombelle', title: 'Sachets Éthiopie et Colombie', description: 'Papier kraft, impression deux couleurs, étiquette d’origine en serif.' },
-  { visual: 'lisiere', ratio: '3/4', project: 'Galerie Lisière', title: 'Affiche « Hors champ »', description: 'Sérigraphie 60 × 90 cm — le nom traverse la lisière entre noir et blanc.' },
-  { visual: 'veriane', ratio: '16/10', project: 'Vériane', title: 'Logotype, palette et écran d’accueil', description: 'La lettre V devient un graphique ascendant ; la menthe signale les économies.' },
-  { visual: 'nuit', ratio: '4/5', project: 'Nuit Oblique', title: 'Affiche de la 11ᵉ édition', description: 'Une seule contrainte : tout est incliné de 14 degrés.' },
-  { visual: 'basseville', ratio: '1/1', project: 'Éditions Basse-Ville', title: 'Collection Rive', description: 'Trois couvertures, une grille commune, une couleur par genre.' },
-  { visual: 'sorbier', ratio: '3/2', project: 'Maison Sorbier', title: 'Gamme de soins', description: 'Flacon, pot et tube — la baie de sorbier comme seul ornement.' },
-  { visual: 'rivard', ratio: '4/3', project: 'Fonderie Rivard', title: 'Plaques de signalétique', description: 'Acier émaillé, cinq postes numérotés — le parcours du métal, de la réception à l’expédition.' },
-  { visual: 'lierre', ratio: '4/5', project: 'Coop Habitat Lierre', title: 'Façade et logotype', description: 'Une feuille de lierre tracée en un seul geste, déclinée de la boîte aux lettres à l’enseigne.' },
+const GALLERY_BASE: Array<{ visual: VisualId; ratio: string; project: string }> = [
+  { visual: 'ombelle', ratio: '4/5', project: 'Brûlerie Ombelle' },
+  { visual: 'lisiere', ratio: '3/4', project: 'Galerie Lisière' },
+  { visual: 'veriane', ratio: '16/10', project: 'Vériane' },
+  { visual: 'nuit', ratio: '4/5', project: 'Nuit Oblique' },
+  { visual: 'basseville', ratio: '1/1', project: 'Éditions Basse-Ville' },
+  { visual: 'sorbier', ratio: '3/2', project: 'Maison Sorbier' },
+  { visual: 'rivard', ratio: '4/3', project: 'Fonderie Rivard' },
+  { visual: 'lierre', ratio: '4/5', project: 'Coop Habitat Lierre' },
 ];
+
+/** Pièces de la galerie, avec titres et descriptions dans la langue demandée. */
+export function getGallery(lang: LocaleCode): GalleryItem[] {
+  const texts = t(lang).gallery.items as Record<string, { title: string; description: string }>;
+  return GALLERY_BASE.map((g) => ({ ...g, ...texts[g.visual] }));
+}
 
 /** Cas d'étude publiés, par slug. Chaque entrée vit dans `src/config/projects/<slug>.ts`. */
 export const CASES: Record<string, CaseStudy> = {

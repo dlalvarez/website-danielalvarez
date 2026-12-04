@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Visuel from '../components/Visuel.astro';
-import { GALLERY } from '../config/projects';
+import { getGallery } from '../config/projects';
+import { t, localizedPath } from '../i18n/utils';
 import type { LocaleCode } from '../types';
 
 interface Props {
@@ -9,22 +10,24 @@ interface Props {
   urls: Record<LocaleCode, string>;
 }
 const { lang, urls } = Astro.props;
+const d = t(lang).gallery;
+const GALLERY = getGallery(lang);
 ---
 
-<Layout lang={lang} urls={urls} title="Galerie — Daniel Alvarez"
-  description="Galerie plein écran des pièces de Daniel Alvarez : affiches, packaging, signalétique et interfaces, à parcourir une image à la fois." noindex bare>
-  <div role="dialog" aria-modal="true" aria-label="Galerie d'images" class="lb" data-lightbox data-start="2">
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description} noindex bare>
+  <div role="dialog" aria-modal="true" aria-label={d.dialog} class="lb" data-lightbox data-start="2">
     <div class="top">
       <p aria-live="polite" class="count"><span class="cur" data-num>03</span> <span class="mut">/ <span data-total>{String(GALLERY.length).padStart(2, '0')}</span></span></p>
       <span class="serif proj" data-projet></span>
-      <a href="/projets/ombelle" class="close" aria-label="Fermer la galerie" data-close>
-        Fermer
+      <a href={localizedPath('projects', lang, 'ombelle')} class="close" aria-label={d.closeLabel} data-close>
+        {d.close}
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="#161616" fill="none" stroke-width="1.5"></path></svg>
       </a>
     </div>
 
     <div class="stage">
-      <button type="button" class="nav prev" aria-label="Image précédente" data-prev>
+      <button type="button" class="nav prev" aria-label={d.prev} data-prev>
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 L5 9 L11 15" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
       </button>
       <div class="frame-wrap">
@@ -34,7 +37,7 @@ const { lang, urls } = Astro.props;
           </div>
         ))}
       </div>
-      <button type="button" class="nav next" aria-label="Image suivante" data-next>
+      <button type="button" class="nav next" aria-label={d.next} data-next>
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3 L13 9 L7 15" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
       </button>
     </div>
@@ -44,7 +47,7 @@ const { lang, urls } = Astro.props;
         <p class="t" data-titre></p>
         <p class="d mut" data-desc></p>
       </div>
-      <p class="hint">← → pour naviguer · Échap pour fermer</p>
+      <p class="hint">{d.hint}</p>
     </div>
   </div>
   <script type="application/json" id="gallery-data" set:html={JSON.stringify(GALLERY)} />

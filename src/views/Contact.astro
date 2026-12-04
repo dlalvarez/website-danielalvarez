@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config/site';
 
 import { CONTACT_TYPE_IDS, CONTACT_BUDGET_IDS, CONTACT_DELAY_IDS, CONTACT_LIMITS } from '../config/contact';
-import { t } from '../i18n/utils';
+import { t, fmt, localizedPath } from '../i18n/utils';
 import type { LocaleCode } from '../types';
 
 interface Props {
@@ -11,60 +11,63 @@ interface Props {
   urls: Record<LocaleCode, string>;
 }
 const { lang, urls } = Astro.props;
+const d = t(lang).contact;
 const opt = t(lang).options as Record<'type' | 'budget' | 'delay', Record<string, string>>;
+// Textes dont le script du formulaire a besoin (erreurs, état d'envoi).
+const clientStrings = { errors: d.errors, busyNote: d.busyNote, fallbackName: d.success.fallbackName };
 ---
 
-<Layout lang={lang} urls={urls} title="Contact — Daniel Alvarez"
-  description="Écrire à Daniel Alvarez pour un projet d’identité visuelle ou de direction artistique : courriel, réseaux, disponibilités et formulaire de contact." actif="contact">
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description} actif="contact">
   <main class="wrap page">
     <div class="g12 layout">
       <aside class="side">
         <div class="head">
-          <p class="lbl">Contact</p>
-          <h1 class="serif">Parlons de votre projet.</h1>
-          <p>Quelques lignes suffisent. Je réponds personnellement sous 48 heures ouvrables.</p>
+          <p class="lbl">{d.eyebrow}</p>
+          <h1 class="serif">{d.h1}</h1>
+          <p>{d.lead}</p>
         </div>
         <dl class="facts">
-          <div><dt class="lbl">Courriel</dt><dd><a href={`mailto:${SITE.email}`} class="mail">{SITE.email}</a></dd></div>
-          <div><dt class="lbl">Disponibilité</dt><dd class="avail"><span aria-hidden="true" class="pt"></span>Nouveaux projets à partir du printemps 2027</dd></div>
-          <div><dt class="lbl">Atelier</dt><dd>Montréal, Québec — il est <time data-clock>11 h 02</time></dd></div>
-          <div><dt class="lbl">Ailleurs</dt><dd class="soc">{SITE.social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span class="sr-only-text"> (nouvel onglet)</span></a>)}</dd></div>
+          <div><dt class="lbl">{d.facts.email}</dt><dd><a href={`mailto:${SITE.email}`} class="mail">{SITE.email}</a></dd></div>
+          <div><dt class="lbl">{d.facts.availability}</dt><dd class="avail"><span aria-hidden="true" class="pt"></span>{d.facts.availText}</dd></div>
+          <div><dt class="lbl">{d.facts.studio}</dt><dd>{d.facts.studioText} <time data-clock>11 h 02</time></dd></div>
+          <div><dt class="lbl">{d.facts.elsewhere}</dt><dd class="soc">{SITE.social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span class="sr-only-text"> ({t(lang).common.newTab})</span></a>)}</dd></div>
         </dl>
       </aside>
 
       <div class="main">
-        <form id="contact-form" aria-label="Formulaire de contact" novalidate>
+        <form id="contact-form" aria-label={d.formLabel} novalidate>
           <div id="form-errors" role="alert" class="errbox" hidden>
             <p class="errtitle"></p>
             <ul></ul>
           </div>
-          <div class="hp" aria-hidden="true"><label for="c-web">Ne pas remplir</label><input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-          <p class="mut req">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+          <div class="hp" aria-hidden="true"><label for="c-web">{d.honeypot}</label><input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <p class="mut req">{d.required}</p>
           <div class="fg">
-            <div class="fld"><label for="c-nom">Nom *</label><input id="c-nom" name="nom" type="text" autocomplete="name" placeholder="Prénom et nom" /></div>
+            <div class="fld"><label for="c-nom">{d.name}</label><input id="c-nom" name="nom" type="text" autocomplete="name" placeholder={d.namePh} /></div>
             <div class="fld">
-              <label for="c-mail">Courriel *</label>
-              <input id="c-mail" name="mail" type="email" autocomplete="email" placeholder="nom@exemple.ca" aria-describedby="e-mail" />
-              <span class="msg" id="e-mail" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#9B2C1F" stroke-width="1.5"></circle><path d="M8 4.5 V9" stroke="#9B2C1F" stroke-width="1.5"></path><circle cx="8" cy="11.5" r="1" fill="#9B2C1F"></circle></svg>Adresse incomplète — ajoutez le domaine (ex. .ca).</span>
+              <label for="c-mail">{d.mail}</label>
+              <input id="c-mail" name="mail" type="email" autocomplete="email" placeholder={d.mailPh} aria-describedby="e-mail" />
+              <span class="msg" id="e-mail" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#9B2C1F" stroke-width="1.5"></circle><path d="M8 4.5 V9" stroke="#9B2C1F" stroke-width="1.5"></path><circle cx="8" cy="11.5" r="1" fill="#9B2C1F"></circle></svg>{d.mailHint}</span>
             </div>
-            <div class="fld"><label for="c-ent">Entreprise <span class="opt">(facultatif)</span></label><input id="c-ent" name="entreprise" type="text" autocomplete="organization" placeholder="Nom de l'organisation" /></div>
+            <div class="fld"><label for="c-ent">{d.company} <span class="opt">{d.optional}</span></label><input id="c-ent" name="entreprise" type="text" autocomplete="organization" placeholder={d.companyPh} /></div>
             <div class="fld">
-              <label for="c-type">Type de projet *</label>
-              <div class="sel"><select id="c-type" name="type"><option value="">Choisir…</option>{CONTACT_TYPE_IDS.map((id) => <option value={id}>{opt.type[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
-            </div>
-            <div class="fld">
-              <label for="c-bud">Budget <span class="opt">(indicatif)</span></label>
-              <div class="sel"><select id="c-bud" name="budget"><option value="">Choisir…</option>{CONTACT_BUDGET_IDS.map((id) => <option value={id}>{opt.budget[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
+              <label for="c-type">{d.type}</label>
+              <div class="sel"><select id="c-type" name="type"><option value="">{d.choose}</option>{CONTACT_TYPE_IDS.map((id) => <option value={id}>{opt.type[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
             </div>
             <div class="fld">
-              <label for="c-del">Délai souhaité</label>
-              <div class="sel"><select id="c-del" name="delai"><option value="">Choisir…</option>{CONTACT_DELAY_IDS.map((id) => <option value={id}>{opt.delay[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
+              <label for="c-bud">{d.budget} <span class="opt">{d.indicative}</span></label>
+              <div class="sel"><select id="c-bud" name="budget"><option value="">{d.choose}</option>{CONTACT_BUDGET_IDS.map((id) => <option value={id}>{opt.budget[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
+            </div>
+            <div class="fld">
+              <label for="c-del">{d.delay}</label>
+              <div class="sel"><select id="c-del" name="delai"><option value="">{d.choose}</option>{CONTACT_DELAY_IDS.map((id) => <option value={id}>{opt.delay[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
             </div>
             <div class="fld full">
-              <label for="c-msg">Votre projet *</label>
-              <textarea id="c-msg" name="message" maxlength={CONTACT_LIMITS.messageMax} placeholder="Contexte, objectifs, échéances… quelques lignes suffisent." aria-describedby="e-msg"></textarea>
+              <label for="c-msg">{d.message}</label>
+              <textarea id="c-msg" name="message" maxlength={CONTACT_LIMITS.messageMax} placeholder={d.messagePh} aria-describedby="e-msg"></textarea>
               <div class="msgrow">
-                <span class="msg" id="e-msg" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#9B2C1F" stroke-width="1.5"></circle><path d="M8 4.5 V9" stroke="#9B2C1F" stroke-width="1.5"></path><circle cx="11.5" cy="11.5" r="0"></circle><circle cx="8" cy="11.5" r="1" fill="#9B2C1F"></circle></svg>Décrivez votre projet en quelques phrases (20 caractères minimum).</span>
+                <span class="msg" id="e-msg" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#9B2C1F" stroke-width="1.5"></circle><path d="M8 4.5 V9" stroke="#9B2C1F" stroke-width="1.5"></path><circle cx="11.5" cy="11.5" r="0"></circle><circle cx="8" cy="11.5" r="1" fill="#9B2C1F"></circle></svg>{d.messageHint}</span>
                 <span class="cnt"><span data-count>0</span> / {CONTACT_LIMITS.messageMax}</span>
               </div>
             </div>
@@ -72,40 +75,41 @@ const opt = t(lang).options as Record<'type' | 'budget' | 'delay', Record<string
               <label class="consent" for="c-ok">
                 <input id="c-ok" name="consentement" type="checkbox" aria-describedby="e-ok" />
                 <span class="box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2 L4.8 9 L10 3" fill="none" stroke="#F7F5F0" stroke-width="1.6"></path></svg></span>
-                <span>J'accepte que mes données soient utilisées uniquement pour répondre à ma demande, selon la <a href="/legal">politique de confidentialité</a>. *</span>
+                <span set:html={fmt(d.consent, { legal: localizedPath('legal', lang) })}></span>
               </label>
-              <span class="msg consent-msg" id="e-ok" hidden>Ce consentement est nécessaire pour envoyer le formulaire.</span>
+              <span class="msg consent-msg" id="e-ok" hidden>{d.consentHint}</span>
             </div>
           </div>
           <div id="send-error" role="alert" class="errbox" hidden>
-            <p class="errtitle">Le message n'a pas pu être envoyé.</p>
-            <p class="errtxt">Vos informations sont conservées. Réessayez dans un instant ou écrivez-moi directement à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+            <p class="errtitle">{d.sendError.title}</p>
+            <p class="errtxt">{d.sendError.text}<a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
           </div>
           <div class="actions">
-            <button type="submit" class="send" data-send>Envoyer le message <span aria-hidden="true">→</span></button>
-            <button type="button" class="send busy" data-busy aria-busy="true" disabled hidden><span aria-hidden="true" class="spin"></span>Envoi en cours…</button>
-            <span role="status" class="mut note" data-status>Aucun témoin publicitaire · message transmis par courriel (Resend)</span>
+            <button type="submit" class="send" data-send>{d.send} <span aria-hidden="true">→</span></button>
+            <button type="button" class="send busy" data-busy aria-busy="true" disabled hidden><span aria-hidden="true" class="spin"></span>{d.busy}</button>
+            <span role="status" class="mut note" data-status>{d.note}</span>
           </div>
         </form>
 
         <section id="contact-success" role="status" aria-labelledby="ok-t" class="success" hidden>
           <span aria-hidden="true" class="okmark"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M6 14.5 L11.5 20 L22 8.5" fill="none" stroke="#2E5E3E" stroke-width="1.8"></path></svg></span>
-          <h2 id="ok-t" class="serif">Merci, <span data-name>vous</span>.<br /><em>Message bien reçu.</em></h2>
-          <p class="lead">Je lis chaque demande moi-même. Vous recevrez une réponse d'ici <strong>48 heures ouvrables</strong>.</p>
-          <p class="demo" data-demo hidden>Mode démo — votre message n'a pas été envoyé</p>
+          <h2 id="ok-t" class="serif"><Fragment set:html={d.success.title} /></h2>
+          <p class="lead"><Fragment set:html={d.success.lead} /></p>
+          <p class="demo" data-demo hidden>{d.success.demo}</p>
           <dl class="recap">
-            <dt class="mut">Projet</dt><dd data-type>—</dd>
-            <dt class="mut">Budget</dt><dd data-budget>—</dd>
-            <dt class="mut">Délai</dt><dd data-delai>—</dd>
+            <dt class="mut">{d.success.project}</dt><dd data-type>—</dd>
+            <dt class="mut">{d.success.budget}</dt><dd data-budget>—</dd>
+            <dt class="mut">{d.success.delay}</dt><dd data-delai>—</dd>
           </dl>
           <div class="after">
-            <a href="/projets" class="outline">En attendant, voir les projets <span aria-hidden="true">→</span></a>
-            <button type="button" class="again" data-again>Envoyer un autre message</button>
+            <a href={localizedPath('projects', lang)} class="outline">{d.success.projects} <span aria-hidden="true">→</span></a>
+            <button type="button" class="again" data-again>{d.success.again}</button>
           </div>
         </section>
       </div>
     </div>
   </main>
+  <script type="application/json" id="contact-i18n" set:html={JSON.stringify(clientStrings)} />
 </Layout>
 
 <script>

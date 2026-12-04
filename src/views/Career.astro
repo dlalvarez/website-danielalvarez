@@ -1,82 +1,61 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../config/site';
-import { GALLERY } from '../config/projects';
-import type { VisualId } from '../types';
-
-/** Lien de la galerie vers la pièce `visual` (index 1-based, calculé depuis GALLERY). */
-const galerie = (visual: VisualId) => {
-  const i = GALLERY.findIndex((g) => g.visual === visual);
-  if (i < 0) throw new Error(`parcours: aucune pièce de galerie pour « ${visual} »`);
-  return `/galerie?i=${i + 1}`;
-};
 import Visuel from '../components/Visuel.astro';
-import type { LocaleCode } from '../types';
+import { SITE } from '../config/site';
+import { PROJECTS, getGallery } from '../config/projects';
+import { t, fmt, localizedPath } from '../i18n/utils';
+import type { LocaleCode, VisualId } from '../types';
 
 interface Props {
   lang: LocaleCode;
   urls: Record<LocaleCode, string>;
 }
 const { lang, urls } = Astro.props;
+const d = t(lang).career;
+const GALLERY = getGallery(lang);
+/** Lien de la galerie vers la pièce `visual` (index 1-based, calculé depuis GALLERY). */
+const galerie = (visual: VisualId) => {
+  const i = GALLERY.findIndex((g) => g.visual === visual);
+  if (i < 0) throw new Error(`parcours: aucune pièce de galerie pour « ${visual} »`);
+  return `${localizedPath('gallery', lang)}?i=${i + 1}`;
+};
+const titleOf = (visual: VisualId) => PROJECTS.find((p) => p.visual === visual)!.title;
+const zoom = (visual: VisualId) => fmt(d.zoom, { title: titleOf(visual) });
 ---
 
-<Layout lang={lang} urls={urls} title="Parcours — Daniel Alvarez"
-  description="Dix ans entre imprimerie, agence et studio : le parcours de Daniel Alvarez, de la formation en design graphique à l’indépendance à Montréal." actif="parcours">
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description} actif="parcours">
 <main class="wrap" style="padding-top:120px;padding-bottom:120px">
 <div class="g12" style="row-gap:32px;padding-bottom:96px">
-<p class="lbl" style="grid-column:1/13">Parcours</p>
-<h1 class="serif" style="grid-column:1/10;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">Dix ans entre agences, imprimeries et studio.</h1>
-<p style="grid-column:1/7;margin:0;font-size:19px">Chaque étape m'a appris un métier : l'atelier, la rigueur de l'impression ; l'agence, la conduite de projets ; le studio, la relation directe avec les clients.</p>
+<p class="lbl" style="grid-column:1/13">{d.eyebrow}</p>
+<h1 class="serif" style="grid-column:1/10;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">{d.h1}</h1>
+<p style="grid-column:1/7;margin:0;font-size:19px">{d.lead}</p>
 </div>
 <ol style="list-style:none;margin:0;padding:0">
-<li class="g12 it now">
-<div class="d"><span style="font-size:15px;font-weight:500">2024 — aujourd'hui</span><span class="mut" style="font-size:14px">Montréal</span></div>
+{d.items.map((it, i) => (
+<li class:list={['g12 it', { now: i === 0 }]} style={i === d.items.length - 1 ? 'padding-bottom:0' : undefined}>
+<div class="d"><span style="font-size:15px;font-weight:500">{it.dates}</span><span class="mut" style="font-size:14px">{it.place}</span></div>
 <div class="c">
-<div><h2>Designer indépendant</h2><span class="mut" style="font-size:15px">Studio Daniel Alvarez</span></div>
-<p>Identités visuelles et direction artistique pour des clients culturels, des commerces de quartier et des jeunes pousses technologiques.</p>
-<div class="gal" aria-label="Galerie — studio">
-<a href={galerie("ombelle")} aria-label="Agrandir : Brûlerie Ombelle"><Visuel projet="ombelle" /></a>
-<a href={galerie("veriane")} aria-label="Agrandir : Vériane"><Visuel projet="veriane" /></a>
-<a href={galerie("sorbier")} aria-label="Agrandir : Maison Sorbier"><Visuel projet="sorbier" /></a>
+<div><h2>{it.role}</h2><span class="mut" style="font-size:15px">{it.org}</span></div>
+{it.text && <p>{it.text}</p>}
+{i === 0 && (
+<div class="gal" aria-label={it.gal}>
+{(['ombelle', 'veriane', 'sorbier'] as VisualId[]).map((v) => <a href={galerie(v)} aria-label={zoom(v)}><Visuel projet={v} /></a>)}
 </div>
+)}
+{i === 1 && (
+<div class="gal" aria-label={it.gal}>
+{(['basseville', 'nuit'] as VisualId[]).map((v) => <a href={galerie(v)} aria-label={zoom(v)}><Visuel projet={v} /></a>)}
+<figure class="fig"><span class="lbl" style="position:absolute;left:12px;bottom:10px">{d.photoClient}</span></figure>
+</div>
+)}
 </div>
 </li>
-<li class="g12 it">
-<div class="d"><span style="font-size:15px;font-weight:500">2021 — 2024</span><span class="mut" style="font-size:14px">Montréal</span></div>
-<div class="c">
-<div><h2>Directeur artistique</h2><span class="mut" style="font-size:15px">Atelier Boréal — agence de marque</span></div>
-<p>Direction de onze refontes d'identité pour des clients culturels et institutionnels ; mise en place d'une méthode de systèmes graphiques partagée par six designers.</p>
-<div class="gal" aria-label="Galerie — Atelier Boréal">
-<a href={galerie("basseville")} aria-label="Agrandir : Éditions Basse-Ville"><Visuel projet="basseville" /></a>
-<a href={galerie("nuit")} aria-label="Agrandir : Nuit Oblique"><Visuel projet="nuit" /></a>
-<figure class="fig"><span class="lbl" style="position:absolute;left:12px;bottom:10px">Photo — présentation client, 3:2</span></figure>
-</div>
-</div>
-</li>
-<li class="g12 it">
-<div class="d"><span style="font-size:15px;font-weight:500">2018 — 2021</span><span class="mut" style="font-size:14px">Québec</span></div>
-<div class="c">
-<div><h2>Designer graphique</h2><span class="mut" style="font-size:15px">Studio Cap-Blanc — édition et signalétique</span></div>
-<p>Mise en page de catalogues d'exposition, signalétique de deux bibliothèques municipales et premières identités pour des organismes communautaires.</p>
-</div>
-</li>
-<li class="g12 it">
-<div class="d"><span style="font-size:15px;font-weight:500">2016 — 2018</span><span class="mut" style="font-size:14px">Québec</span></div>
-<div class="c">
-<div><h2>Infographiste</h2><span class="mut" style="font-size:15px">Imprimerie Typoplomb</span></div>
-<p>Préparation de fichiers, épreuves couleur et suivi de presse : la meilleure école pour comprendre le papier et l'encre.</p>
-</div>
-</li>
-<li class="g12 it" style="padding-bottom:0">
-<div class="d"><span style="font-size:15px;font-weight:500">2012 — 2016</span><span class="mut" style="font-size:14px">Formation</span></div>
-<div class="c">
-<div><h2>Baccalauréat en design graphique</h2><span class="mut" style="font-size:15px">École de design Riverain</span></div>
-</div>
-</li>
+))}
 </ol>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:120px;padding-top:40px;border-top:1px solid #161616">
-<p class="serif" style="margin:0;font-size:40px;line-height:1.1">Le parcours complet, en une page.</p>
-<a href={SITE.cv.href} download style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 28px;border:1px solid #161616;text-decoration:none;font:500 15px Inter,sans-serif;color:#161616">Télécharger le CV <span class="mut" style="font-weight:400">{SITE.cv.label}</span></a>
+<p class="serif" style="margin:0;font-size:40px;line-height:1.1">{d.cvTitle}</p>
+<a href={SITE.cv.href} download style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 28px;border:1px solid #161616;text-decoration:none;font:500 15px Inter,sans-serif;color:#161616">{d.cvDownload} <span class="mut" style="font-weight:400">{SITE.cv.label}</span></a>
 </div>
 </main>
 </Layout>

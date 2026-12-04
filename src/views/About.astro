@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config/site';
+import { t, localizedPath } from '../i18n/utils';
 
 import type { LocaleCode } from '../types';
 
@@ -9,91 +10,90 @@ interface Props {
   urls: Record<LocaleCode, string>;
 }
 const { lang, urls } = Astro.props;
+const d = t(lang).about;
 ---
 
-<Layout lang={lang} urls={urls} title="À propos — Daniel Alvarez"
-  description="Daniel Alvarez, designer graphique à Montréal : sa méthode, ses outils et sa façon de travailler avec des clients culturels et des organismes de quartier." actif="apropos">
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description} actif="apropos">
 <main>
 <section class="wrap" style="padding-top:120px;padding-bottom:120px">
 <div class="g12" style="row-gap:32px">
-<p class="lbl" style="grid-column:1/13">À propos</p>
-<h1 class="serif" style="grid-column:1/11;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em;text-wrap:balance">Un designer pour les marques qui veulent <em>durer</em>, pas seulement briller.</h1>
+<p class="lbl" style="grid-column:1/13">{d.eyebrow}</p>
+<h1 class="serif" style="grid-column:1/11;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em;text-wrap:balance"><Fragment set:html={d.h1} /></h1>
 </div>
 </section>
 
 <section class="wrap" style="padding-bottom:160px">
 <div class="g12" style="row-gap:40px">
-<div class="media" style="grid-column:1/6;aspect-ratio:4/5"><span class="lbl ph">Photo — portrait à l'atelier, 4:5</span></div>
+<div class="media" style="grid-column:1/6;aspect-ratio:4/5"><span class="lbl ph">{d.photo}</span></div>
 <div style="grid-column:7/12;display:flex;flex-direction:column;gap:24px;align-self:end">
-<p style="margin:0;font-size:19px;line-height:1.6">Je m'appelle Daniel Alvarez. Installé à Montréal, je dessine des identités visuelles pour des entreprises, des institutions culturelles et des jeunes pousses.</p>
-<p style="margin:0">Avant de fonder mon studio, j'ai été designer graphique chez Studio Cap-Blanc, à Québec, puis directeur artistique chez Atelier Boréal. J'y ai appris que le plus difficile n'est pas de créer un logo, mais de construire un système que d'autres sauront faire vivre.</p>
-<p style="margin:0">Aujourd'hui, je travaille seul ou avec un réseau fidèle de photographes, rédactrices et développeurs — en français, en anglais et en espagnol.</p>
+<p style="margin:0;font-size:19px;line-height:1.6">{d.p1}</p>
+<p style="margin:0">{d.p2}</p>
+<p style="margin:0">{d.p3}</p>
 </div>
 </div>
 </section>
 
 <section class="wrap" aria-labelledby="ap-t" style="padding-bottom:160px">
 <div class="g12 sec">
-<p class="lbl" style="grid-column:1/4">(01) Approche</p>
-<h2 id="ap-t" class="serif" style="grid-column:4/12;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">Trois principes, pour chaque projet.</h2>
+<p class="lbl" style="grid-column:1/4">{d.approach.eyebrow}</p>
+<h2 id="ap-t" class="serif" style="grid-column:4/12;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">{d.approach.h2}</h2>
 <ol style="grid-column:4/13;list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px">
-<li style="display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid #161616"><span class="lbl">01</span><h3 class="serif" style="margin:0;font-size:32px;line-height:1.15">Écouter avant de dessiner</h3><p style="margin:0;font-size:15px;line-height:1.55" class="mut">Entretiens, visites, archives : je commence par comprendre ce qui rend votre organisation singulière.</p></li>
-<li style="display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid #161616"><span class="lbl">02</span><h3 class="serif" style="margin:0;font-size:32px;line-height:1.15">Des systèmes, pas des logos</h3><p style="margin:0;font-size:15px;line-height:1.55" class="mut">Typographie, couleurs, grilles, règles d'usage : une identité doit fonctionner sans moi, sur tous les supports.</p></li>
-<li style="display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid #161616"><span class="lbl">03</span><h3 class="serif" style="margin:0;font-size:32px;line-height:1.15">Penser au jour mille</h3><p style="margin:0;font-size:15px;line-height:1.55" class="mut">Je conçois pour la troisième année autant que pour le lancement : sobriété, souplesse, transmission.</p></li>
+{d.approach.items.map((it, i) => (
+<li style="display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid #161616"><span class="lbl">{String(i + 1).padStart(2, '0')}</span><h3 class="serif" style="margin:0;font-size:32px;line-height:1.15">{it.title}</h3><p style="margin:0;font-size:15px;line-height:1.55" class="mut">{it.text}</p></li>
+))}
 </ol>
 </div>
 </section>
 
 <section class="wrap" aria-labelledby="sv-t" style="padding-bottom:160px">
 <div class="g12 sec">
-<p class="lbl" style="grid-column:1/4">(02) Services</p>
-<h2 id="sv-t" class="serif" style="grid-column:4/12;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">Ce que je fais.</h2>
+<p class="lbl" style="grid-column:1/4">{d.services.eyebrow}</p>
+<h2 id="sv-t" class="serif" style="grid-column:4/12;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">{d.services.h2}</h2>
 <ul style="grid-column:1/13;list-style:none;margin:32px 0 0;padding:0;border-bottom:1px solid #DDD8CE">
-<li class="g12" style="padding:32px 0;border-top:1px solid #DDD8CE;row-gap:12px;align-items:baseline"><span class="lbl" style="grid-column:1/2">01</span><h3 class="serif" style="grid-column:2/6;margin:0;font-size:40px;line-height:1.1">Identité visuelle</h3><p style="grid-column:6/10;margin:0">Stratégie de marque, nom, logo, système graphique complet et guide d'utilisation.</p><span class="mut" style="grid-column:10/13;font-size:14px">Plateforme · logo · charte · gabarits</span></li>
-<li class="g12" style="padding:32px 0;border-top:1px solid #DDD8CE;row-gap:12px;align-items:baseline"><span class="lbl" style="grid-column:1/2">02</span><h3 class="serif" style="grid-column:2/6;margin:0;font-size:40px;line-height:1.1">Design graphique</h3><p style="grid-column:6/10;margin:0">Affiches, éditions, packaging et signalétique qui prolongent le système dans le monde réel.</p><span class="mut" style="grid-column:10/13;font-size:14px">Imprimés · emballages · signalétique</span></li>
-<li class="g12" style="padding:32px 0;border-top:1px solid #DDD8CE;row-gap:12px;align-items:baseline"><span class="lbl" style="grid-column:1/2">03</span><h3 class="serif" style="grid-column:2/6;margin:0;font-size:40px;line-height:1.1">Direction artistique</h3><p style="grid-column:6/10;margin:0">Campagnes, festivals et lancements : je coordonne photographes, illustrateurs et studios.</p><span class="mut" style="grid-column:10/13;font-size:14px">Concept · production · suivi</span></li>
-<li class="g12" style="padding:32px 0;border-top:1px solid #DDD8CE;row-gap:12px;align-items:baseline"><span class="lbl" style="grid-column:1/2">04</span><h3 class="serif" style="grid-column:2/6;margin:0;font-size:40px;line-height:1.1">UX/UI</h3><p style="grid-column:6/10;margin:0">Quand la marque devient produit : interfaces, systèmes de composants, prototypes testés.</p><span class="mut" style="grid-column:10/13;font-size:14px">Parcours · maquettes · design system</span></li>
+{d.services.items.map((it, i) => (
+<li class="g12" style="padding:32px 0;border-top:1px solid #DDD8CE;row-gap:12px;align-items:baseline"><span class="lbl" style="grid-column:1/2">{String(i + 1).padStart(2, '0')}</span><h3 class="serif" style="grid-column:2/6;margin:0;font-size:40px;line-height:1.1">{it.title}</h3><p style="grid-column:6/10;margin:0">{it.text}</p><span class="mut" style="grid-column:10/13;font-size:14px">{it.tags}</span></li>
+))}
 </ul>
 </div>
 </section>
 
 <section class="wrap" aria-labelledby="ou-t" style="padding-bottom:160px">
 <div class="g12 sec">
-<p class="lbl" style="grid-column:1/4">(03) Outils</p>
-<h2 id="ou-t" class="serif" style="grid-column:4/13;margin:0;font-size:32px;line-height:1.15">Les outils changent, la méthode reste.</h2>
+<p class="lbl" style="grid-column:1/4">{d.tools.eyebrow}</p>
+<h2 id="ou-t" class="serif" style="grid-column:4/13;margin:0;font-size:32px;line-height:1.15">{d.tools.h2}</h2>
 <dl style="grid-column:4/13;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:24px">
-<div style="display:flex;flex-direction:column;gap:6px"><dt class="lbl">Dessin</dt><dd style="margin:0;font-size:15px">Illustrator, Glyphs, carnet et crayon</dd></div>
-<div style="display:flex;flex-direction:column;gap:6px"><dt class="lbl">Mise en page</dt><dd style="margin:0;font-size:15px">InDesign, Affinity Publisher</dd></div>
-<div style="display:flex;flex-direction:column;gap:6px"><dt class="lbl">Interfaces</dt><dd style="margin:0;font-size:15px">Figma, Penpot, prototypes HTML</dd></div>
-<div style="display:flex;flex-direction:column;gap:6px"><dt class="lbl">Méthode</dt><dd style="margin:0;font-size:15px">Ateliers de marque, tests utilisateurs, guides vivants</dd></div>
+{d.tools.items.map((it) => (
+<div style="display:flex;flex-direction:column;gap:6px"><dt class="lbl">{it.label}</dt><dd style="margin:0;font-size:15px">{it.text}</dd></div>
+))}
 </dl>
 </div>
 </section>
 
 <section class="wrap" aria-labelledby="cl-t" style="padding-bottom:160px">
 <div class="g12 sec">
-<p class="lbl" style="grid-column:1/4">(04) Clients</p>
-<h2 id="cl-t" class="serif" style="grid-column:4/13;margin:0;font-size:32px;line-height:1.15">Quelques organisations accompagnées depuis 2018.</h2>
+<p class="lbl" style="grid-column:1/4">{d.clients.eyebrow}</p>
+<h2 id="cl-t" class="serif" style="grid-column:4/13;margin:0;font-size:32px;line-height:1.15">{d.clients.h2}</h2>
 <ul style="grid-column:4/13;list-style:none;margin:24px 0 0;padding:0;columns:3 220px;column-gap:24px;font-size:17px;line-height:2.1">
-<li>Brûlerie Ombelle</li><li>Galerie Lisière</li><li>Vériane</li><li>Festival Nuit Oblique</li><li>Éditions Basse-Ville</li><li>Maison Sorbier</li><li>Fonderie Rivard</li><li>Coop Habitat Lierre</li><li>Marché Belvédère</li><li>Ensemble vocal Mi-Carême</li><li>Atelier Boréal (agence)</li><li>Studio Cap-Blanc (agence)</li>
+{d.clients.items.map((c) => <li>{c}</li>)}
 </ul>
 </div>
 </section>
 
 <section class="wrap" style="padding-bottom:160px">
 <div class="g12" style="background:#EFECE5;padding:56px;row-gap:24px;align-items:center;box-sizing:border-box">
-<div style="grid-column:1/8;display:flex;flex-direction:column;gap:8px"><h2 class="serif" style="margin:0;font-size:40px;line-height:1.1">Curriculum vitæ</h2><p class="mut" style="margin:0;font-size:15px">Parcours complet, distinctions et références — mis à jour en novembre 2026.</p></div>
+<div style="grid-column:1/8;display:flex;flex-direction:column;gap:8px"><h2 class="serif" style="margin:0;font-size:40px;line-height:1.1">{d.cv.h2}</h2><p class="mut" style="margin:0;font-size:15px">{d.cv.text}</p></div>
 <div style="grid-column:8/13;justify-self:end;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-<a href={SITE.cv.href} class="btn" download style="border:1px solid #161616;color:#161616">Télécharger le CV <span class="mut" style="font-weight:400">{SITE.cv.label}</span></a>
-<span class="mut" style="font-size:13px">Aussi en EN · ES</span>
+<a href={SITE.cv.href} class="btn" download style="border:1px solid #161616;color:#161616">{d.cv.download} <span class="mut" style="font-weight:400">{SITE.cv.label}</span></a>
+<span class="mut" style="font-size:13px">{d.cv.langs}</span>
 </div>
 </div>
 </section>
 
 <section class="wrap" style="padding-bottom:160px">
 <div class="g12 sec" style="align-items:end">
-<h2 class="serif" style="grid-column:1/9;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">Un projet en tête ?</h2>
-<a href="/contact" class="btn" style="grid-column:10/13;justify-self:end;background:#161616;color:#F7F5F0">Écrivons-nous <span aria-hidden="true">→</span></a>
+<h2 class="serif" style="grid-column:1/9;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">{d.cta.h2}</h2>
+<a href={localizedPath('contact', lang)} class="btn" style="grid-column:10/13;justify-self:end;background:#161616;color:#F7F5F0">{d.cta.button} <span aria-hidden="true">→</span></a>
 </div>
 </section>
 </main>

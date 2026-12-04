@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config/site';
+import { t } from '../i18n/utils';
 
 import type { LocaleCode } from '../types';
 
@@ -9,49 +10,51 @@ interface Props {
   urls: Record<LocaleCode, string>;
 }
 const { lang, urls } = Astro.props;
+const d = t(lang).legal;
 ---
 
-<Layout lang={lang} urls={urls} title="Confidentialité et mentions légales — Daniel Alvarez"
-  description="Politique de confidentialité et mentions légales du site de Daniel Alvarez : données recueillies par le formulaire, durée de conservation et vos droits.">
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description}>
 <main class="wrap" style="padding-top:120px;padding-bottom:160px">
 <div class="g12" style="row-gap:24px;padding-bottom:96px">
-<p class="lbl" style="grid-column:1/13">Informations légales · mise à jour le 1ᵉʳ décembre 2026</p>
-<h1 class="serif" style="grid-column:1/10;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">Confidentialité et mentions légales</h1>
-<p class="mut" style="grid-column:1/8;margin:0;font-size:15px">Texte de travail rédigé pour le prototype — à faire valider par un professionnel du droit avant la mise en ligne.</p>
+<p class="lbl" style="grid-column:1/13">{d.updated}</p>
+<h1 class="serif" style="grid-column:1/10;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">{d.h1}</h1>
+<p class="mut" style="grid-column:1/8;margin:0;font-size:15px">{d.draft}</p>
+{d.priority && <p class="mut" style="grid-column:1/8;margin:0;font-size:15px">{d.priority}</p>}
 </div>
 <div class="g12" style="row-gap:48px">
-<nav class="toc" aria-label="Sommaire">
-<span class="lbl" style="margin-bottom:8px">Sommaire</span>
-<a href="#conf">Politique de confidentialité</a>
-<a href="#donnees" class="mut" style="padding-left:16px;color:#6B6862">Données recueillies</a>
-<a href="#usage" style="padding-left:16px;color:#6B6862">Utilisation et conservation</a>
-<a href="#temoins" style="padding-left:16px;color:#6B6862">Témoins</a>
-<a href="#droits" style="padding-left:16px;color:#6B6862">Vos droits</a>
-<a href="#mentions" style="margin-top:12px">Mentions légales</a>
+<nav class="toc" aria-label={d.tocLabel}>
+<span class="lbl" style="margin-bottom:8px">{d.tocLabel}</span>
+<a href="#conf">{d.toc.conf}</a>
+<a href="#donnees" class="mut" style="padding-left:16px;color:#6B6862">{d.toc.donnees}</a>
+<a href="#usage" style="padding-left:16px;color:#6B6862">{d.toc.usage}</a>
+<a href="#temoins" style="padding-left:16px;color:#6B6862">{d.toc.temoins}</a>
+<a href="#droits" style="padding-left:16px;color:#6B6862">{d.toc.droits}</a>
+<a href="#mentions" style="margin-top:12px">{d.toc.mentions}</a>
 </nav>
 <article class="doc">
-<h2 id="conf">Politique de confidentialité</h2>
-<p>Ce site appartient à Daniel Alvarez, designer graphique établi à Montréal. Je recueille le moins de renseignements personnels possible, et uniquement pour répondre à vos demandes.</p>
-<p>Responsable de la protection des renseignements personnels : Daniel Alvarez — <a href={`mailto:${SITE.email}`} style="text-decoration:underline;text-underline-offset:3px">{SITE.email}</a>.</p>
-<h3 id="donnees">Données recueillies</h3>
-<p>Lorsque vous utilisez le formulaire de contact, je reçois :</p>
-<ul><li>votre nom et votre adresse courriel ;</li><li>le nom de votre organisation, si vous l'indiquez ;</li><li>le type de projet, le budget, le délai et votre message.</li></ul>
-<p>Aucune autre donnée n'est associée à votre identité. Le site ne contient ni publicité ni outil de pistage commercial.</p>
-<h3 id="usage">Utilisation et conservation</h3>
-<p>Ces renseignements servent uniquement à vous répondre et, si nous travaillons ensemble, à préparer une proposition. Ils ne sont jamais vendus. Seul le fournisseur d'envoi de courriel décrit ci-dessous les traite, pour acheminer votre message. Les messages sans suite sont supprimés après 24 mois.</p>
-<p>Le site est hébergé sur un serveur que j'exploite moi-même. Lorsque vous envoyez le formulaire, le message est transmis à ma boîte courriel par <strong>Resend</strong>, fournisseur d'envoi de courriel qui traite votre message et le courriel qui en résulte pour les acheminer. Il peut les traiter hors du Canada. Aucun message n'est enregistré sur le serveur du site. Lieu d'hébergement : <span class="ph">[À CONFIRMER]</span>.</p>
-<h3 id="temoins">Témoins</h3>
-<p>Le site utilise un seul témoin technique pour mémoriser la langue choisie. Les mesures de fréquentation, anonymes et sans témoin, sont réalisées avec un outil auto-hébergé. Les contenus externes (vidéos, prototypes) ne sont chargés qu'après votre clic.</p>
-<h3 id="droits">Vos droits</h3>
-<p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos renseignements, ou retirer votre consentement, en écrivant à l'adresse ci-dessus. Je réponds dans un délai de 30 jours.</p>
+<h2 id="conf">{d.conf.h2}</h2>
+<p>{d.conf.p1}</p>
+<p>{d.conf.p2}<a href={`mailto:${SITE.email}`} style="text-decoration:underline;text-underline-offset:3px">{SITE.email}</a>.</p>
+<h3 id="donnees">{d.data.h3}</h3>
+<p>{d.data.intro}</p>
+<ul><li>{d.data.i1}</li><li>{d.data.i2}</li><li>{d.data.i3}</li></ul>
+<p>{d.data.p}</p>
+<h3 id="usage">{d.usage.h3}</h3>
+<p>{d.usage.p1}</p>
+<p set:html={d.usage.p2}></p>
+<h3 id="temoins">{d.cookies.h3}</h3>
+<p>{d.cookies.p}</p>
+<h3 id="droits">{d.rights.h3}</h3>
+<p>{d.rights.p}</p>
 
-<h2 id="mentions" style="margin-top:96px">Mentions légales</h2>
-<h3>Éditeur</h3>
-<p>Daniel Alvarez, travailleur autonome — Montréal (Québec), Canada<br>Numéro d'entreprise : <span class="ph">[NEQ À COMPLÉTER]</span></p>
-<h3>Propriété intellectuelle</h3>
-<p>Les créations présentées appartiennent à leurs auteurs et clients respectifs et sont reproduites avec leur accord. Toute réutilisation nécessite une autorisation écrite.</p>
-<h3>Crédits</h3>
-<p>Conception et design : Daniel Alvarez. Caractères : Instrument Serif et Inter, sous licence SIL Open Font.</p>
+<h2 id="mentions" style="margin-top:96px">{d.notice.h2}</h2>
+<h3>{d.notice.editor}</h3>
+<p set:html={d.notice.editorP}></p>
+<h3>{d.notice.ip}</h3>
+<p>{d.notice.ipP}</p>
+<h3>{d.notice.credits}</h3>
+<p>{d.notice.creditsP}</p>
 </article>
 </div>
 </main>

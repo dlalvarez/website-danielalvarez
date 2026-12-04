@@ -15,6 +15,7 @@ export interface ContactPayload {
   lang: LocaleCode;
 }
 
+/** Codes d'erreur (le texte affiché vient du dictionnaire de la langue du visiteur). */
 export type ContactErrors = Partial<Record<'mail' | 'message' | 'consentement' | 'type', string>>;
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/;
@@ -23,11 +24,11 @@ export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/;
 export function validateContact(p: ContactPayload): ContactErrors {
   const errors: ContactErrors = {};
   const mail = String(p.mail ?? '').trim();
-  if (!mail) errors.mail = 'Courriel requis';
-  else if (!EMAIL_RE.test(mail)) errors.mail = 'Courriel incomplet';
-  if (String(p.message ?? '').trim().length < CONTACT_LIMITS.messageMin) errors.message = 'Message trop court';
-  else if (String(p.message).length > CONTACT_LIMITS.messageMax) errors.message = 'Message trop long';
-  if (p.consentement !== true) errors.consentement = 'Consentement requis';
+  if (!mail) errors.mail = 'required';
+  else if (!EMAIL_RE.test(mail)) errors.mail = 'incomplete';
+  if (String(p.message ?? '').trim().length < CONTACT_LIMITS.messageMin) errors.message = 'too_short';
+  else if (String(p.message).length > CONTACT_LIMITS.messageMax) errors.message = 'too_long';
+  if (p.consentement !== true) errors.consentement = 'required';
   const isId = (ids: readonly string[], v?: string) => !v || ids.includes(v);
   if (!isId(CONTACT_TYPE_IDS, p.type) || !isId(CONTACT_BUDGET_IDS, p.budget) || !isId(CONTACT_DELAY_IDS, p.delai)) errors.type = 'invalid_option';
   return errors;
