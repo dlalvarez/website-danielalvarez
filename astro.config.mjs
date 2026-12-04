@@ -12,8 +12,8 @@ export default defineConfig({
   site: process.env.SITE_URL || SITE_URL || 'http://localhost:4321',
   integrations: [
     sitemap({
-      // La 404 est déjà exclue par Astro ; on écarte aussi la galerie et les prototypes.
-      filter: (page) => !/\/galerie\/?$/.test(page) && !/\/prototype\/?$/.test(page),
+      // La 404 est déjà exclue par Astro ; on écarte aussi la galerie, les prototypes et les pages 2..N du Journal (noindex).
+      filter: (page) => !/\/galerie\/?$/.test(page) && !/\/prototype\/?$/.test(page) && !/\/journal\/page\/\d+\/?$/.test(page),
     }),
   ],
   i18n: {
