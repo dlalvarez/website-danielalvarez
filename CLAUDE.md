@@ -12,7 +12,8 @@ Portfolio website built on the Astro "basics" starter (Astro 7, Node >=22.23.4, 
 - `npm run build` — production build to `./dist/`
 - `npm run preview` — serve the built site
 - `npm run check:links` — after `npm run build`, fail on `href="#"`, internal links with no file in `dist/`, and `#id` anchors missing on the same page (documented exception: the EN link in journal articles, SPEC 07)
-- `npx astro check` — type check (needs `@astrojs/check` + `typescript`, not installed yet)
+- `npm run check` — `astro check` type check (must stay at 0 errors)
+- `npm run check:seo` — after `npm run build`, validates every `dist/**/*.html`: title, unique description of 70–160 chars, absolute canonical, `og:*`, `twitter:card`, robots vs sitemap. With `NODE_ENV=production` it also fails on `localhost` canonicals.
 
 Per `AGENTS.md`, start the dev server in background mode: `astro dev --background`. Manage it with `astro dev stop`, `astro dev status`, `astro dev logs`.
 
@@ -42,5 +43,11 @@ Articles are a content collection, not pages: never add a per-article `.astro` p
 - **Components** (`src/components/journal/`): `JournalVisual` (6 `hero.kind` visuals, `card` or `header` variant), `ArticleCard`, `CategoryNav`, `Pagination`, `JournalList` (shared listing layout).
 - **Styles:** `.prose` (article body, Markdown output) lives in `src/styles/global.css`.
 - New articles with invented text start with `<!-- PLACEHOLDER: texte fictif -->`.
+
+### SEO (SPEC 05)
+
+- `SITE_URL` env var (see `.env.example`) sets `site` in `astro.config.mjs`; default `http://localhost:4321`. Canonicals, `og:url`/`og:image` and the sitemap derive from it. Set it at deploy time.
+- `Layout.astro` props `title`, `description` (default `SITE.defaultDescription`), `image`, `type`, `noindex`, `jsonLd` feed `src/components/Seo.astro`. Every page needs its own description (70–160 chars). `noindex` on 404, `/galerie`, prototypes and Journal pages 2..N; the sitemap filter in `astro.config.mjs` excludes the same pages.
+- Fonts are self-hosted (`@fontsource/instrument-serif`, `@fontsource/inter`, imported in `Layout.astro`); never add Google Fonts back.
 
 Docs: https://docs.astro.build (routing, components, content collections, styling, i18n guides linked from `AGENTS.md`).

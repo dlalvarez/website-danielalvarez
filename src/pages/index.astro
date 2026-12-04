@@ -1,9 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Visuel from '../components/Visuel.astro';
+import { SITE } from '../config/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: 'Designer graphique',
+  description: SITE.tagline,
+  url: new URL('/', Astro.site).href,
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Montréal', addressRegion: 'QC', addressCountry: 'CA' },
+};
 ---
 
-<Layout title="Accueil — Daniel Alvarez">
+<Layout title="Accueil — Daniel Alvarez"
+  description="Designer graphique à Montréal : identités visuelles, direction artistique et interfaces pour des clients culturels, des commerces et des jeunes pousses."
+  jsonLd={jsonLd}>
 <main>
 <section aria-label="Présentation" style="padding:40px 0 48px">
 <div class="wrap">

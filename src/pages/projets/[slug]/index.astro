@@ -17,9 +17,10 @@ interface Props {
 }
 const { cas } = Astro.props;
 const next = getNextProject(cas.slug);
+const description = `${cas.tagline} Cas d'étude ${cas.title}, par Daniel Alvarez, designer graphique à Montréal.`;
 ---
 
-<Layout title={cas.metaTitle ?? `${cas.title} — cas d'étude`} actif="projets">
+<Layout title={cas.metaTitle ?? `${cas.title} — cas d'étude`} description={description} actif="projets">
 <main>
   <CaseHero slug={cas.slug} title={cas.title} tagline={cas.tagline} taglineEm={cas.taglineEm} visual={cas.visual} split={cas.heroSplit} />
   <CaseFacts facts={cas.facts} />

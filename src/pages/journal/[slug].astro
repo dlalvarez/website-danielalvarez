@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import { SITE } from '../../config/site';
 import JournalVisual from '../../components/journal/JournalVisual.astro';
 import { getJournalEntries, getReadNext, formatDate, categoryLabel, articleHref, categoryHref } from '../../utils/journal';
 
@@ -12,9 +13,21 @@ export async function getStaticPaths() {
 const { entry, next } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+const url = new URL(articleHref(entry), Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.description,
+  datePublished: data.date.toISOString(),
+  inLanguage: 'fr-CA',
+  author: { '@type': 'Person', name: SITE.name, url: new URL('/', Astro.site).href },
+  image: new URL(SITE.ogImage, Astro.site).href,
+  mainEntityOfPage: url,
+};
 ---
 
-<Layout title={`${data.title} — Journal`} description={data.description} actif="journal" esIndispo>
+<Layout title={`${data.title} — Journal`} description={data.description} type="article" jsonLd={jsonLd} actif="journal" esIndispo>
 <main>
 <article>
 <header class="wrap" style="padding-top:96px;padding-bottom:64px">
