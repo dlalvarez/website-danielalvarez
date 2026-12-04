@@ -42,6 +42,7 @@ One view, `src/views/Case.astro`, renders every case study. It is the only case 
 - **Generic blocks** (`src/components/case/blocks/`): `text`, `figure`, `gallery`, `quote`, `video`, plus `CaseHero`, `CaseFacts`, `SectionHeader`, `BlockShell`, `NextProject`. **Custom blocks** (`case/ombelle/`, `case/veriane/`; the only prop is `slug`, passed by `BlockRenderer`) are registered with `shell: true` and rendered inside `BlockShell` (section + numbered header from `section`).
 - **New block type:** add the component, add the type to `BlockType`/`Block`, register it in `blockRegistry`. Case components are imported only from `blockRegistry`, never from a page.
 - **Layout:** `joinPrev` (px) glues a block to the previous one (`tight` is computed in `[slug].astro`); `quote.size` is `'lg' | 'md'`; `CaseStudy.heroSplit` sets the hero title columns (default 8); `metaTitle` overrides the tab title.
+- **Fluid titles:** the `CaseHero` `h1` (`clamp(56px,18vw,136px)`) and the `NextProject` title (`clamp(40px,12vw,88px)`) scale with the viewport so no case overflows at 320 px; desktop sizes are unchanged.
 - **Styles:** shared case styles live in `src/styles/case.css`, imported only by `[slug].astro` (`.cap`, `.ph`, `.next` clash with other pages, so keep them out of `global.css`).
 - **Next project:** `getNextProject(slug)` follows `PROJECTS` order, circular, skipping projects without an entry in `CASES`.
 
