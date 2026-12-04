@@ -1,0 +1,17 @@
+services:
+  site:
+    build:
+      context: .
+      args:
+        PUBLIC_CONTACT_ENDPOINT: /api/contact
+        SITE_URL: ${SITE_URL:-}
+    image: portfolio-daniel:latest
+    container_name: portfolio-daniel
+    restart: unless-stopped
+    ports:
+      - "4321:4321"
+    environment:
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      CONTACT_FROM: ${CONTACT_FROM:-}
+      CONTACT_TO: ${CONTACT_TO:-}
+      RESEND_API_URL: ${RESEND_API_URL:-}
