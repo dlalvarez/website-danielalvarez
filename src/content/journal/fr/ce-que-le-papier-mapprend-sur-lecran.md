@@ -1,4 +1,5 @@
 ---
+translationKey: paper-and-screen
 title: "Ce que le papier m'apprend sur l'écran"
 description: "Grammages, marges, silences : des leçons d'imprimerie pour des interfaces plus calmes."
 date: 2026-10-03

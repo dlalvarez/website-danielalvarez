@@ -23,6 +23,9 @@ export function localizedPath(id: RouteId, lang: LocaleCode, ...tail: Array<stri
   return path === '/' || path === '' ? '/' : path.replace(/\/$/, '');
 }
 
+/** Remplace {clé} par sa valeur : fmt('Page {page}', { page: 2 }). */
+export const fmt = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+
 export const NAV_ROUTES = [
   { id: 'projets', route: 'projects' },
   { id: 'parcours', route: 'career' },

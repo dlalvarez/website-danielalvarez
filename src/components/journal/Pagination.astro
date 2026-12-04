@@ -1,17 +1,23 @@
 ---
+import { journalHref } from '../../utils/journal';
+import { t, fmt, journalPagePath } from '../../i18n/utils';
+import type { LocaleCode } from '../../types';
+
 interface Props {
+  lang: LocaleCode;
   page: number;
   total: number;
 }
-const { page, total } = Astro.props;
-const href = (n: number) => (n === 1 ? '/journal' : `/journal/page/${n}`);
+const { lang, page, total } = Astro.props;
+const d = t(lang).journal;
+const href = (n: number) => (n === 1 ? journalHref(lang) : journalPagePath(lang, n));
 ---
 
 {total > 1 && (
-<nav aria-label="Pagination" class="pag">
-  {page > 1 ? <a href={href(page - 1)} rel="prev">← Plus récents</a> : <span aria-disabled="true" class="off">← Plus récents</span>}
-  <span class="mut">Page {page} sur {total}</span>
-  {page < total ? <a href={href(page + 1)} rel="next">Plus anciens →</a> : <span aria-disabled="true" class="off">Plus anciens →</span>}
+<nav aria-label={d.pagination} class="pag">
+  {page > 1 ? <a href={href(page - 1)} rel="prev">{d.newer}</a> : <span aria-disabled="true" class="off">{d.newer}</span>}
+  <span class="mut">{fmt(d.pageOf, { page, total })}</span>
+  {page < total ? <a href={href(page + 1)} rel="next">{d.older}</a> : <span aria-disabled="true" class="off">{d.older}</span>}
 </nav>
 )}
 

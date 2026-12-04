@@ -1,4 +1,5 @@
 ---
+translationKey: five-questions
 title: "Les cinq questions que je pose avant chaque brief"
 description: "La première réunion décide de la moitié du projet. Voici comment je la prépare."
 date: 2026-09-14

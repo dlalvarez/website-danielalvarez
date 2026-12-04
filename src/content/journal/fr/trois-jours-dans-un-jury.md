@@ -1,4 +1,5 @@
 ---
+translationKey: three-days-jury
 title: "Trois jours dans un jury de design"
 description: "Ce qui distingue un bon projet d'un projet mémorable, vu de l'autre côté de la table."
 date: 2026-03-30

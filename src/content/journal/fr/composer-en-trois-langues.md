@@ -1,4 +1,5 @@
 ---
+translationKey: three-languages
 title: "Composer en trois langues sans trahir la grille"
 description: "Accents, longueurs de mots, guillemets : ce que le multilinguisme exige d'un système."
 date: 2026-10-28

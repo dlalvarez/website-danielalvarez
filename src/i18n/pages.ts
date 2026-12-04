@@ -1,8 +1,8 @@
 import type { LocaleCode } from '../types';
 import { CASES } from '../config/projects';
-import { JOURNAL_PAGE_SIZE, JOURNAL_CATEGORY_IDS } from '../config/journal';
-import { getJournalEntries } from '../utils/journal';
-import { alternates, journalCategoryPath, journalPagePath, localizedPath, prototypePath, LOCALES } from './utils';
+import { JOURNAL_CATEGORIES, JOURNAL_CATEGORY_IDS, JOURNAL_PAGE_SIZE } from '../config/journal';
+import { entryLang, entrySlug, getAllJournalEntries } from '../utils/journal';
+import { alternates, journalCategoryPath, journalPagePath, localizedPath, prototypePath, DEFAULT_LOCALE, LOCALES } from './utils';
 import type { RouteId } from './routes';
 import { ACTIVE_LANGS } from './active';
 
@@ -47,16 +47,25 @@ export async function allPages(): Promise<PageDef[]> {
   }
 
   // Journal : pages 2..N, catégories, articles
-  const entries = await getJournalEntries();
-  const total = Math.ceil(entries.length / JOURNAL_PAGE_SIZE);
+  const all = await getAllJournalEntries();
+  const countOf = (lang: LocaleCode) => all.filter((e) => entryLang(e) === lang).length;
+  const total = Math.ceil(countOf(DEFAULT_LOCALE) / JOURNAL_PAGE_SIZE);
+  const urlsFor = (fn: (l: LocaleCode) => string) => Object.fromEntries(LOCALES.map((l) => [l, fn(l)])) as Record<LocaleCode, string>;
   for (let n = 2; n <= total; n++) {
-    forLangs((lang) => add(lang, 'JournalIndex', Object.fromEntries(LOCALES.map((l) => [l, journalPagePath(l, n)])) as Record<LocaleCode, string>, { kind: 'page', page: n }));
+    forLangs((lang) => add(lang, 'JournalIndex', urlsFor((l) => journalPagePath(l, n)), { kind: 'page', page: n }));
   }
   for (const cat of JOURNAL_CATEGORY_IDS) {
-    forLangs((lang) => add(lang, 'JournalIndex', Object.fromEntries(LOCALES.map((l) => [l, journalCategoryPath(l, cat)])) as Record<LocaleCode, string>, { kind: 'category', category: cat }));
+    forLangs((lang) => add(lang, 'JournalIndex', urlsFor((l) => journalCategoryPath(l, JOURNAL_CATEGORIES[cat].slug[l])), { kind: 'category', category: cat }));
   }
-  for (const e of entries) {
-    forLangs((lang) => add(lang, 'JournalArticle', alternates('journal', e.id), { id: e.id }));
+  // Articles : même translationKey dans les trois langues ; le sélecteur mène au slug traduit.
+  const keys = [...new Set(all.map((e) => e.data.translationKey))];
+  for (const key of keys) {
+    const slugs = Object.fromEntries(all.filter((e) => e.data.translationKey === key).map((e) => [entryLang(e), entrySlug(e)])) as Partial<Record<LocaleCode, string>>;
+    const urls = urlsFor((l) => localizedPath('journal', l, slugs[l] ?? slugs[DEFAULT_LOCALE]!));
+    for (const lang of LOCALES) {
+      const e = all.find((x) => x.data.translationKey === key && entryLang(x) === lang);
+      if (e) add(lang, 'JournalArticle', urls, { id: e.id });
+    }
   }
   return pages;
 }

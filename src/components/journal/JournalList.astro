@@ -3,10 +3,12 @@ import ArticleCard from './ArticleCard.astro';
 import CategoryNav from './CategoryNav.astro';
 import Pagination from './Pagination.astro';
 import type { JournalCategory } from '../../config/journal';
+import { t } from '../../i18n/utils';
+import type { LocaleCode } from '../../types';
 import type { JournalEntry } from '../../utils/journal';
 
 interface Props {
-  lang?: string;
+  lang: LocaleCode;
   title: string;
   intro: string;
   entries: JournalEntry[];
@@ -16,29 +18,29 @@ interface Props {
   page?: number;
   total?: number;
 }
-const { title, intro, entries, featured = false, current, page = 1, total = 1 } = Astro.props;
+const { lang, title, intro, entries, featured = false, current, page = 1, total = 1 } = Astro.props;
 const [first, ...rest] = entries;
 const cards = featured ? rest : entries;
 ---
 
 <main class="wrap" style="padding-top:120px;padding-bottom:160px">
 <div class="g12 head">
-<p class="lbl" style="grid-column:1/13">Journal</p>
+<p class="lbl" style="grid-column:1/13">{t(lang).journal.eyebrow}</p>
 <h1 class="serif" style="grid-column:1/9;margin:0;font-size:88px;line-height:1;letter-spacing:-0.02em">{title}</h1>
 <p style="grid-column:9/13;margin:0;font-size:17px" class="mut">{intro}</p>
 </div>
-<CategoryNav current={current} />
+<CategoryNav lang={lang} current={current} />
 
 {featured && first && (
 <article class="g12" style="row-gap:24px;padding-bottom:120px">
-<ArticleCard entry={first} featured />
+<ArticleCard lang={lang} entry={first} featured />
 </article>
 )}
 
 <ul class="grid">
-{cards.map((e) => <li><ArticleCard entry={e} /></li>)}
+{cards.map((e) => <li><ArticleCard lang={lang} entry={e} /></li>)}
 </ul>
-<Pagination page={page} total={total} />
+<Pagination lang={lang} page={page} total={total} />
 </main>
 
 <style>

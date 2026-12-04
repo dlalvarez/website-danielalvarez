@@ -34,5 +34,25 @@ export const fr = {
       'basse-ville': 'Édition · Collection Rive', sorbier: 'Identité visuelle · Packaging', rivard: 'Design graphique · Signalétique', lierre: 'Identité visuelle',
     },
   },
+  journal: {
+    eyebrow: 'Journal',
+    listTitle: "Notes d'atelier.",
+    intro: "Méthode, typographie, matière : ce que j'apprends en dessinant. Un article par mois, environ.",
+    indexTitle: 'Journal — Daniel Alvarez',
+    indexDescription: 'Le journal de Daniel Alvarez : notes de méthode, typographie, matière et couleur, et coulisses de l’atelier, par un designer graphique de Montréal.',
+    pageTitle: 'Journal, page {page} — Daniel Alvarez',
+    pageDescription: "Journal de Daniel Alvarez, page {page} sur {total} : notes d'atelier sur la méthode, la typographie, la matière et la couleur.",
+    categoryTitle: '{label} — Journal — Daniel Alvarez',
+    categoryDescriptionOne: "Journal de Daniel Alvarez, catégorie « {label} » : {n} note d'atelier d'un designer graphique de Montréal.",
+    categoryDescriptionMany: "Journal de Daniel Alvarez, catégorie « {label} » : {n} notes d'atelier d'un designer graphique de Montréal.",
+    categoryIntro: 'Les articles du Journal classés dans « {label} ».',
+    categoriesNav: 'Catégories', all: 'Tout', featured: 'À la une', minutes: '{n} min',
+    pagination: 'Pagination', newer: '← Plus récents', older: 'Plus anciens →', pageOf: 'Page {page} sur {total}',
+    article: {
+      titleSuffix: 'Journal', breadcrumb: "Fil d'Ariane", by: 'Par', readingTime: '{n} min de lecture', readIn: 'Lire en',
+      readNext: 'À lire ensuite', allArticles: 'Tous les articles →', home: 'Journal',
+    },
+    visual: { constructionAria: "Tracé de construction d'un symbole : cercles et diagonales", constructionLabel: 'TRACÉ DE CONSTRUCTION — MODULE 1/3', specimenAria: 'Spécimen typographique : É é ç' },
+  },
 };
 export type Dictionary = typeof fr;

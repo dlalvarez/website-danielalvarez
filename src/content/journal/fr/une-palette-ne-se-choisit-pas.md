@@ -1,4 +1,5 @@
 ---
+translationKey: palette-not-chosen
 title: "Une palette ne se choisit pas, elle se teste"
 description: "Écran, papier kraft, néon, signalétique : quatre épreuves avant de valider une couleur."
 date: 2026-08-22
