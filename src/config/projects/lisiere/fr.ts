@@ -1,4 +1,4 @@
-import type { CaseStudy } from '../../types';
+import type { CaseStudy } from '../../../types';
 
 // PLACEHOLDER : client, équipe, citation et résultats sont fictifs. À remplacer par les données réelles de Daniel.
 export const lisiere: CaseStudy = {

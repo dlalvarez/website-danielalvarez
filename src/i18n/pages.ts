@@ -37,10 +37,10 @@ export async function allPages(): Promise<PageDef[]> {
   }
 
   // Cas d'étude et prototypes
-  for (const slug of Object.keys(CASES)) {
+  for (const slug of Object.keys(CASES.fr)) {
     forLangs((lang) => {
       add(lang, 'Case', alternates('projects', slug), { slug });
-      if (CASES[slug].blocks.some((b) => b.type === 'prototype')) {
+      if (CASES.fr[slug].blocks.some((b) => b.type === 'prototype')) {
         add(lang, 'Prototype', Object.fromEntries(LOCALES.map((l) => [l, prototypePath(l, slug)])) as Record<LocaleCode, string>, { slug });
       }
     });

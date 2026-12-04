@@ -1,4 +1,4 @@
-import type { CaseStudy } from '../../types';
+import type { CaseStudy } from '../../../types';
 
 export const ombelle: CaseStudy = {
   slug: 'ombelle',

@@ -16,7 +16,7 @@ interface Props {
 }
 const { lang, urls, slug } = Astro.props;
 const cas = getCase(lang, slug);
-const next = getNextProject(lang, slug);
+const next = getNextProject(slug);
 const ui = t(lang).caseUi;
 const description = fmt(ui.description, { tagline: cas.tagline, title: cas.title });
 ---

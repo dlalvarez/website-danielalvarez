@@ -1,11 +1,3 @@
-import { ombelle } from './projects/ombelle';
-import { veriane } from './projects/veriane';
-import { lisiere } from './projects/lisiere';
-import { nuitOblique } from './projects/nuit-oblique';
-import { basseVille } from './projects/basse-ville';
-import { sorbier } from './projects/sorbier';
-import { rivard } from './projects/rivard';
-import { lierre } from './projects/lierre';
 import { t } from '../i18n/utils';
 import type { CaseStudy, DisciplineId, GalleryItem, LocaleCode, Project, VisualId } from '../types';
 
@@ -39,29 +31,25 @@ export function getGallery(lang: LocaleCode): GalleryItem[] {
   return GALLERY_BASE.map((g) => ({ ...g, ...texts[g.visual] }));
 }
 
-/** Cas d'étude publiés, par slug. Chaque entrée vit dans `src/config/projects/<slug>.ts`. */
-export const CASES: Record<string, CaseStudy> = {
-  ombelle,
-  veriane,
-  lisiere,
-  'nuit-oblique': nuitOblique,
-  'basse-ville': basseVille,
-  sorbier,
-  rivard,
-  lierre,
-};
+/** Cas d'étude publiés : `src/config/projects/<slug>/<lang>.ts`, un `CaseStudy` complet par langue (même schéma, SPEC 01). */
+const modules = import.meta.glob<Record<string, CaseStudy>>('./projects/*/*.ts', { eager: true });
+export const CASES: Record<LocaleCode, Record<string, CaseStudy>> = { fr: {}, en: {}, es: {} };
+for (const [path, mod] of Object.entries(modules)) {
+  const [, slug, lang] = path.match(/\.\/projects\/([^/]+)\/(\w+)\.ts$/)!;
+  CASES[lang as LocaleCode][slug] = Object.values(mod)[0];
+}
 
-export function getCase(_lang: LocaleCode, slug: string): CaseStudy {
-  return CASES[slug];
+export function getCase(lang: LocaleCode, slug: string): CaseStudy {
+  return CASES[lang][slug];
 }
 
 /** Projet suivant dans l'ordre de PROJECTS (circulaire), en sautant ceux sans cas d'étude. */
-export function getNextProject(_lang: LocaleCode, slug: string): { title: string; slug: string; visual?: VisualId } | undefined {
+export function getNextProject(slug: string): { title: string; slug: string; visual?: VisualId } | undefined {
   const start = PROJECTS.findIndex((p) => p.slug === slug);
   if (start < 0) return undefined;
   for (let i = 1; i < PROJECTS.length; i++) {
     const p = PROJECTS[(start + i) % PROJECTS.length];
-    if (p.slug !== slug && CASES[p.slug]) return { title: p.title, slug: p.slug, visual: p.visual };
+    if (p.slug !== slug && CASES.fr[p.slug]) return { title: p.title, slug: p.slug, visual: p.visual };
   }
   return undefined;
 }
