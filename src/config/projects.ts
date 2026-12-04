@@ -19,13 +19,13 @@ export const DISCIPLINES: Array<'Tous' | Discipline> = [
 
 export const PROJECTS: Project[] = [
   { num: '01', title: 'Brûlerie Ombelle', disciplines: ['Identité visuelle', 'Design graphique'], category: 'Identité visuelle · Packaging', year: '2025', visual: 'ombelle', href: '/projets/ombelle' },
-  { num: '02', title: 'Galerie Lisière', disciplines: ['Identité visuelle', 'Design graphique'], category: 'Identité visuelle · Affiches', year: '2024', visual: 'lisiere', href: '#' },
+  { num: '02', title: 'Galerie Lisière', disciplines: ['Identité visuelle', 'Design graphique'], category: 'Identité visuelle · Affiches', year: '2024', visual: 'lisiere', href: '/projets/lisiere' },
   { num: '03', title: 'Vériane', disciplines: ['Identité visuelle', 'UX/UI'], category: 'Identité visuelle · UX/UI', year: '2025', visual: 'veriane', href: '/projets/veriane' },
-  { num: '04', title: 'Nuit Oblique', disciplines: ['Direction artistique', 'Design graphique'], category: 'Direction artistique · Festival', year: '2024', visual: 'nuit', href: '#' },
-  { num: '05', title: 'Éditions Basse-Ville', disciplines: ['Édition', 'Design graphique'], category: 'Édition · Collection Rive', year: '2023', visual: 'basseville', href: '#' },
-  { num: '06', title: 'Maison Sorbier', disciplines: ['Identité visuelle'], category: 'Identité visuelle · Packaging', year: '2025', visual: 'sorbier', href: '#' },
-  { num: '07', title: 'Fonderie Rivard', disciplines: ['Design graphique'], category: 'Design graphique · Signalétique', year: '2022', placeholder: 'Photo — signalétique d’atelier, 4:3', href: '#' },
-  { num: '08', title: 'Coop Habitat Lierre', disciplines: ['Identité visuelle'], category: 'Identité visuelle', year: '2021', placeholder: 'Photo — façade de la coopérative, 4:3', href: '#' },
+  { num: '04', title: 'Nuit Oblique', disciplines: ['Direction artistique', 'Design graphique'], category: 'Direction artistique · Festival', year: '2024', visual: 'nuit', href: '/projets/nuit-oblique' },
+  { num: '05', title: 'Éditions Basse-Ville', disciplines: ['Édition', 'Design graphique'], category: 'Édition · Collection Rive', year: '2023', visual: 'basseville', href: '/projets/basse-ville' },
+  { num: '06', title: 'Maison Sorbier', disciplines: ['Identité visuelle'], category: 'Identité visuelle · Packaging', year: '2025', visual: 'sorbier', href: '/projets/sorbier' },
+  { num: '07', title: 'Fonderie Rivard', disciplines: ['Design graphique'], category: 'Design graphique · Signalétique', year: '2022', visual: 'rivard', href: '/projets/rivard' },
+  { num: '08', title: 'Coop Habitat Lierre', disciplines: ['Identité visuelle'], category: 'Identité visuelle', year: '2021', visual: 'lierre', href: '/projets/lierre' },
 ];
 
 export const GALLERY: GalleryItem[] = [
@@ -35,6 +35,8 @@ export const GALLERY: GalleryItem[] = [
   { visual: 'nuit', ratio: '4/5', project: 'Nuit Oblique', title: 'Affiche de la 11ᵉ édition', description: 'Une seule contrainte : tout est incliné de 14 degrés.' },
   { visual: 'basseville', ratio: '1/1', project: 'Éditions Basse-Ville', title: 'Collection Rive', description: 'Trois couvertures, une grille commune, une couleur par genre.' },
   { visual: 'sorbier', ratio: '3/2', project: 'Maison Sorbier', title: 'Gamme de soins', description: 'Flacon, pot et tube — la baie de sorbier comme seul ornement.' },
+  { visual: 'rivard', ratio: '4/3', project: 'Fonderie Rivard', title: 'Plaques de signalétique', description: 'Acier émaillé, cinq postes numérotés — le parcours du métal, de la réception à l’expédition.' },
+  { visual: 'lierre', ratio: '4/5', project: 'Coop Habitat Lierre', title: 'Façade et logotype', description: 'Une feuille de lierre tracée en un seul geste, déclinée de la boîte aux lettres à l’enseigne.' },
 ];
 
 /** Cas d'étude publiés, par slug. Chaque entrée vit dans `src/config/projects/<slug>.ts`. */
