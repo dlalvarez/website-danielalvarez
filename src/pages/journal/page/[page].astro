@@ -18,9 +18,10 @@ export async function getStaticPaths() {
 }
 
 const { page, total, entries } = Astro.props;
+const description = `Journal de Daniel Alvarez, page ${page} sur ${total} : notes d'atelier sur la méthode, la typographie, la matière et la couleur.`;
 ---
 
-<Layout title={`Journal, page ${page} — Daniel Alvarez`} actif="journal">
+<Layout title={`Journal, page ${page} — Daniel Alvarez`} description={description} noindex actif="journal">
 <JournalList
   title="Notes d'atelier."
   intro="Méthode, typographie, matière : ce que j'apprends en dessinant. Un article par mois, environ."

@@ -14,9 +14,10 @@ export async function getStaticPaths() {
 
 const { slug, entries } = Astro.props;
 const label = JOURNAL_CATEGORIES[slug].label;
+const description = `Journal de Daniel Alvarez, catégorie « ${label} » : ${entries.length} note${entries.length > 1 ? 's' : ''} d'atelier d'un designer graphique de Montréal.`;
 ---
 
-<Layout title={`${label} — Journal — Daniel Alvarez`} actif="journal">
+<Layout title={`${label} — Journal — Daniel Alvarez`} description={description} actif="journal">
 <JournalList
   title={`${label}.`}
   intro={`Les articles du Journal classés dans « ${label} ».`}

@@ -14,9 +14,10 @@ interface Props {
   cas: CaseStudy;
 }
 const { cas } = Astro.props;
+const description = `Prototype de ${cas.title} en plein écran : aperçu agrandi de l'écran d'accueil, par Daniel Alvarez, designer graphique.`;
 ---
 
-<Layout title={`Prototype — ${cas.title}`} bare>
+<Layout title={`Prototype — ${cas.title}`} description={description} noindex bare>
   <main class="proto">
     <header class="top">
       <p class="t"><span class="lbl">Prototype</span> <span class="serif">{cas.title}</span></p>

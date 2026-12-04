@@ -1,6 +1,6 @@
 ---
 title: "Pourquoi un logo n'est jamais vraiment terminé"
-description: "Une identité visuelle n'est pas un objet qu'on livre, mais un organisme qu'on confie. Ce qui compte n'est pas qu'elle soit parfaite le jour du lancement — c'est qu'elle sache vieillir."
+description: "Une identité visuelle n'est pas un objet qu'on livre, mais un organisme qu'on confie : l'important est qu'elle sache vieillir."
 date: 2026-11-12
 category: methode
 readingMinutes: 9
