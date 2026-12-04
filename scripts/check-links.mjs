@@ -8,9 +8,9 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
-const DIST = join(process.cwd(), 'dist');
+const DIST = join(process.cwd(), 'dist', 'client');
 if (!existsSync(DIST)) {
-  console.error('check-links: dist/ introuvable. Lancer `npm run build` d\'abord.');
+  console.error('check-links: dist/client/ introuvable. Lancer `npm run build` d\'abord.');
   process.exit(2);
 }
 

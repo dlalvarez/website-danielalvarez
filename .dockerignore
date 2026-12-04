@@ -1,0 +1,15 @@
+node_modules
+dist
+.astro
+.git
+.env
+.env.*
+!.env.example
+.claude
+.agents
+.codex
+.impeccable
+.vscode
+specs
+docs
+*.log

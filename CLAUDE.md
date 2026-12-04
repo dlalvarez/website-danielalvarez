@@ -4,13 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Portfolio website built on the Astro "basics" starter (Astro 7, Node >=22.23.4, strict TypeScript via `astro/tsconfigs/strict`). Still near-starter state: `src/pages/index.astro` renders `src/components/Welcome.astro` inside `src/layouts/Layout.astro`. No tests, linter, or formatter configured. No integrations in `astro.config.mjs`.
+Portfolio website built on the Astro "basics" starter (Astro 7, Node >=22.23.4, strict TypeScript via `astro/tsconfigs/strict`). Still near-starter state: `src/pages/index.astro` renders `src/components/Welcome.astro` inside `src/layouts/Layout.astro`. No tests, linter, or formatter configured. Integrations: `@astrojs/sitemap`; adapter `@astrojs/node` (`standalone`).
 
 ## Commands
 
 - `npm run dev` — dev server at `localhost:4321`
 - `npm run build` — production build to `./dist/`
 - `npm run preview` — serve the built site
+- Build output is `dist/client` (static, what the check scripts read) and `dist/server`. Production: `HOST=0.0.0.0 PORT=4321 node dist/server/entry.mjs`.
+- `docker compose up --build` — container on `localhost:4321` (see `docs/deploy-synology.md`)
 - `npm run check:links` — after `npm run build`, fail on `href="#"`, internal links with no file in `dist/`, and `#id` anchors missing on the same page (documented exception: the EN link in journal articles, SPEC 07)
 - `npm run check` — `astro check` type check (must stay at 0 errors)
 - `npm run check:seo` — after `npm run build`, validates every `dist/**/*.html`: title, unique description of 70–160 chars, absolute canonical, `og:*`, `twitter:card`, robots vs sitemap. With `NODE_ENV=production` it also fails on `localhost` canonicals.
@@ -43,6 +45,13 @@ Articles are a content collection, not pages: never add a per-article `.astro` p
 - **Components** (`src/components/journal/`): `JournalVisual` (6 `hero.kind` visuals, `card` or `header` variant), `ArticleCard`, `CategoryNav`, `Pagination`, `JournalList` (shared listing layout).
 - **Styles:** `.prose` (article body, Markdown output) lives in `src/styles/global.css`.
 - New articles with invented text start with `<!-- PLACEHOLDER: texte fictif -->`.
+
+### Contact form (SPEC 06)
+
+- `output` stays `'static'`; only `src/pages/api/contact.ts` (`prerender = false`, POST) runs on demand under the Node adapter. Never add other on-demand routes without a reason.
+- Shared validation: `src/utils/contact-validation.ts` (client + server), options and limits in `src/config/contact.ts`. The endpoint checks `Origin` vs `Host` (403), body size (413), honeypot `website` and `elapsedMs` (silent 200), per-IP limit via `src/utils/rate-limit.ts` (429, first `X-Forwarded-For` address), then sends through Resend with `fetch`. Env vars are read from `process.env` at runtime (`RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`, optional `RESEND_API_URL` for a local mock). Missing vars → 500 `unavailable`, never says which.
+- Client `src/scripts/contact-form.ts` reads `PUBLIC_CONTACT_ENDPOINT` at build time. Unset → demo mode (simulated success + "Mode démo" notice, no network). The Dockerfile defaults it to `/api/contact`.
+- Test the endpoint with a mock Resend server (`RESEND_API_URL=http://localhost:PORT/...`); never use a real key in versioned files.
 
 ### SEO (SPEC 05)
 

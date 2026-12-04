@@ -2,9 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config/site';
 
-const TYPES = ['Identité visuelle', 'Refonte de marque', 'Design graphique', 'Direction artistique', 'UX/UI', 'Autre'];
-const BUDGETS = ['Moins de 15 000 $', '15 000 – 30 000 $', '30 000 – 60 000 $', 'Plus de 60 000 $', 'À définir ensemble'];
-const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 'Pas de date fixe'];
+import { CONTACT_TYPES as TYPES, CONTACT_BUDGETS as BUDGETS, CONTACT_DELAYS as DELAIS, CONTACT_LIMITS } from '../config/contact';
 ---
 
 <Layout title="Contact — Daniel Alvarez"
@@ -31,6 +29,7 @@ const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 
             <p class="errtitle"></p>
             <ul></ul>
           </div>
+          <div class="hp" aria-hidden="true"><label for="c-web">Ne pas remplir</label><input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
           <p class="mut req">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
           <div class="fg">
             <div class="fld"><label for="c-nom">Nom *</label><input id="c-nom" name="nom" type="text" autocomplete="name" placeholder="Prénom et nom" /></div>
@@ -54,10 +53,10 @@ const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 
             </div>
             <div class="fld full">
               <label for="c-msg">Votre projet *</label>
-              <textarea id="c-msg" name="message" maxlength="1000" placeholder="Contexte, objectifs, échéances… quelques lignes suffisent." aria-describedby="e-msg"></textarea>
+              <textarea id="c-msg" name="message" maxlength={CONTACT_LIMITS.messageMax} placeholder="Contexte, objectifs, échéances… quelques lignes suffisent." aria-describedby="e-msg"></textarea>
               <div class="msgrow">
                 <span class="msg" id="e-msg" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#9B2C1F" stroke-width="1.5"></circle><path d="M8 4.5 V9" stroke="#9B2C1F" stroke-width="1.5"></path><circle cx="11.5" cy="11.5" r="0"></circle><circle cx="8" cy="11.5" r="1" fill="#9B2C1F"></circle></svg>Décrivez votre projet en quelques phrases (20 caractères minimum).</span>
-                <span class="cnt"><span data-count>0</span> / 1000</span>
+                <span class="cnt"><span data-count>0</span> / {CONTACT_LIMITS.messageMax}</span>
               </div>
             </div>
             <div class="fld full">
@@ -69,17 +68,22 @@ const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 
               <span class="msg consent-msg" id="e-ok" hidden>Ce consentement est nécessaire pour envoyer le formulaire.</span>
             </div>
           </div>
+          <div id="send-error" role="alert" class="errbox" hidden>
+            <p class="errtitle">Le message n'a pas pu être envoyé.</p>
+            <p class="errtxt">Vos informations sont conservées. Réessayez dans un instant ou écrivez-moi directement à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+          </div>
           <div class="actions">
             <button type="submit" class="send" data-send>Envoyer le message <span aria-hidden="true">→</span></button>
             <button type="button" class="send busy" data-busy aria-busy="true" disabled hidden><span aria-hidden="true" class="spin"></span>Envoi en cours…</button>
-            <span role="status" class="mut note" data-status>Aucun témoin publicitaire · données hébergées au Canada</span>
+            <span role="status" class="mut note" data-status>Aucun témoin publicitaire · message transmis par courriel (Resend)</span>
           </div>
         </form>
 
         <section id="contact-success" role="status" aria-labelledby="ok-t" class="success" hidden>
           <span aria-hidden="true" class="okmark"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M6 14.5 L11.5 20 L22 8.5" fill="none" stroke="#2E5E3E" stroke-width="1.8"></path></svg></span>
           <h2 id="ok-t" class="serif">Merci, <span data-name>vous</span>.<br /><em>Message bien reçu.</em></h2>
-          <p class="lead">Je lis chaque demande moi-même. Vous recevrez une réponse d'ici <strong>48 heures ouvrables</strong>. Une copie de votre message vient d'être envoyée à <span data-mail></span>.</p>
+          <p class="lead">Je lis chaque demande moi-même. Vous recevrez une réponse d'ici <strong>48 heures ouvrables</strong>.</p>
+          <p class="demo" data-demo hidden>Mode démo — votre message n'a pas été envoyé</p>
           <dl class="recap">
             <dt class="mut">Projet</dt><dd data-type>—</dd>
             <dt class="mut">Budget</dt><dd data-budget>—</dd>
@@ -168,6 +172,10 @@ const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 
   .spin { width: 14px; height: 14px; border: 1.5px solid var(--color-ink-muted); border-top-color: var(--color-paper); border-radius: 50%; box-sizing: border-box; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .note { font-size: 13px; }
+  .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .errtxt { margin: 0; font-size: 14px; line-height: 1.6; }
+  .demo { margin: 0; padding: 12px 16px; border: 1px dashed var(--color-line-strong); font-size: 14px; }
+  .demo[hidden] { display: none; }
   .success { display: flex; flex-direction: column; gap: 32px; padding-top: 8px; }
   .success[hidden] { display: none; }
   .success:not([hidden]) > * { animation: state-in .5s var(--ease-out) both; }
