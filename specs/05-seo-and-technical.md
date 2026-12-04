@@ -1,6 +1,6 @@
 # SPEC 05 — SEO, fuentes autoalojadas y comprobación de tipos
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** SPEC 01, SPEC 02, SPEC 03
 > **Date:** 2026-12-03
 > **Objective:** Dotar al sitio de metadatos SEO y Open Graph por página, sitemap, robots, fuentes autoalojadas y `astro check` sin errores, con una comprobación automática en el build.

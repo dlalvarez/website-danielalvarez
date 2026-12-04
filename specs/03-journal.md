@@ -1,6 +1,6 @@
 # SPEC 03 — Journal con content collection, categorías y paginación
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** —
 > **Date:** 2026-12-03
 > **Objective:** Convertir el Journal en una content collection de Markdown con 6 artículos, páginas por categoría y paginación real de 4 artículos por página.

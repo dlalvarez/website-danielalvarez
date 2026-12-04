@@ -1,6 +1,6 @@
 # SPEC 04 — Enlaces muertos, CV, redes y prototipo a pantalla completa
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** SPEC 01, SPEC 02, SPEC 03
 > **Date:** 2026-12-03
 > **Objective:** Eliminar todos los `href="#"` que quedan en el sitio dando a cada enlace un destino real, y añadir un script que lo verifique en el build.

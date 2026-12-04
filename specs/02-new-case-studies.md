@@ -1,6 +1,6 @@
 # SPEC 02 — Seis casos de estudio nuevos con componente a medida
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-03
 > **Objective:** Publicar los casos completos de Galerie Lisière, Nuit Oblique, Éditions Basse-Ville, Maison Sorbier, Fonderie Rivard y Coop Habitat Lierre sobre la arquitectura de bloques, cada uno con un componente visual propio.

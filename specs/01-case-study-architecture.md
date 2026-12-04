@@ -1,6 +1,6 @@
 # SPEC 01 — Arquitectura de casos de estudio por bloques
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** —
 > **Date:** 2026-12-03
 > **Objective:** Reemplazar las páginas a medida `ombelle.astro` y `veriane.astro` por una ruta dinámica `/projets/[slug]` que renderiza una lista de bloques tipados definida por proyecto, sin cambio visual.

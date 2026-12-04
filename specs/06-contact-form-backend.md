@@ -1,6 +1,6 @@
 # SPEC 06 — Formulario de contacto con endpoint propio, Resend y contenedor Docker
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** —
 > **Date:** 2026-12-03
 > **Objective:** Conectar el formulario de contacto a un endpoint propio `/api/contact` que envía el mensaje por Resend, y empaquetar el sitio en un contenedor Docker para la Synology DS923+.
