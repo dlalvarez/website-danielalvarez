@@ -1,6 +1,6 @@
 # SPEC 04 — Enlaces muertos, CV, redes y prototipo a pantalla completa
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01, SPEC 02, SPEC 03
 > **Date:** 2026-12-03
 > **Objective:** Eliminar todos los `href="#"` que quedan en el sitio dando a cada enlace un destino real, y añadir un script que lo verifique en el build.
@@ -78,21 +78,21 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] `npm run build && npm run check:links` termina con código 0.
-- [ ] `grep -rn 'href="#"' dist` no devuelve resultados, salvo el enlace EN de "Lire en".
-- [ ] Footer y Contact muestran las tres redes con `target="_blank"` y `rel="noopener noreferrer"`.
-- [ ] `SITE.social` lleva el comentario `PLACEHOLDER`.
-- [ ] `public/cv-daniel-alvarez.pdf` existe, tiene 1 página y se descarga desde A propos y desde Parcours.
-- [ ] La etiqueta de tamaño del botón del CV coincide con el tamaño real del archivo (±1 Ko).
-- [ ] "Voir la captation" y "Écouter" apuntan a URLs `example.com` y abren en pestaña nueva.
-- [ ] El correo de `legal` es un enlace `mailto:` a `SITE.email`.
-- [ ] Cada miniatura de Parcours que tiene pieza en la galería abre `/galerie?i=N` mostrando esa pieza.
-- [ ] La miniatura "présentation client" no es un enlace.
-- [ ] `/projets/veriane/prototype/` existe, usa el layout `bare` y tiene un enlace de cierre a `/projets/veriane`.
-- [ ] "Plein écran ↗" de Vériane enlaza a `/projets/veriane/prototype`.
-- [ ] `check-links` falla si se añade a una página un enlace interno a una ruta inexistente.
-- [ ] `check-links` falla si se añade `href="#"`.
-- [ ] `check-links` falla si se añade un enlace `#id` sin elemento con ese `id` en la misma página.
+- [x] `npm run build && npm run check:links` termina con código 0.
+- [x] `grep -rn 'href="#"' dist` no devuelve resultados, salvo el enlace EN de "Lire en".
+- [x] Footer y Contact muestran las tres redes con `target="_blank"` y `rel="noopener noreferrer"`.
+- [x] `SITE.social` lleva el comentario `PLACEHOLDER`.
+- [x] `public/cv-daniel-alvarez.pdf` existe, tiene 1 página y se descarga desde A propos y desde Parcours.
+- [x] La etiqueta de tamaño del botón del CV coincide con el tamaño real del archivo (±1 Ko).
+- [x] "Voir la captation" y "Écouter" apuntan a URLs `example.com` y abren en pestaña nueva.
+- [x] El correo de `legal` es un enlace `mailto:` a `SITE.email`.
+- [x] Cada miniatura de Parcours que tiene pieza en la galería abre `/galerie?i=N` mostrando esa pieza.
+- [x] La miniatura "présentation client" no es un enlace.
+- [x] `/projets/veriane/prototype/` existe, usa el layout `bare` y tiene un enlace de cierre a `/projets/veriane`.
+- [x] "Plein écran ↗" de Vériane enlaza a `/projets/veriane/prototype`.
+- [x] `check-links` falla si se añade a una página un enlace interno a una ruta inexistente.
+- [x] `check-links` falla si se añade `href="#"`.
+- [x] `check-links` falla si se añade un enlace `#id` sin elemento con ese `id` en la misma página.
 
 ## Decisions
 
