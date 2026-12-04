@@ -22,12 +22,12 @@ Identity systems built to last ("des identités qui durent", "penser au jour mil
 
 ## Operating Context
 
-Static Astro site (Astro 7, strict TypeScript, Tailwind 4 via Vite). Pages: home, projets (index, ombelle, veriane), journal (index, one article), à propos, parcours, distinctions, galerie, contact, légal, 404. Components: Header, Footer, LangSwitch, Visuel, case/. i18n configured for fr (default, unprefixed), en, es.
+Static Astro site (Astro 7, strict TypeScript, Tailwind 4 via Vite). Pages: home, projets (index, plus `/projets/[slug]`: one dynamic route that renders each case study from a typed block list in `src/config/projects/`), journal (index, one article), à propos, parcours, distinctions, galerie, contact, légal, 404. Components: Header, Footer, LangSwitch, Visuel, case/. i18n configured for fr (default, unprefixed), en, es.
 
 ## Capabilities and Constraints
 
 - French is the primary language; EN and ES translations are planned, not built. Keep the i18n routing config.
-- Case study pages exist for Ombelle and Vériane; other home-page project cards link to `#` and are unfinished.
+- Case studies are data, not pages: each is a `CaseStudy` (ordered typed blocks) in `src/config/projects/<slug>.ts`, rendered by `/projets/[slug]`. Ombelle and Vériane exist; other home-page project cards link to `#` and are unfinished.
 - Contact form and CV download are placeholders; the destination and backend are undecided.
 - Project visuals come from a `Visuel` component (placeholder renderings), not real photography.
 
