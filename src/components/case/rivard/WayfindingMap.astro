@@ -1,0 +1,51 @@
+---
+interface Props {
+  points: Array<{ n: number; x: number; y: number; label: string }>;
+}
+const { points } = Astro.props;
+
+// x, y sont des pourcentages (0–100) du plan ; le plan fait 100 × 56,25 unités.
+const H = 56.25;
+const ordered = [...points].sort((a, b) => a.n - b.n);
+const route = ordered.map((p) => `${p.x},${(p.y * H) / 100}`).join(' ');
+---
+
+<div class="wrap-map">
+  <figure class="plan">
+    <svg viewBox={`0 0 100 ${H}`} width="100%" role="img" aria-label="Plan de l'atelier avec le parcours de fabrication" style="display:block">
+      <rect width="100" height={H} fill="#EFECE5"></rect>
+      <g fill="none" stroke="#26292C" style="stroke-width:0.5">
+        <rect x="3" y="3" width="94" height={H - 6}></rect>
+        <line x1="3" y1="30" x2="40" y2="30"></line>
+        <line x1="40" y1="3" x2="40" y2="40"></line>
+        <line x1="40" y1="40" x2="62" y2="40"></line>
+        <line x1="62" y1="3" x2="62" y2={H - 3}></line>
+        <line x1="62" y1="22" x2="97" y2="22"></line>
+        <rect x="6" y="6" width="9" height="5" fill="#D9A441" stroke="none"></rect>
+        <rect x="44" y="44" width="14" height="6" fill="#B9B2A3" stroke="none"></rect>
+      </g>
+      <polyline points={route} fill="none" stroke="#D9A441" style="stroke-width:0.9;stroke-dasharray:2 1.6;stroke-linecap:round;stroke-linejoin:round"></polyline>
+      {ordered.map((p) => (
+        <g>
+          <circle cx={p.x} cy={(p.y * H) / 100} r="2.9" fill="#26292C"></circle>
+          <text x={p.x} y={(p.y * H) / 100 + 1.1} fill="#F7F5F0" style="font:700 3px Inter,sans-serif;text-anchor:middle">{p.n}</text>
+        </g>
+      ))}
+    </svg>
+  </figure>
+  <ol class="legend" aria-label="Points du parcours">
+    {ordered.map((p) => (
+      <li><span class="num" aria-hidden="true">{p.n}</span><span>{p.label}</span></li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .wrap-map { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .plan { margin: 0; border: 1px solid var(--color-line); }
+  .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .legend li { display: flex; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--color-line); font-size: 17px; }
+  .legend li:last-child { border-bottom: 1px solid var(--color-line); }
+  .num { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #26292C; color: var(--color-paper); display: inline-flex; align-items: center; justify-content: center; font: 700 14px Inter, system-ui, sans-serif; }
+  @media (max-width: 1099px) { .wrap-map { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+</style>
