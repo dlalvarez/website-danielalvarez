@@ -19,6 +19,7 @@ import Prototype from './veriane/Prototype.astro';
 import PosterSeries from './lisiere/PosterSeries.astro';
 import TiltGrid from './nuit-oblique/TiltGrid.astro';
 import CoverSystem from './basse-ville/CoverSystem.astro';
+import RangeLineup from './sorbier/RangeLineup.astro';
 
 export interface BlockEntry {
   component: AstroComponentFactory;
@@ -45,6 +46,7 @@ export const blockRegistry: Record<BlockType, BlockEntry> = {
   posterSeries: { component: PosterSeries, shell: true },
   tiltGrid: { component: TiltGrid, shell: true },
   coverSystem: { component: CoverSystem, shell: true },
+  rangeLineup: { component: RangeLineup, shell: true },
 };
 
 /** Résout l'entrée du registre ; échoue le build en nommant le cas et le bloc si le type est inconnu. */
