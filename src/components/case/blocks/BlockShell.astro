@@ -1,0 +1,17 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import type { CaseSection } from '../../../types';
+
+interface Props {
+  id: string;
+  section?: CaseSection;
+  joinPrev?: number;
+  tight?: boolean;
+}
+const { id, section, joinPrev, tight = false } = Astro.props;
+---
+
+<section class:list={['wrap', 'blk', { tight }]} style={joinPrev ? `margin-top:${joinPrev}px` : undefined} aria-labelledby={section ? id : undefined}>
+  {section && <SectionHeader id={id} title={section.title} eyebrow={section.eyebrow} />}
+  <slot />
+</section>

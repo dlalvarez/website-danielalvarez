@@ -1,0 +1,34 @@
+---
+import Visuel from '../../Visuel.astro';
+import type { VisualId } from '../../../types';
+
+interface Props {
+  slug: string;
+  title: string;
+  tagline: string;
+  taglineEm?: string;
+  visual?: VisualId;
+  split?: number;
+}
+const { slug, title, tagline, taglineEm, visual, split = 8 } = Astro.props;
+const at = taglineEm ? tagline.indexOf(taglineEm) : -1;
+const before = at >= 0 ? tagline.slice(0, at) : tagline;
+const after = at >= 0 ? tagline.slice(at + (taglineEm as string).length) : '';
+---
+
+<section class="wrap" style="padding-top:96px;padding-bottom:64px">
+  <nav aria-label="Fil d'Ariane" style="font-size:14px;margin-bottom:48px"><a href="/projets" style="color:#6B6862;text-decoration:none">Projets</a> <span class="mut" aria-hidden="true">/</span> <span aria-current="page">{title}</span></nav>
+  <div class="g12" style="row-gap:24px;align-items:end">
+    <h1 class="serif" style={`grid-column:1/${split + 1};margin:0;font-size:136px;line-height:0.95;letter-spacing:-0.025em`}>{title}</h1>
+    <p class="serif" style={`grid-column:${split + 1}/13;margin:0;font-size:28px;line-height:1.2`}>{before}{at >= 0 && <em>{taglineEm}</em>}{after}</p>
+  </div>
+</section>
+<div class="wrap" style="padding-bottom:96px">
+  <div class="media" style={`aspect-ratio:16/9;view-transition-name:projet-${slug}`}>{visual && <Visuel projet={visual} />}</div>
+</div>
+
+<style>
+@media (max-width:1099px){.g12{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:20px}.g12>*{grid-column:1/-1 !important}}
+@media (max-width:699px){.g12{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}}
+a:focus-visible{outline:2px solid #2F4858;outline-offset:3px}
+</style>

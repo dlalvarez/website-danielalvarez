@@ -1,0 +1,24 @@
+---
+interface Props {
+  text: string;
+  author: string;
+  role: string;
+  size?: 'lg' | 'md';
+  joinPrev?: number;
+  tight?: boolean;
+}
+const { text, author, role, size = 'lg', joinPrev, tight = false } = Astro.props;
+const big = size === 'lg';
+---
+
+<section class:list={['wrap', 'blk', { tight }]} style={joinPrev ? `margin-top:${joinPrev}px` : undefined} aria-label="Citation">
+  <figure class="g12" style={`margin:0;row-gap:${big ? 24 : 20}px`}>
+    <blockquote class="serif" style={`grid-column:3/12;margin:0;font-size:${big ? '52px;line-height:1.15;letter-spacing:-0.01em' : '44px;line-height:1.18'}`}>{text}</blockquote>
+    <figcaption style="grid-column:3/12;font-size:15px"><strong style="font-weight:500">{author}</strong> <span class="mut">— {role}</span></figcaption>
+  </figure>
+</section>
+
+<style>
+@media (max-width:1099px){.g12{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:20px}.g12>*{grid-column:1/-1 !important}}
+@media (max-width:699px){.g12{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}}
+</style>

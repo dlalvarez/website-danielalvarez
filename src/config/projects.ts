@@ -1,4 +1,6 @@
-import type { Discipline, GalleryItem, Project } from '../types';
+import { ombelle } from './projects/ombelle';
+import { veriane } from './projects/veriane';
+import type { CaseStudy, Discipline, GalleryItem, Project, VisualId } from '../types';
 
 export const DISCIPLINES: Array<'Tous' | Discipline> = [
   'Tous',
@@ -28,3 +30,22 @@ export const GALLERY: GalleryItem[] = [
   { visual: 'basseville', ratio: '1/1', project: 'Éditions Basse-Ville', title: 'Collection Rive', description: 'Trois couvertures, une grille commune, une couleur par genre.' },
   { visual: 'sorbier', ratio: '3/2', project: 'Maison Sorbier', title: 'Gamme de soins', description: 'Flacon, pot et tube — la baie de sorbier comme seul ornement.' },
 ];
+
+/** Cas d'étude publiés, par slug. Chaque entrée vit dans `src/config/projects/<slug>.ts`. */
+export const CASES: Record<string, CaseStudy> = {
+  ombelle,
+  veriane,
+};
+
+/** Projet suivant dans l'ordre de PROJECTS (circulaire), en sautant ceux sans cas d'étude. */
+export function getNextProject(slug: string): { title: string; href: string; visual?: VisualId } | undefined {
+  const slugOf = (href: string) => (href.startsWith('/projets/') ? href.slice('/projets/'.length) : undefined);
+  const start = PROJECTS.findIndex((p) => slugOf(p.href) === slug);
+  if (start < 0) return undefined;
+  for (let i = 1; i < PROJECTS.length; i++) {
+    const p = PROJECTS[(start + i) % PROJECTS.length];
+    const s = slugOf(p.href);
+    if (s && s !== slug && CASES[s]) return { title: p.title, href: p.href, visual: p.visual };
+  }
+  return undefined;
+}

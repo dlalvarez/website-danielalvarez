@@ -19,4 +19,16 @@ Per `AGENTS.md`, start the dev server in background mode: `astro dev --backgroun
 
 Standard Astro layout: file-based routing in `src/pages/`, shared page shell in `src/layouts/Layout.astro`, reusable components in `src/components/`, bundled assets in `src/assets/`, static pass-through files in `public/`.
 
+### Case studies (`/projets/<slug>`)
+
+One dynamic route, `src/pages/projets/[slug].astro`, renders every case study. It is the only case template: never add a per-project `.astro` page.
+
+- **Content:** one `CaseStudy` per project in `src/config/projects/<slug>.ts` (types in `src/types/index.ts`: `CaseStudy`, `Block`, `CaseSection`). Register it in `CASES` in `src/config/projects.ts`; `getStaticPaths()` builds pages from `CASES`. `slug` must match the `PROJECTS` entry (`href: '/projets/<slug>'`).
+- **Blocks:** `CaseStudy.blocks` is an ordered list of typed blocks. `src/components/case/blockRegistry.ts` maps each `type` to a component and `BlockRenderer.astro` renders it. An unregistered `type` fails the build, naming the case `slug` and block `id`.
+- **Generic blocks** (`src/components/case/blocks/`): `text`, `figure`, `gallery`, `quote`, `video`, plus `CaseHero`, `CaseFacts`, `SectionHeader`, `BlockShell`, `NextProject`. **Custom blocks** (`case/ombelle/`, `case/veriane/`, no props) are registered with `shell: true` and rendered inside `BlockShell` (section + numbered header from `section`).
+- **New block type:** add the component, add the type to `BlockType`/`Block`, register it in `blockRegistry`. Case components are imported only from `blockRegistry`, never from a page.
+- **Layout:** `joinPrev` (px) glues a block to the previous one (`tight` is computed in `[slug].astro`); `quote.size` is `'lg' | 'md'`; `CaseStudy.heroSplit` sets the hero title columns (default 8); `metaTitle` overrides the tab title.
+- **Styles:** shared case styles live in `src/styles/case.css`, imported only by `[slug].astro` (`.cap`, `.ph`, `.next` clash with other pages, so keep them out of `global.css`).
+- **Next project:** `getNextProject(slug)` follows `PROJECTS` order, circular, skipping projects without an entry in `CASES`.
+
 Docs: https://docs.astro.build (routing, components, content collections, styling, i18n guides linked from `AGENTS.md`).

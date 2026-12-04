@@ -1,0 +1,21 @@
+---
+import Visuel from '../../Visuel.astro';
+import type { VisualId } from '../../../types';
+
+interface Props {
+  visual?: VisualId;
+  placeholder?: string;
+  ratio: string;
+  caption?: string;
+  joinPrev?: number;
+  tight?: boolean;
+}
+const { visual, placeholder, ratio, caption, joinPrev, tight = false } = Astro.props;
+---
+
+<div class:list={['blk', { tight }]} style={joinPrev ? `margin-top:${joinPrev}px` : undefined}>
+  <div class="media" style={`aspect-ratio:${ratio}`}>
+    {visual ? <Visuel projet={visual} /> : <span class="lbl ph" style="left:80px">{placeholder}</span>}
+  </div>
+  {caption && <p class="cap wrap">{caption}</p>}
+</div>

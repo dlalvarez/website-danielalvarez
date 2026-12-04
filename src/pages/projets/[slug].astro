@@ -1,0 +1,31 @@
+---
+import '../../styles/case.css';
+import Layout from '../../layouts/Layout.astro';
+import CaseHero from '../../components/case/blocks/CaseHero.astro';
+import CaseFacts from '../../components/case/blocks/CaseFacts.astro';
+import NextProject from '../../components/case/blocks/NextProject.astro';
+import BlockRenderer from '../../components/case/BlockRenderer.astro';
+import { CASES, getNextProject } from '../../config/projects';
+import type { CaseStudy } from '../../types';
+
+export function getStaticPaths() {
+  return Object.values(CASES).map((cas) => ({ params: { slug: cas.slug }, props: { cas } }));
+}
+
+interface Props {
+  cas: CaseStudy;
+}
+const { cas } = Astro.props;
+const next = getNextProject(cas.slug);
+---
+
+<Layout title={cas.metaTitle ?? `${cas.title} — cas d'étude`} actif="projets">
+<main>
+  <CaseHero slug={cas.slug} title={cas.title} tagline={cas.tagline} taglineEm={cas.taglineEm} visual={cas.visual} split={cas.heroSplit} />
+  <CaseFacts facts={cas.facts} />
+  {cas.blocks.map((block, i) => (
+    <BlockRenderer slug={cas.slug} block={block} tight={cas.blocks[i + 1]?.joinPrev !== undefined} />
+  ))}
+  {next && <NextProject title={next.title} href={next.href} visual={next.visual} />}
+</main>
+</Layout>
