@@ -4,7 +4,8 @@ import Visuel from '../components/Visuel.astro';
 import { GALLERY } from '../config/projects';
 ---
 
-<Layout title="Galerie — Daniel Alvarez" bare>
+<Layout title="Galerie — Daniel Alvarez"
+  description="Galerie plein écran des pièces de Daniel Alvarez : affiches, packaging, signalétique et interfaces, à parcourir une image à la fois." noindex bare>
   <div role="dialog" aria-modal="true" aria-label="Galerie d'images" class="lb" data-lightbox data-start="2">
     <div class="top">
       <p aria-live="polite" class="count"><span class="cur" data-num>03</span> <span class="mut">/ <span data-total>{String(GALLERY.length).padStart(2, '0')}</span></span></p>
