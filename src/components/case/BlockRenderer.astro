@@ -18,7 +18,7 @@ const { id: _id, section: _section, joinPrev: _joinPrev, ...data } = props as Re
 
 {shell ? (
   <BlockShell id={block.id} section={'section' in block ? block.section : undefined} joinPrev={block.joinPrev} tight={tight}>
-    <Component {...data} />
+    <Component {...data} slug={slug} />
   </BlockShell>
 ) : (
   <Component {...props} tight={tight} />
