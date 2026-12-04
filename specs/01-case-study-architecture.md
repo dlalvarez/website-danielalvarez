@@ -22,6 +22,9 @@ Hoy cada caso es una página `.astro` con estilos inline y CSS duplicados. Falta
 - Migración de ombelle y veriane a archivos de contenido.
 - Regla de "proyecto siguiente": siguiente en `PROJECTS`, circular.
 - Eliminación de `src/pages/projets/ombelle.astro` y `veriane.astro`.
+- `BlockRenderer` (elige el componente del registro y lo renderiza) y `BlockShell` (sección y encabezado numerado para los 7 componentes a medida sin props).
+- Estilos compartidos de los casos en `src/styles/case.css`, importado solo por `[slug].astro`.
+- Un `VisualId` nuevo, `ombelle-grille`, en `Visuel.astro`: la grilla de construcción de ombelle, que era un SVG inline dentro de la galería.
 
 **Out of scope (para specs futuros):**
 
@@ -36,6 +39,10 @@ Hoy cada caso es una página `.astro` con estilos inline y CSS duplicados. Falta
 
 ```ts
 // src/types/index.ts
+export type VisualId =
+  | 'ombelle' | 'lisiere' | 'veriane' | 'nuit' | 'basseville' | 'sorbier'
+  | 'ombelle-grille';                                  // grilla de construcción de ombelle
+
 export type BlockType =
   | 'text' | 'figure' | 'gallery' | 'quote' | 'video'
   | 'logo' | 'palette' | 'specimen' | 'applications'   // ombelle
@@ -46,20 +53,36 @@ export interface CaseSection {          // encabezado numerado opcional ("Identi
   title: string;
 }
 
+interface BlockBase {
+  id: string;
+  joinPrev?: number;                    // pega el bloque al anterior: margen superior en px, sin el espaciado de sección
+}
+
+export interface GalleryBlockItem {
+  visual?: VisualId;
+  placeholder?: string;
+  ratio: string;
+  caption: string;
+  href?: string;
+  alt?: string;                         // aria-label del enlace: "Agrandir : <alt>"
+}
+
 export type Block =
-  | { type: 'text'; id: string; title: string; paragraphs: string[]; link?: { href: string; label: string } }
-  | { type: 'figure'; id: string; visual?: VisualId; placeholder?: string; ratio: string; caption?: string }
-  | { type: 'gallery'; id: string; columns: 2 | 3; items: Array<{ visual?: VisualId; placeholder?: string; ratio: string; caption: string; href?: string }> }
-  | { type: 'quote'; id: string; text: string; author: string; role: string }
-  | { type: 'video'; id: string; placeholder: string; ratio: string; caption: string }
-  | { type: 'logo' | 'palette' | 'specimen' | 'applications' | 'metrics' | 'beforeAfter' | 'prototype'; id: string; section?: CaseSection };
+  | (BlockBase & { type: 'text'; title: string; paragraphs: string[]; link?: { href: string; label: string } })
+  | (BlockBase & { type: 'figure'; visual?: VisualId; placeholder?: string; ratio: string; caption?: string })
+  | (BlockBase & { type: 'gallery'; columns: 2 | 3; items: GalleryBlockItem[]; label?: string })
+  | (BlockBase & { type: 'quote'; text: string; author: string; role: string; size?: 'lg' | 'md' })
+  | (BlockBase & { type: 'video'; placeholder: string; ratio: string; caption: string; playLabel?: string; background?: string })
+  | (BlockBase & { type: 'logo' | 'palette' | 'specimen' | 'applications' | 'metrics' | 'beforeAfter' | 'prototype'; section?: CaseSection });
 
 export interface CaseStudy {
   slug: string;                 // 'ombelle' | 'veriane' | ...
   title: string;
-  tagline: string;              // texto con <em> permitido solo vía `taglineEm`
-  taglineEm?: string;           // palabra destacada en cursiva
+  metaTitle?: string;           // título de la pestaña; por defecto "<title> — cas d'étude"
+  tagline: string;
+  taglineEm?: string;           // palabra de `tagline` que se muestra en cursiva
   visual?: VisualId;
+  heroSplit?: number;           // columnas del título en la cabecera (el resto, para la bajada). Por defecto 8
   facts: { client: string; year: string; role: string; disciplines: string; team: string };
   blocks: Block[];
 }
@@ -68,7 +91,15 @@ export interface CaseStudy {
 Convenciones:
 
 - `CaseStudy.slug` coincide con el segmento de URL y con la entrada de `PROJECTS` (`href: '/projets/<slug>'`).
-- Los componentes de `src/components/case/` se importan solo desde `blockRegistry`, nunca desde una página.
+- Los componentes a medida de `src/components/case/ombelle/` y `veriane/` se importan solo desde `blockRegistry`, nunca desde una página. `[slug].astro` solo importa `BlockRenderer` y los componentes genéricos de cabecera, ficha y proyecto siguiente.
+- `blockRegistry` es `Record<BlockType, { component, shell? }>`. Con `shell: true`, `BlockRenderer` envuelve el componente (sin props) en `BlockShell`: sección, encabezado numerado según `section` y `aria-labelledby` con el `id` del bloque. `resolveBlock(slug, block)` lanza el error de tipo no registrado.
+- `tagline` es el texto completo; `taglineEm` es la palabra que se pone en cursiva. Los `paragraphs` de un bloque `text` aceptan `<em>` (se renderizan con `set:html`; el contenido es propio del repo).
+- `joinPrev`: el bloque queda pegado al anterior. `[slug].astro` calcula `tight` en el bloque anterior (sin `padding-bottom`) y el bloque con `joinPrev` recibe `margin-top`. Permite reproducir secciones que mezclan texto, galería, métricas y cita sin cambiar el espaciado.
+- `quote.size`: `'lg'` (por defecto, 52 px) o `'md'` (44 px).
+- `gallery`: con algún `href` se renderiza como `<ul>` con enlaces y `label` es el `aria-label` de la lista; sin `href`, como `<figure>` en rejilla y `label` es el `aria-label` de la sección.
+- `video.playLabel` es el `aria-label` del botón de lectura (por defecto "Lire la vidéo"). `video.background` es el color de fondo del contenedor.
+- Los estilos compartidos están en `src/styles/case.css`, no en `global.css`: `.cap`, `.ph` y `.next` ya existen con otro significado en `galerie`, `legal` y `journal`. `case.css` se carga antes que `global.css`, así que cualquier regla que compita con `.wrap` necesita mayor especificidad (p. ej. `.cap.wrap`). Las reglas responsive de `.g12` van en el `<style>` de cada bloque para no afectar al `Footer`.
+- `getNextProject(slug)` está en `src/config/projects.ts`.
 - El título de la pestaña es `"<title> — cas d'étude"`; el de veriane conserva `"Vériane — cas d'étude UX/UI"` mediante un campo opcional `metaTitle`.
 - `src/config/projects/<slug>.ts` exporta un `CaseStudy`. `src/config/projects.ts` conserva `PROJECTS` y `DISCIPLINES` y expone `CASES: Record<string, CaseStudy>`.
 
@@ -76,8 +107,8 @@ Convenciones:
 
 1. Antes de tocar nada, guardar una copia del HTML construido de `dist/projets/ombelle/index.html` y `dist/projets/veriane/index.html` fuera del repo, como referencia.
 2. Añadir los tipos `Block`, `CaseSection` y `CaseStudy` a `src/types/index.ts`.
-3. Crear `src/components/case/blocks/` con los componentes genéricos `CaseHero`, `CaseFacts`, `TextBlock`, `FigureBlock`, `GalleryBlock`, `QuoteBlock`, `VideoBlock`, `NextProject` y un `SectionHeader` compartido. Los estilos comunes (`.wrap`, `.g12`, `.txt`, `.blk`, `.cap`, `.lbl`) pasan a `src/styles/global.css` o a estilos del bloque.
-4. Crear `src/components/case/blockRegistry.ts` con el mapa `type → componente`, incluyendo los 7 componentes existentes.
+3. Crear `src/components/case/blocks/` con los componentes genéricos `CaseHero`, `CaseFacts`, `TextBlock`, `FigureBlock`, `GalleryBlock`, `QuoteBlock`, `VideoBlock`, `NextProject` y un `SectionHeader` compartido. Los estilos comunes pasan a `src/styles/case.css` (ver Convenciones) y a estilos del bloque.
+4. Crear `src/components/case/blockRegistry.ts` con el mapa `type → componente`, incluyendo los 7 componentes existentes, más `BlockShell` y `BlockRenderer`.
 5. Crear `src/pages/projets/[slug].astro` con `getStaticPaths()` basado en `CASES`. Renderiza hero, ficha, cada bloque en orden y `NextProject`.
 6. Escribir `src/config/projects/ombelle.ts` con el contenido actual de la página, bloque por bloque, y exportarlo en `CASES`.
 7. Eliminar `src/pages/projets/ombelle.astro`. Ejecutar `npm run build` y comparar con la referencia del paso 1.
@@ -111,6 +142,10 @@ Convenciones:
 - **Yes:** registrar los componentes existentes como tipos de bloque. Quedan reutilizables y los componentes a medida del SPEC 02 se registran igual.
 - **Yes:** "siguiente" por orden de `PROJECTS`, circular. Cero mantenimiento manual y sin enlaces rotos.
 - **Yes:** migrar sin cambio visual. Hace la refactorización verificable por comparación.
+- **Yes:** `heroSplit` opcional por caso. Ombelle usa 8/4 columnas en la cabecera y veriane 7/5; sin el campo habría cambio visual.
+- **Yes:** `ombelle-grille` como `VisualId` en `Visuel.astro`. El SVG de la grilla entra en el modelo de galería sin añadir un campo `svg`.
+- **Yes:** `joinPrev` y `quote.size`. Reproducen el espaciado y el tamaño de cita actuales sin unir bloques en secciones fijas.
+- **Yes:** `src/styles/case.css` en vez de `global.css`, por la colisión de `.cap`, `.ph` y `.next` con otras páginas.
 - **Yes:** dividir en dos specs (arquitectura y contenido). El alcance original tocaba arquitectura, migración, 6 casos, 6 componentes y 2 SVG a la vez.
 
 ## Risks
