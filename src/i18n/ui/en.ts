@@ -512,7 +512,7 @@ export const en: Dictionary = {
       h1: "I design identities that <em style=\"font-style:italic\">last.</em>",
       availability: "New projects from spring 2027",
       seeWork: "See selected work ↓",
-      lead: "I help businesses, cultural institutions and start-ups create clear, lasting brands — from the name to the full system, from the poster to the screen.",
+      lead: "I help <em>businesses, cultural institutions and start-ups</em> create clear, lasting brands — from the name to the full system, from the poster to the screen.",
     },
     selection: {
       eyebrow: "(01) Selected work",

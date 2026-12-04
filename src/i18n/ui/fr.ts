@@ -519,7 +519,7 @@ export const fr = {
       h1: "Je conçois des identités qui <em style=\"font-style:italic\">durent.</em>",
       availability: "Nouveaux projets à partir du printemps 2027",
       seeWork: "Voir le travail sélectionné ↓",
-      lead: "J'accompagne entreprises, institutions culturelles et jeunes pousses dans la création de marques claires et durables, du nom au système complet, de l'affiche à l'écran.",
+      lead: "J'accompagne <em>entreprises, institutions culturelles et jeunes pousses</em> dans la création de marques claires et durables, du nom au système complet, de l'affiche à l'écran.",
     },
     selection: {
       eyebrow: "(01) Travail sélectionné",

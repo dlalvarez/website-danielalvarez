@@ -1,0 +1,37 @@
+- generic [active] [ref=f478e1]:
+  - generic [ref=f478e3]:
+    - generic [ref=f478e4]:
+      - generic [ref=f478e5]: Daniel Alvarez
+      - navigation [ref=f478e6]:
+        - generic [ref=f478e7]: Proyectos
+        - generic [ref=f478e8]: Trayectoria
+        - generic [ref=f478e9]: Distinciones
+        - generic [ref=f478e10]: Diario
+        - generic [ref=f478e11]: Acerca
+        - generic [ref=f478e12]: Contacto
+      - generic [ref=f478e13]: FR / EN / ES
+    - generic [ref=f478e14]:
+      - paragraph [ref=f478e15]: Diseñador — Identidad visual y dirección de arte · Montreal
+      - heading [level=1] [ref=f478e16]:
+        - text: Diseño identidades que
+        - emphasis [ref=f478e17]: perduran.
+      - paragraph [ref=f478e18]:
+        - text: Acompaño a
+        - emphasis [ref=f478e19]: empresas, instituciones culturales y empresas emergentes
+        - text: en la creación de marcas claras y duraderas — del nombre al sistema completo, del cartel a la pantalla.
+      - generic [ref=f478e20]:
+        - generic [ref=f478e21]: Nuevos proyectos a partir de la primavera de 2027
+        - link "Ver el trabajo seleccionado ↓" [ref=f478e23] [cursor=pointer]:
+          - /url: "#"
+    - generic [ref=f478e24]:
+      - paragraph [ref=f478e25]: (01) Trabajo seleccionado
+      - heading "Seis proyectos recientes, de la marca al sistema." [level=2] [ref=f478e26]
+      - link "Todos los proyectos →" [ref=f478e27] [cursor=pointer]:
+        - /url: "#"
+  - generic [ref=f478e31]:
+    - button "Actual" [ref=f478e32] [cursor=pointer]
+    - button "A · Manifiesto" [ref=f478e33] [cursor=pointer]
+    - button "B · Ficha" [ref=f478e34] [cursor=pointer]
+    - button "C · Margen" [ref=f478e35] [cursor=pointer]
+    - button "D · Banda" [ref=f478e36] [cursor=pointer]
+    - paragraph [ref=f478e37]: El párrafo pasa a ser una segunda frase en serif grande, justo bajo el titular. Disponibilidad y enlace bajan a una barra fina con filete negro.

@@ -512,7 +512,7 @@ export const es: Dictionary = {
       h1: "Diseño identidades que <em style=\"font-style:italic\">perduran.</em>",
       availability: "Nuevos proyectos a partir de la primavera de 2027",
       seeWork: "Ver el trabajo seleccionado ↓",
-      lead: "Acompaño a empresas, instituciones culturales y empresas emergentes en la creación de marcas claras y duraderas, del nombre al sistema completo, del cartel a la pantalla.",
+      lead: "Acompaño a <em>empresas, instituciones culturales y empresas emergentes</em> en la creación de marcas claras y duraderas, del nombre al sistema completo, del cartel a la pantalla.",
     },
     selection: {
       eyebrow: "(01) Trabajo seleccionado",

@@ -1,0 +1,41 @@
+- generic [active] [ref=f480e1]:
+  - generic [ref=f480e3]:
+    - generic [ref=f480e4]:
+      - generic [ref=f480e5]: Daniel Alvarez
+      - navigation [ref=f480e6]:
+        - generic [ref=f480e7]: Proyectos
+        - generic [ref=f480e8]: Trayectoria
+        - generic [ref=f480e9]: Distinciones
+        - generic [ref=f480e10]: Diario
+        - generic [ref=f480e11]: Acerca
+        - generic [ref=f480e12]: Contacto
+      - generic [ref=f480e13]: FR / EN / ES
+    - generic [ref=f480e14]:
+      - paragraph [ref=f480e15]: Diseñador — Identidad visual y dirección de arte · Montreal
+      - generic [ref=f480e16]: Disponible · primavera 2027
+      - heading [level=1] [ref=f480e18]:
+        - text: Diseño identidades que
+        - emphasis [ref=f480e19]: perduran.
+      - generic [ref=f480e20]:
+        - paragraph [ref=f480e21]: (00) Enfoque
+        - generic [ref=f480e22]:
+          - link "Ver el trabajo seleccionado" [ref=f480e23] [cursor=pointer]:
+            - /url: "#"
+            - text: ↓
+          - generic [ref=f480e24]: Ver el trabajo seleccionado
+      - paragraph [ref=f480e25]:
+        - text: Acompaño a empresas, instituciones culturales y empresas emergentes en la creación de marcas
+        - emphasis [ref=f480e26]: claras y duraderas,
+        - text: del nombre al sistema completo, del cartel a la pantalla.
+    - generic [ref=f480e27]:
+      - paragraph [ref=f480e28]: (01) Trabajo seleccionado
+      - heading "Seis proyectos recientes, de la marca al sistema." [level=2] [ref=f480e29]
+      - link "Todos los proyectos →" [ref=f480e30] [cursor=pointer]:
+        - /url: "#"
+  - generic [ref=f480e34]:
+    - button "Actual" [ref=f480e35] [cursor=pointer]
+    - button "A · Manifiesto" [ref=f480e36] [cursor=pointer]
+    - button "B · Ficha" [ref=f480e37] [cursor=pointer]
+    - button "C · Margen" [ref=f480e38] [cursor=pointer]
+    - button "D · Banda" [ref=f480e39] [cursor=pointer]
+    - paragraph [ref=f480e40]: Disponibilidad sube como pastilla junto a la línea superior. El texto en serif con sangría, alineado con los títulos de sección; botón redondo para bajar.

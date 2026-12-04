@@ -1,0 +1,53 @@
+- generic [active] [ref=f481e1]:
+  - generic [ref=f481e2]:
+    - generic [ref=f481e3]:
+      - generic [ref=f481e4]:
+        - generic [ref=f481e5]: Daniel Alvarez
+        - navigation [ref=f481e6]:
+          - generic [ref=f481e7]: Proyectos
+          - generic [ref=f481e8]: Trayectoria
+          - generic [ref=f481e9]: Distinciones
+          - generic [ref=f481e10]: Diario
+          - generic [ref=f481e11]: Acerca
+          - generic [ref=f481e12]: Contacto
+        - generic [ref=f481e13]: FR / EN / ES
+      - generic [ref=f481e14]:
+        - paragraph [ref=f481e15]: Diseñador — Identidad visual y dirección de arte · Montreal
+        - heading [level=1] [ref=f481e16]:
+          - text: Diseño identidades que
+          - emphasis [ref=f481e17]: perduran.
+        - paragraph [ref=f481e18]:
+          - text: Acompaño a empresas, instituciones culturales y empresas emergentes en la creación de marcas
+          - emphasis [ref=f481e19]: claras y duraderas.
+    - generic [ref=f481e21]:
+      - generic [ref=f481e22]:
+        - text: Del nombre
+        - generic [ref=f481e23]: al sistema completo
+        - text: Del cartel
+        - generic [ref=f481e25]: a la pantalla
+        - text: Nuevos proyectos ·
+        - generic [ref=f481e27]: primavera 2027
+      - generic [ref=f481e29]:
+        - text: Del nombre
+        - generic [ref=f481e30]: al sistema completo
+        - text: Del cartel
+        - generic [ref=f481e32]: a la pantalla
+        - text: Nuevos proyectos ·
+        - generic [ref=f481e34]: primavera 2027
+    - generic [ref=f481e36]:
+      - generic [ref=f481e37]:
+        - generic [ref=f481e38]: Identidad · Dirección de arte · Interfaces
+        - link "Ver el trabajo seleccionado ↓" [ref=f481e39] [cursor=pointer]:
+          - /url: "#"
+      - generic [ref=f481e41]:
+        - paragraph [ref=f481e42]: (01) Trabajo seleccionado
+        - heading "Seis proyectos recientes, de la marca al sistema." [level=2] [ref=f481e43]
+        - link "Todos los proyectos →" [ref=f481e44] [cursor=pointer]:
+          - /url: "#"
+  - generic [ref=f481e48]:
+    - button "Actual" [ref=f481e49] [cursor=pointer]
+    - button "A · Manifiesto" [ref=f481e50] [cursor=pointer]
+    - button "B · Ficha" [ref=f481e51] [cursor=pointer]
+    - button "C · Margen" [ref=f481e52] [cursor=pointer]
+    - button "D · Banda" [ref=f481e53] [cursor=pointer]
+    - paragraph [ref=f481e54]: Frase corta en serif a la derecha + banda oscura a todo el ancho con texto en movimiento lento (servicios + disponibilidad). La más llamativa.
