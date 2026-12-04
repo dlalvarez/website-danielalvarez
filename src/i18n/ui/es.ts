@@ -411,7 +411,7 @@ export const es: Dictionary = {
     },
     cookies: {
       h3: "Cookies",
-      p: "El sitio usa una sola cookie técnica para recordar el idioma elegido. Las mediciones de audiencia, anónimas y sin cookies, se realizan con una herramienta autoalojada. Los contenidos externos (vídeos, prototipos) solo se cargan después de tu clic.",
+      p: "El sitio no usa cookies ni herramientas de medición de audiencia. El idioma forma parte de la dirección de cada página; no se guarda nada en tu dispositivo. Los contenidos externos (vídeos, prototipos) solo se cargan después de tu clic.",
     },
     rights: {
       h3: "Tus derechos",

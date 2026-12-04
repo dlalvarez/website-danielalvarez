@@ -8,7 +8,6 @@ Todo el texto en inglés y en español fue redactado por Claude a partir del fra
 - **Variante del español:** se usó español neutro con `es_LA` en `og:locale`. Cambiar a `es_ES` si corresponde.
 - **Inglés:** ortografía canadiense (`colour`, `neighbourhood`, `centre`).
 - **`src/views/Legal` (clave `legal` en los diccionarios):** sin revisión jurídica. Las versiones EN y ES indican que la versión francesa prevalece. Hace falta una revisión jurídica antes de publicar.
-- **Texto de la página legal sobre el «témoin technique»:** la página afirma que el sitio usa un solo témoin para recordar el idioma, pero hoy no se guarda ningún témoin de idioma (no hay redirección por idioma ni cookie). Corregir en los tres idiomas.
 - **Datos ficticios:** los textos con `PLACEHOLDER` siguen siendo ficticios en los tres idiomas.
 
 ## Cómo marcar un archivo como revisado
