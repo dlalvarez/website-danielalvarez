@@ -2,6 +2,7 @@ import { ombelle } from './projects/ombelle';
 import { veriane } from './projects/veriane';
 import { lisiere } from './projects/lisiere';
 import { nuitOblique } from './projects/nuit-oblique';
+import { basseVille } from './projects/basse-ville';
 import type { CaseStudy, Discipline, GalleryItem, Project, VisualId } from '../types';
 
 export const DISCIPLINES: Array<'Tous' | Discipline> = [
@@ -39,6 +40,7 @@ export const CASES: Record<string, CaseStudy> = {
   veriane,
   lisiere,
   'nuit-oblique': nuitOblique,
+  'basse-ville': basseVille,
 };
 
 /** Projet suivant dans l'ordre de PROJECTS (circulaire), en sautant ceux sans cas d'étude. */
