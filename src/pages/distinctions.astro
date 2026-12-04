@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { DISTINCTION_LINKS } from '../config/distinctions';
 
 ---
 
@@ -24,9 +25,9 @@ import Layout from '../layouts/Layout.astro';
 </ul></section>
 
 <section class="g12 grp" aria-labelledby="conf"><h2 id="conf">Conférences <span class="mut" style="font-family:Inter,sans-serif;font-size:15px;vertical-align:super">3</span></h2><ul>
-<li><span style="font-size:15px;font-weight:500">2025</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">« Les identités qui vieillissent bien »</span><span class="mut" style="font-size:14px">Rencontres Forme &amp; Fonction, Montréal</span></div><a href="#" style="font-size:15px;text-decoration:underline;text-underline-offset:4px;justify-self:end">Voir la captation ↗</a></li>
+<li><span style="font-size:15px;font-weight:500">2025</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">« Les identités qui vieillissent bien »</span><span class="mut" style="font-size:14px">Rencontres Forme &amp; Fonction, Montréal</span></div><a href={DISTINCTION_LINKS.captation} target="_blank" rel="noopener noreferrer" style="font-size:15px;text-decoration:underline;text-underline-offset:4px;justify-self:end">Voir la captation ↗<span class="sr-only-text"> (nouvel onglet)</span></a></li>
 <li><span style="font-size:15px;font-weight:500">2024</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">« Concevoir pour trois langues »</span><span class="mut" style="font-size:14px">Atelier, Journées graphiques de l'Estrie</span></div><span class="mut" style="font-size:15px;justify-self:end">Atelier pratique</span></li>
-<li><span style="font-size:15px;font-weight:500">2023</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">« Le papier, ce professeur »</span><span class="mut" style="font-size:14px">Balado Marges, épisode 12</span></div><a href="#" style="font-size:15px;text-decoration:underline;text-underline-offset:4px;justify-self:end">Écouter ↗</a></li>
+<li><span style="font-size:15px;font-weight:500">2023</span><div style="display:flex;flex-direction:column;gap:4px"><span class="t">« Le papier, ce professeur »</span><span class="mut" style="font-size:14px">Balado Marges, épisode 12</span></div><a href={DISTINCTION_LINKS.balado} target="_blank" rel="noopener noreferrer" style="font-size:15px;text-decoration:underline;text-underline-offset:4px;justify-self:end">Écouter ↗<span class="sr-only-text"> (nouvel onglet)</span></a></li>
 </ul></section>
 
 <section class="g12 grp" aria-labelledby="expo"><h2 id="expo">Expositions <span class="mut" style="font-family:Inter,sans-serif;font-size:15px;vertical-align:super">2</span></h2><ul>
