@@ -1,12 +1,16 @@
 ---
 import { SITE } from '../config/site';
 import LangSwitch from './LangSwitch.astro';
+import { t, localizedPath } from '../i18n/utils';
+import type { LocaleCode } from '../types';
 
 interface Props {
-  path: string;
-  esIndispo?: boolean;
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
 }
-const { path, esIndispo = false } = Astro.props;
+const { lang, urls } = Astro.props;
+const d = t(lang);
+const legalHref = localizedPath('legal', lang);
 ---
 
 <footer class="foot">
@@ -14,30 +18,30 @@ const { path, esIndispo = false } = Astro.props;
     <div class="g12 grid">
       <div class="c1">
         <span class="serif name">{SITE.name}</span>
-        <span class="small mut">{SITE.tagline}</span>
+        <span class="small mut">{d.site.tagline}</span>
       </div>
       <div class="c2">
-        <p class="lbl">Écrire</p>
+        <p class="lbl">{d.footer.write}</p>
         <a href={`mailto:${SITE.email}`} class="ul">{SITE.email}</a>
-        <span class="small mut">{SITE.availability}</span>
+        <span class="small mut">{d.site.availability}</span>
       </div>
       <div class="c3">
-        <p class="lbl">Ailleurs</p>
-        {SITE.social.map((s) => <a href={s.href} class="ul" target="_blank" rel="noopener noreferrer">{s.label}<span class="sr-only-text"> (nouvel onglet)</span></a>)}
+        <p class="lbl">{d.footer.elsewhere}</p>
+        {SITE.social.map((s) => <a href={s.href} class="ul" target="_blank" rel="noopener noreferrer">{s.label}<span class="sr-only-text"> ({d.common.newTab})</span></a>)}
       </div>
       <div class="c4">
-        <p class="lbl">Atelier</p>
-        <span>{SITE.city}</span>
-        <span class="clock"><span aria-hidden="true" class="pt"></span><time data-clock>11 h 02</time> à Montréal</span>
+        <p class="lbl">{d.footer.studio}</p>
+        <span>{d.site.city}</span>
+        <span class="clock"><span aria-hidden="true" class="pt"></span><time data-clock>11 h 02</time> {d.footer.inCity}</span>
       </div>
       <div class="legal">
         <span>© {SITE.year} {SITE.name}</span>
-        <nav aria-label="Liens légaux">
-          <a href="/legal" class="ul">Confidentialité</a>
-          <a href="/legal" class="ul">Mentions légales</a>
+        <nav aria-label={d.footer.legalNav}>
+          <a href={legalHref} class="ul">{d.footer.privacy}</a>
+          <a href={legalHref} class="ul">{d.footer.legalNotice}</a>
         </nav>
-        <LangSwitch path={path} esIndispo={esIndispo} variant="footer" />
-        <a href="#top" class="ul">Haut de page ↑</a>
+        <LangSwitch lang={lang} urls={urls} variant="footer" />
+        <a href="#top" class="ul">{d.footer.top}</a>
       </div>
     </div>
   </div>

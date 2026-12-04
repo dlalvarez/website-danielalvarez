@@ -1,4 +1,4 @@
-import type { LocaleCode } from '../types';
+import type { LocaleCode, NavId } from '../types';
 import { DEFAULT_LOCALE, LOCALES } from '../config/site';
 import { ROUTES, SEGMENTS, type RouteId } from './routes';
 import { fr, type Dictionary } from './ui/fr';
@@ -21,6 +21,31 @@ export function localizedPath(id: RouteId, lang: LocaleCode, ...tail: Array<stri
   const parts = [base, ...tail].filter((p) => p !== '' && p !== undefined).map(String);
   const path = `${prefix(lang)}/${parts.join('/')}`;
   return path === '/' || path === '' ? '/' : path.replace(/\/$/, '');
+}
+
+export const NAV_ROUTES = [
+  { id: 'projets', route: 'projects' },
+  { id: 'parcours', route: 'career' },
+  { id: 'distinctions', route: 'awards' },
+  { id: 'journal', route: 'journal' },
+  { id: 'apropos', route: 'about' },
+  { id: 'contact', route: 'contact' },
+] as const satisfies ReadonlyArray<{ id: NavId; route: RouteId }>;
+
+/** Entrées de navigation localisées (libellé et URL). */
+export function navItems(lang: LocaleCode) {
+  return NAV_ROUTES.map((n) => ({ id: n.id, label: t(lang).nav[n.route as keyof Dictionary['nav']], href: localizedPath(n.route, lang) }));
+}
+
+/** Localise un lien interne écrit en français (ex. '/galerie?i=2', '/distinctions') vers la langue demandée. */
+export function localizeHref(lang: LocaleCode, href: string): string {
+  if (!href.startsWith('/') || href.startsWith('//')) return href;
+  const [pathPart, ...rest] = href.split(/(?=[?#])/);
+  const [first, ...tail] = pathPart.split('/').filter(Boolean);
+  if (first === undefined) return localizedPath('home', lang) + rest.join('');
+  const id = (Object.keys(ROUTES) as RouteId[]).find((r) => ROUTES[r].fr === first);
+  if (!id) return href;
+  return localizedPath(id, lang, ...tail) + rest.join('');
 }
 
 export const prototypePath = (lang: LocaleCode, slug: string) => localizedPath('projects', lang, slug, SEGMENTS.prototype[lang]);

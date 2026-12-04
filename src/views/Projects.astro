@@ -1,10 +1,17 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Visuel from '../../components/Visuel.astro';
-import { DISCIPLINES, PROJECTS } from '../../config/projects';
+import Layout from '../layouts/Layout.astro';
+import Visuel from '../components/Visuel.astro';
+import { DISCIPLINES, PROJECTS } from '../config/projects';
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+}
+const { lang, urls } = Astro.props;
 ---
 
-<Layout title="Projets — Daniel Alvarez"
+<Layout lang={lang} urls={urls} title="Projets — Daniel Alvarez"
   description="Huit projets d’identité visuelle, d’affiche, d’édition et d’interface : packaging, signalétique, systèmes graphiques et applications, avec cas d’étude." actif="projets">
   <main class="wrap page">
     <div class="intro">
@@ -53,7 +60,7 @@ import { DISCIPLINES, PROJECTS } from '../../config/projects';
 </Layout>
 
 <script>
-  import { initProjectsFilter } from '../../scripts/projects-filter';
+  import { initProjectsFilter } from '../scripts/projects-filter';
   initProjectsFilter();
 </script>
 

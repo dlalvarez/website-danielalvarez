@@ -3,21 +3,22 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Seo from '../components/Seo.astro';
-import { SITE } from '../config/site';
+import { t, DEFAULT_LOCALE } from '../i18n/utils';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/800.css';
-import type { NavId } from '../types';
+import type { LocaleCode, NavId } from '../types';
 
 interface Props {
   title: string;
   description?: string;
   actif?: NavId;
-  /** Marque la langue ES comme indisponible pour cette page. */
-  esIndispo?: boolean;
+  lang?: LocaleCode;
+  /** URL équivalente de la page dans chaque langue (hreflang, sélecteur). */
+  urls?: Record<LocaleCode, string>;
   bare?: boolean;
   /** Chemin absolu depuis la racine ; par défaut SITE.ogImage. */
   image?: string;
@@ -26,27 +27,27 @@ interface Props {
   jsonLd?: Record<string, unknown>;
 }
 
-const { title, description = SITE.defaultDescription, actif, esIndispo = false, bare = false, image, type = 'website', noindex = false, jsonLd } = Astro.props;
+const { title, lang = DEFAULT_LOCALE, urls, description = t(lang).site.defaultDescription, actif, bare = false, image, type = 'website', noindex = false, jsonLd } = Astro.props;
 const path = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <Seo title={title} description={description} image={image} type={type} noindex={noindex} jsonLd={jsonLd} />
+    <Seo lang={lang} urls={urls} title={title} description={description} image={image} type={type} noindex={noindex} jsonLd={jsonLd} />
   </head>
   <body id="top">
-    {!bare && <a href="#contenu" class="skip">Aller au contenu</a>}
-    {!bare && <Header actif={actif} path={path} esIndispo={esIndispo} />}
+    {!bare && <a href="#contenu" class="skip">{t(lang).common.skip}</a>}
+    {!bare && <Header actif={actif} lang={lang} urls={urls ?? { fr: path, en: path, es: path }} />}
     <div id="contenu">
       <slot />
     </div>
-    {!bare && <Footer path={path} esIndispo={esIndispo} />}
+    {!bare && <Footer lang={lang} urls={urls ?? { fr: path, en: path, es: path }} />}
   </body>
 </html>
 

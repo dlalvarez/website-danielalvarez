@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import JournalList from '../components/journal/JournalList.astro';
+import { JOURNAL_CATEGORIES, JOURNAL_PAGE_SIZE, type JournalCategory } from '../config/journal';
+import { getJournalEntries } from '../utils/journal';
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+  kind: 'index' | 'page' | 'category';
+  page?: number;
+  category?: JournalCategory;
+}
+const { lang, urls, kind, page = 1, category } = Astro.props;
+const all = await getJournalEntries();
+const total = Math.ceil(all.length / JOURNAL_PAGE_SIZE);
+const TITLE = "Notes d'atelier.";
+const INTRO = "Méthode, typographie, matière : ce que j'apprends en dessinant. Un article par mois, environ.";
+const slice = all.slice((page - 1) * JOURNAL_PAGE_SIZE, page * JOURNAL_PAGE_SIZE);
+const entries = category ? all.filter((e) => e.data.category === category) : slice;
+const label = category ? JOURNAL_CATEGORIES[category].label : '';
+const title = kind === 'index' ? 'Journal — Daniel Alvarez' : kind === 'page' ? `Journal, page ${page} — Daniel Alvarez` : `${label} — Journal — Daniel Alvarez`;
+const description =
+  kind === 'index'
+    ? 'Le journal de Daniel Alvarez : notes de méthode, typographie, matière et couleur, et coulisses de l’atelier, par un designer graphique de Montréal.'
+    : kind === 'page'
+      ? `Journal de Daniel Alvarez, page ${page} sur ${total} : notes d'atelier sur la méthode, la typographie, la matière et la couleur.`
+      : `Journal de Daniel Alvarez, catégorie « ${label} » : ${entries.length} note${entries.length > 1 ? 's' : ''} d'atelier d'un designer graphique de Montréal.`;
+---
+
+<Layout lang={lang} urls={urls} title={title} description={description} noindex={kind === 'page'} actif="journal">
+{kind === 'category' ? (
+  <JournalList lang={lang} title={`${label}.`} intro={`Les articles du Journal classés dans « ${label} ».`} entries={entries} current={category} />
+) : (
+  <JournalList lang={lang} title={TITLE} intro={INTRO} entries={entries} featured={kind === 'index'} page={page} total={total} />
+)}
+</Layout>

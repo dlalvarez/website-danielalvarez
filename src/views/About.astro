@@ -2,9 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config/site';
 
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+}
+const { lang, urls } = Astro.props;
 ---
 
-<Layout title="À propos — Daniel Alvarez"
+<Layout lang={lang} urls={urls} title="À propos — Daniel Alvarez"
   description="Daniel Alvarez, designer graphique à Montréal : sa méthode, ses outils et sa façon de travailler avec des clients culturels et des organismes de quartier." actif="apropos">
 <main>
 <section class="wrap" style="padding-top:120px;padding-bottom:120px">

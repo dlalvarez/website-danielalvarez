@@ -1,32 +1,38 @@
 ---
-import { getLocaleLinks } from '../utils/i18n';
+import { LOCALES, t } from '../i18n/utils';
+import { ACTIVE_LANGS } from '../i18n/active';
+import type { LocaleCode } from '../types';
 
 interface Props {
-  path: string;
-  esIndispo?: boolean;
+  lang: LocaleCode;
+  /** URL équivalente de la page courante dans chaque langue. */
+  urls: Record<LocaleCode, string>;
   variant?: 'header' | 'footer' | 'menu';
 }
-const { path, esIndispo = false, variant = 'header' } = Astro.props;
+const { lang, urls, variant = 'header' } = Astro.props;
+const d = t(lang);
 // La page 404 n'existe pas à /404/ dans dist/ : le lien de la langue courante mène à l'accueil.
-const is404 = path.replace(/\/$/, '') === '/404';
-const links = getLocaleLinks(path).map((l) => ({
-  ...l,
-  href: is404 && l.current ? '/' : l.href,
-  available: l.available && !(l.code === 'es' && esIndispo),
+const is404 = Astro.url.pathname.replace(/\/$/, '') === '/404';
+const links = LOCALES.map((code) => ({
+  code,
+  current: code === lang,
+  available: ACTIVE_LANGS.includes(code),
+  href: is404 && code === lang ? '/' : urls[code],
+  name: d.lang.names[code],
 }));
 ---
 
-<div role="group" aria-label="Langue" class:list={['lang', variant]}>
+<div role="group" aria-label={d.lang.label} class:list={['lang', variant]}>
   {links.map((l, i) => (
     <>
       {variant === 'header' && i > 0 && <span aria-hidden="true" class="sep">/</span>}
       {l.current ? (
-        <a href={l.href} lang={l.code} hreflang={l.code} aria-current="true" class="cur">{l.code.toUpperCase()}</a>
+        <a href={l.href} lang={l.code} hreflang={l.code} aria-current="true" class="cur" title={l.name}>{l.code.toUpperCase()}</a>
       ) : l.available ? (
-        <a href={l.href} lang={l.code} hreflang={l.code}>{l.code.toUpperCase()}</a>
+        <a href={l.href} lang={l.code} hreflang={l.code} title={l.name}>{l.code.toUpperCase()}</a>
       ) : (
-        <span lang={l.code} aria-disabled="true" class="off" title="Cette page n’est pas encore traduite">
-          {l.code.toUpperCase()}<span class="sr-only-text"> — non disponible pour cette page</span>
+        <span lang={l.code} aria-disabled="true" class="off" title={d.langSwitch.unavailable}>
+          {l.code.toUpperCase()}<span class="sr-only-text">{d.langSwitch.unavailableSr}</span>
         </span>
       )}
     </>

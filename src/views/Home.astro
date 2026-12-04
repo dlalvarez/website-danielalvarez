@@ -13,9 +13,16 @@ const jsonLd = {
   email: SITE.email,
   address: { '@type': 'PostalAddress', addressLocality: 'Montréal', addressRegion: 'QC', addressCountry: 'CA' },
 };
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+}
+const { lang, urls } = Astro.props;
 ---
 
-<Layout title="Accueil — Daniel Alvarez"
+<Layout lang={lang} urls={urls} title="Accueil — Daniel Alvarez"
   description="Designer graphique à Montréal : identités visuelles, direction artistique et interfaces pour des clients culturels, des commerces et des jeunes pousses."
   jsonLd={jsonLd}>
 <main>

@@ -3,9 +3,16 @@ import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config/site';
 
 import { CONTACT_TYPES as TYPES, CONTACT_BUDGETS as BUDGETS, CONTACT_DELAYS as DELAIS, CONTACT_LIMITS } from '../config/contact';
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+}
+const { lang, urls } = Astro.props;
 ---
 
-<Layout title="Contact — Daniel Alvarez"
+<Layout lang={lang} urls={urls} title="Contact — Daniel Alvarez"
   description="Écrire à Daniel Alvarez pour un projet d’identité visuelle ou de direction artistique : courriel, réseaux, disponibilités et formulaire de contact." actif="contact">
   <main class="wrap page">
     <div class="g12 layout">

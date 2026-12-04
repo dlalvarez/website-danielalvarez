@@ -1,16 +1,21 @@
 ---
 import { render } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import { SITE } from '../../config/site';
-import JournalVisual from '../../components/journal/JournalVisual.astro';
-import { getJournalEntries, getReadNext, formatDate, categoryLabel, articleHref, categoryHref } from '../../utils/journal';
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
+import JournalVisual from '../components/journal/JournalVisual.astro';
+import { getJournalEntries, getReadNext, formatDate, categoryLabel, articleHref, categoryHref } from '../utils/journal';
 
-export async function getStaticPaths() {
-  const entries = await getJournalEntries();
-  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry, next: getReadNext(entries, entry.id) } }));
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+  id: string;
 }
-
-const { entry, next } = Astro.props;
+const { lang, urls, id } = Astro.props;
+const entries = await getJournalEntries();
+const entry = entries.find((e) => e.id === id)!;
+const next = getReadNext(entries, id);
 const { data } = entry;
 const { Content } = await render(entry);
 const url = new URL(articleHref(entry), Astro.site).href;
@@ -27,7 +32,7 @@ const jsonLd = {
 };
 ---
 
-<Layout title={`${data.title} — Journal`} description={data.description} type="article" jsonLd={jsonLd} actif="journal" esIndispo>
+<Layout lang={lang} urls={urls} title={`${data.title} — Journal`} description={data.description} type="article" jsonLd={jsonLd} actif="journal">
 <main>
 <article>
 <header class="wrap" style="padding-top:96px;padding-bottom:64px">

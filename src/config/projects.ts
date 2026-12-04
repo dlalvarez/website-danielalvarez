@@ -6,7 +6,7 @@ import { basseVille } from './projects/basse-ville';
 import { sorbier } from './projects/sorbier';
 import { rivard } from './projects/rivard';
 import { lierre } from './projects/lierre';
-import type { CaseStudy, Discipline, GalleryItem, Project, VisualId } from '../types';
+import type { CaseStudy, Discipline, GalleryItem, LocaleCode, Project, VisualId } from '../types';
 
 export const DISCIPLINES: Array<'Tous' | Discipline> = [
   'Tous',
@@ -51,15 +51,19 @@ export const CASES: Record<string, CaseStudy> = {
   lierre,
 };
 
+export function getCase(_lang: LocaleCode, slug: string): CaseStudy {
+  return CASES[slug];
+}
+
 /** Projet suivant dans l'ordre de PROJECTS (circulaire), en sautant ceux sans cas d'étude. */
-export function getNextProject(slug: string): { title: string; href: string; visual?: VisualId } | undefined {
+export function getNextProject(_lang: LocaleCode, slug: string): { title: string; slug: string; visual?: VisualId } | undefined {
   const slugOf = (href: string) => (href.startsWith('/projets/') ? href.slice('/projets/'.length) : undefined);
   const start = PROJECTS.findIndex((p) => slugOf(p.href) === slug);
   if (start < 0) return undefined;
   for (let i = 1; i < PROJECTS.length; i++) {
     const p = PROJECTS[(start + i) % PROJECTS.length];
     const s = slugOf(p.href);
-    if (s && s !== slug && CASES[s]) return { title: p.title, href: p.href, visual: p.visual };
+    if (s && s !== slug && CASES[s]) return { title: p.title, slug: s, visual: p.visual };
   }
   return undefined;
 }

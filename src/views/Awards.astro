@@ -2,9 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import { DISTINCTION_LINKS } from '../config/distinctions';
 
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+}
+const { lang, urls } = Astro.props;
 ---
 
-<Layout title="Distinctions — Daniel Alvarez"
+<Layout lang={lang} urls={urls} title="Distinctions — Daniel Alvarez"
   description="Prix, jurys, conférences et passages en balado : les distinctions et les prises de parole de Daniel Alvarez, designer graphique à Montréal." actif="distinctions">
 <main class="wrap" style="padding-top:120px;padding-bottom:120px">
 <div class="g12" style="row-gap:32px;padding-bottom:96px;align-items:end">

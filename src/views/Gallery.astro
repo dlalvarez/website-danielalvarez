@@ -2,9 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import Visuel from '../components/Visuel.astro';
 import { GALLERY } from '../config/projects';
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+}
+const { lang, urls } = Astro.props;
 ---
 
-<Layout title="Galerie — Daniel Alvarez"
+<Layout lang={lang} urls={urls} title="Galerie — Daniel Alvarez"
   description="Galerie plein écran des pièces de Daniel Alvarez : affiches, packaging, signalétique et interfaces, à parcourir une image à la fois." noindex bare>
   <div role="dialog" aria-modal="true" aria-label="Galerie d'images" class="lb" data-lightbox data-start="2">
     <div class="top">

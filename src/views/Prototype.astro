@@ -1,27 +1,25 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import PrototypeScreen from '../../../components/case/veriane/PrototypeScreen.astro';
-import { CASES } from '../../../config/projects';
-import type { CaseStudy } from '../../../types';
-
-export function getStaticPaths() {
-  return Object.values(CASES)
-    .filter((cas) => cas.blocks.some((b) => b.type === 'prototype'))
-    .map((cas) => ({ params: { slug: cas.slug }, props: { cas } }));
-}
+import Layout from '../layouts/Layout.astro';
+import PrototypeScreen from '../components/case/veriane/PrototypeScreen.astro';
+import { getCase } from '../config/projects';
+import { localizedPath } from '../i18n/utils';
+import type { LocaleCode } from '../types';
 
 interface Props {
-  cas: CaseStudy;
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+  slug: string;
 }
-const { cas } = Astro.props;
+const { lang, urls, slug } = Astro.props;
+const cas = getCase(lang, slug);
 const description = `Prototype de ${cas.title} en plein écran : aperçu agrandi de l'écran d'accueil, par Daniel Alvarez, designer graphique.`;
 ---
 
-<Layout title={`Prototype — ${cas.title}`} description={description} noindex bare>
+<Layout lang={lang} urls={urls} title={`Prototype — ${cas.title}`} description={description} noindex bare>
   <main class="proto">
     <header class="top">
       <p class="t"><span class="lbl">Prototype</span> <span class="serif">{cas.title}</span></p>
-      <a href={`/projets/${cas.slug}`} class="close">
+      <a href={localizedPath('projects', lang, cas.slug)} class="close">
         Fermer
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="currentColor" fill="none" stroke-width="1.5"></path></svg>
       </a>

@@ -1,0 +1,32 @@
+---
+import '../styles/case.css';
+import Layout from '../layouts/Layout.astro';
+import CaseHero from '../components/case/blocks/CaseHero.astro';
+import CaseFacts from '../components/case/blocks/CaseFacts.astro';
+import NextProject from '../components/case/blocks/NextProject.astro';
+import BlockRenderer from '../components/case/BlockRenderer.astro';
+import { getCase, getNextProject } from '../config/projects';
+import { localizedPath } from '../i18n/utils';
+import type { LocaleCode } from '../types';
+
+interface Props {
+  lang: LocaleCode;
+  urls: Record<LocaleCode, string>;
+  slug: string;
+}
+const { lang, urls, slug } = Astro.props;
+const cas = getCase(lang, slug);
+const next = getNextProject(lang, slug);
+const description = `${cas.tagline} Cas d'étude ${cas.title}, par Daniel Alvarez, designer graphique à Montréal.`;
+---
+
+<Layout lang={lang} urls={urls} title={cas.metaTitle ?? `${cas.title} — cas d'étude`} description={description} actif="projets">
+<main>
+  <CaseHero slug={cas.slug} title={cas.title} tagline={cas.tagline} taglineEm={cas.taglineEm} visual={cas.visual} split={cas.heroSplit} />
+  <CaseFacts facts={cas.facts} />
+  {cas.blocks.map((block, i) => (
+    <BlockRenderer slug={cas.slug} block={block} tight={cas.blocks[i + 1]?.joinPrev !== undefined} />
+  ))}
+  {next && <NextProject title={next.title} href={localizedPath('projects', lang, next.slug)} visual={next.visual} />}
+</main>
+</Layout>
