@@ -2,8 +2,7 @@
  * Formulaire de contact (prototype) : validation côté client, envoi simulé.
  * Brancher un vrai endpoint dans `submit()` quand il existera.
  */
-const MIN_MESSAGE = 20;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/;
+import { validateContact, type ContactPayload } from '../utils/contact-validation';
 
 export function initContactForm() {
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
@@ -20,6 +19,7 @@ export function initContactForm() {
   const status = $('[data-status]');
   const counter = $('[data-count]', form);
   const IDLE_NOTE = status.textContent ?? '';
+  const loadedAt = Date.now();
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   msg.addEventListener('input', () => (counter.textContent = String(msg.value.length)));
@@ -29,17 +29,32 @@ export function initContactForm() {
     $(hintId).hidden = !invalid;
   };
 
+  function readPayload(): ContactPayload {
+    const d = new FormData(form!);
+    const str = (k: string) => String(d.get(k) ?? '');
+    return {
+      nom: str('nom'),
+      mail: str('mail'),
+      entreprise: str('entreprise'),
+      type: str('type'),
+      budget: str('budget'),
+      delai: str('delai'),
+      message: str('message'),
+      consentement: ok.checked,
+      website: str('website'),
+      elapsedMs: Date.now() - loadedAt,
+    };
+  }
+
   function validate() {
+    const e = validateContact(readPayload());
     const errors: Array<{ id: string; label: string }> = [];
-    const mailBad = !EMAIL_RE.test(mail.value.trim());
-    const msgBad = msg.value.trim().length < MIN_MESSAGE;
-    const okBad = !ok.checked;
-    setInvalid(mail, '#e-mail', mailBad);
-    setInvalid(msg, '#e-msg', msgBad);
-    setInvalid(ok, '#e-ok', okBad);
-    if (mailBad) errors.push({ id: 'c-mail', label: mail.value ? 'Courriel incomplet' : 'Courriel requis' });
-    if (msgBad) errors.push({ id: 'c-msg', label: 'Message trop court' });
-    if (okBad) errors.push({ id: 'c-ok', label: 'Consentement requis' });
+    setInvalid(mail, '#e-mail', !!e.mail);
+    setInvalid(msg, '#e-msg', !!e.message);
+    setInvalid(ok, '#e-ok', !!e.consentement);
+    if (e.mail) errors.push({ id: 'c-mail', label: e.mail });
+    if (e.message) errors.push({ id: 'c-msg', label: e.message });
+    if (e.consentement) errors.push({ id: 'c-ok', label: e.consentement });
     return errors;
   }
 

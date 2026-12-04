@@ -2,9 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config/site';
 
-const TYPES = ['Identité visuelle', 'Refonte de marque', 'Design graphique', 'Direction artistique', 'UX/UI', 'Autre'];
-const BUDGETS = ['Moins de 15 000 $', '15 000 – 30 000 $', '30 000 – 60 000 $', 'Plus de 60 000 $', 'À définir ensemble'];
-const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 'Pas de date fixe'];
+import { CONTACT_TYPES as TYPES, CONTACT_BUDGETS as BUDGETS, CONTACT_DELAYS as DELAIS, CONTACT_LIMITS } from '../config/contact';
 ---
 
 <Layout title="Contact — Daniel Alvarez"
@@ -54,10 +52,10 @@ const DELAIS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 
             </div>
             <div class="fld full">
               <label for="c-msg">Votre projet *</label>
-              <textarea id="c-msg" name="message" maxlength="1000" placeholder="Contexte, objectifs, échéances… quelques lignes suffisent." aria-describedby="e-msg"></textarea>
+              <textarea id="c-msg" name="message" maxlength={CONTACT_LIMITS.messageMax} placeholder="Contexte, objectifs, échéances… quelques lignes suffisent." aria-describedby="e-msg"></textarea>
               <div class="msgrow">
                 <span class="msg" id="e-msg" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#9B2C1F" stroke-width="1.5"></circle><path d="M8 4.5 V9" stroke="#9B2C1F" stroke-width="1.5"></path><circle cx="11.5" cy="11.5" r="0"></circle><circle cx="8" cy="11.5" r="1" fill="#9B2C1F"></circle></svg>Décrivez votre projet en quelques phrases (20 caractères minimum).</span>
-                <span class="cnt"><span data-count>0</span> / 1000</span>
+                <span class="cnt"><span data-count>0</span> / {CONTACT_LIMITS.messageMax}</span>
               </div>
             </div>
             <div class="fld full">
