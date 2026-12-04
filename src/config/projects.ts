@@ -1,5 +1,6 @@
 import { ombelle } from './projects/ombelle';
 import { veriane } from './projects/veriane';
+import { lisiere } from './projects/lisiere';
 import type { CaseStudy, Discipline, GalleryItem, Project, VisualId } from '../types';
 
 export const DISCIPLINES: Array<'Tous' | Discipline> = [
@@ -35,6 +36,7 @@ export const GALLERY: GalleryItem[] = [
 export const CASES: Record<string, CaseStudy> = {
   ombelle,
   veriane,
+  lisiere,
 };
 
 /** Projet suivant dans l'ordre de PROJECTS (circulaire), en sautant ceux sans cas d'étude. */

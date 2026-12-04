@@ -12,11 +12,13 @@ interface Props {
 const { slug, block, tight = false } = Astro.props;
 const { component: Component, shell } = resolveBlock(slug, block);
 const { type: _type, ...props } = block;
+// Les composants sur mesure reçoivent leurs données (sans les champs de mise en page gérés par BlockShell).
+const { id: _id, section: _section, joinPrev: _joinPrev, ...data } = props as Record<string, unknown>;
 ---
 
 {shell ? (
   <BlockShell id={block.id} section={'section' in block ? block.section : undefined} joinPrev={block.joinPrev} tight={tight}>
-    <Component />
+    <Component {...data} />
   </BlockShell>
 ) : (
   <Component {...props} tight={tight} />

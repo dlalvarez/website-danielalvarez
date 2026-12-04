@@ -1,0 +1,35 @@
+---
+import Visuel from '../../Visuel.astro';
+import type { VisualId } from '../../../types';
+
+interface Props {
+  posters: Array<{ visual?: VisualId; label: string; format: string; technique: string }>;
+}
+const { posters } = Astro.props;
+---
+
+<ul aria-label="Série d'affiches" class="series">
+  {posters.map((p, i) => (
+    <li>
+      <figure>
+        <div class="media sheet">
+          {p.visual ? <Visuel projet={p.visual} /> : <span class="lbl ph">Affiche — {p.label}</span>}
+        </div>
+        <figcaption>
+          <span class="lbl">Affiche {String(i + 1).padStart(2, '0')}</span>
+          <span class="serif t">{p.label}</span>
+          <span class="meta">{p.format} · {p.technique}</span>
+        </figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .series { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px 24px; align-items: end; }
+  .series figure { margin: 0; }
+  .sheet { aspect-ratio: 3 / 4; border: 1px solid var(--color-line); box-sizing: border-box; }
+  figcaption { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; }
+  .t { font-size: 32px; line-height: 1.15; }
+  .meta { font-size: 14px; color: var(--color-ink-muted); }
+</style>

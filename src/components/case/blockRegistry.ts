@@ -16,6 +16,8 @@ import Metrics from './veriane/Metrics.astro';
 import BeforeAfter from './veriane/BeforeAfter.astro';
 import Prototype from './veriane/Prototype.astro';
 
+import PosterSeries from './lisiere/PosterSeries.astro';
+
 export interface BlockEntry {
   component: AstroComponentFactory;
   /** true : composant à medida sans props, rendu dans un `BlockShell` (section + en-tête numéroté). */
@@ -37,6 +39,8 @@ export const blockRegistry: Record<BlockType, BlockEntry> = {
   metrics: { component: Metrics, shell: true },
   beforeAfter: { component: BeforeAfter, shell: true },
   prototype: { component: Prototype, shell: true },
+
+  posterSeries: { component: PosterSeries, shell: true },
 };
 
 /** Résout l'entrée du registre ; échoue le build en nommant le cas et le bloc si le type est inconnu. */
