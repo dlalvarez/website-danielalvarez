@@ -1,8 +1,11 @@
 /**
- * Formulaire de contact (prototype) : validation côté client, envoi simulé.
- * Brancher un vrai endpoint dans `submit()` quand il existera.
+ * Formulaire de contact : validation partagée avec le serveur, envoi par fetch vers
+ * PUBLIC_CONTACT_ENDPOINT, ou mode démo simulé quand la variable est absente (SPEC 06).
  */
 import { validateContact, type ContactPayload } from '../utils/contact-validation';
+
+// Fixé au build ; sans valeur, le formulaire fonctionne en mode démo.
+const ENDPOINT: string = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 
 export function initContactForm() {
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
@@ -16,6 +19,7 @@ export function initContactForm() {
   const box = $('#form-errors');
   const sendBtn = $<HTMLButtonElement>('[data-send]');
   const busyBtn = $<HTMLButtonElement>('[data-busy]');
+  const sendError = $('#send-error');
   const status = $('[data-status]');
   const counter = $('[data-count]', form);
   const IDLE_NOTE = status.textContent ?? '';
@@ -89,27 +93,69 @@ export function initContactForm() {
     status.textContent = busy ? 'Merci de patienter, ne fermez pas la page.' : IDLE_NOTE;
   }
 
-  function submit() {
-    // Prototype : aucun envoi réseau. Remplacer par un fetch() vers l'endpoint du formulaire.
+  function showSuccess(demo: boolean) {
+    const data = new FormData(form!);
+    $('[data-name]', success!).textContent = String(data.get('nom') || '').split(' ')[0] || 'vous';
+    $('[data-type]', success!).textContent = String(data.get('type') || '—') + (data.get('entreprise') ? ` — ${data.get('entreprise')}` : '');
+    $('[data-budget]', success!).textContent = String(data.get('budget') || '—');
+    $('[data-delai]', success!).textContent = String(data.get('delai') || '—');
+    $('[data-demo]', success!).hidden = !demo;
+    form!.hidden = true;
+    success!.hidden = false;
+    setBusy(false);
+    success!.focus?.();
+  }
+
+  async function submit() {
+    sendError.hidden = true;
     setBusy(true);
-    timer = setTimeout(() => {
-      const data = new FormData(form!);
-      $('[data-name]', success!).textContent = String(data.get('nom') || '').split(' ')[0] || 'vous';
-      $('[data-mail]', success!).textContent = String(data.get('mail'));
-      $('[data-type]', success!).textContent = String(data.get('type') || '—') + (data.get('entreprise') ? ` — ${data.get('entreprise')}` : '');
-      $('[data-budget]', success!).textContent = String(data.get('budget') || '—');
-      $('[data-delai]', success!).textContent = String(data.get('delai') || '—');
-      form!.hidden = true;
-      success!.hidden = false;
-      setBusy(false);
-      success!.focus?.();
-    }, 1600);
+    if (!ENDPOINT) {
+      // Mode démo : aucun envoi réseau.
+      timer = setTimeout(() => showSuccess(true), 1600);
+      return;
+    }
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(readPayload()),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok === true) {
+        showSuccess(false);
+      } else if (res.status === 400 && data?.errors) {
+        setBusy(false);
+        const e = data.errors as Record<string, string>;
+        setInvalid(mail, '#e-mail', !!e.mail);
+        setInvalid(msg, '#e-msg', !!e.message);
+        setInvalid(ok, '#e-ok', !!e.consentement);
+        const list: Array<{ id: string; label: string }> = [];
+        if (e.mail) list.push({ id: 'c-mail', label: e.mail });
+        if (e.message) list.push({ id: 'c-msg', label: e.message });
+        if (e.consentement) list.push({ id: 'c-ok', label: e.consentement });
+        if (e.type) list.push({ id: 'c-type', label: e.type });
+        if (list.length) showErrors(list);
+        else failSend();
+      } else {
+        failSend();
+      }
+    } catch {
+      failSend();
+    }
+  }
+
+  // Le formulaire garde les données saisies ; on affiche l'erreur avec le courriel de secours.
+  function failSend() {
+    setBusy(false);
+    sendError.hidden = false;
+    sendError.scrollIntoView({ block: 'center' });
   }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const errors = validate();
     showErrors(errors);
+    sendError.hidden = true;
     if (errors.length) {
       box.scrollIntoView({ block: 'center' });
       return;
@@ -123,6 +169,7 @@ export function initContactForm() {
     counter.textContent = '0';
     [mail, msg, ok].forEach((el) => el.setAttribute('aria-invalid', 'false'));
     form.querySelectorAll<HTMLElement>('.msg').forEach((m) => (m.hidden = true));
+    sendError.hidden = true;
     success.hidden = true;
     form.hidden = false;
     $<HTMLInputElement>('#c-nom').focus();
