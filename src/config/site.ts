@@ -9,10 +9,12 @@ export const SITE = {
   availability: 'Disponible — printemps 2027',
   year: 2026,
   social: [
-    { label: 'Instagram', href: '#' },
-    { label: 'LinkedIn', href: '#' },
-    { label: 'Behance', href: '#' },
+    // PLACEHOLDER: URLs ficticias, reemplazar por las reales.
+    { label: 'Instagram', href: 'https://www.instagram.com/danielalvarez.design' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danielalvarez-design' },
+    { label: 'Behance', href: 'https://www.behance.net/danielalvarez' },
   ],
+  cv: { href: '/cv-daniel-alvarez.pdf', label: 'PDF · 0 Ko' }, // el tamaño real se escribe en el paso 2
 } as const;
 
 export const NAV: NavItem[] = [
