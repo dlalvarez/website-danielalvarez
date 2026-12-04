@@ -22,7 +22,7 @@ const description = fmt(ui.description, { tagline: cas.tagline, title: cas.title
 ---
 
 <Layout lang={lang} urls={urls} title={cas.metaTitle ?? `${cas.title} — ${ui.metaSuffix}`} description={description} actif="projets">
-<main>
+<main class="case">
   <CaseHero lang={lang} slug={cas.slug} title={cas.title} tagline={cas.tagline} taglineEm={cas.taglineEm} visual={cas.visual} split={cas.heroSplit} />
   <CaseFacts lang={lang} facts={cas.facts} />
   {cas.blocks.map((block, i) => (
