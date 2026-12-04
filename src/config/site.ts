@@ -14,6 +14,10 @@ export const SITE = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danielalvarez-design' },
     { label: 'Behance', href: 'https://www.behance.net/danielalvarez' },
   ],
+  ogImage: '/og-default.png',
+  ogLocale: 'fr_CA',
+  defaultDescription:
+    'Portfolio de Daniel Alvarez, designer graphique à Montréal — identité visuelle, direction artistique, UX/UI.',
   cv: { href: '/cv-daniel-alvarez.pdf', label: 'PDF · 2 Ko' }, // tamaño real del archivo (2202 bytes)
 } as const;
 
