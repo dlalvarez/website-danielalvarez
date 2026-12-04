@@ -16,5 +16,23 @@ export const fr = {
     privacy: 'Confidentialité', legalNotice: 'Mentions légales', top: 'Haut de page ↑',
   },
   langSwitch: { unavailable: 'Cette page n’est pas encore traduite', unavailableSr: ' — non disponible pour cette page' },
+  options: {
+    type: { identity: 'Identité visuelle', rebrand: 'Refonte de marque', graphic: 'Design graphique', 'art-direction': 'Direction artistique', 'ux-ui': 'UX/UI', other: 'Autre' },
+    budget: { 'lt-15k': 'Moins de 15 000 $', '15-30k': '15 000 – 30 000 $', '30-60k': '30 000 – 60 000 $', 'gt-60k': 'Plus de 60 000 $', tbd: 'À définir ensemble' },
+    delay: { '3-months': 'Dans les 3 mois', 'spring-2027': 'Printemps 2027', 'summer-2027-plus': 'Été 2027 ou plus tard', flexible: 'Pas de date fixe' },
+  },
+  projects: {
+    title: 'Projets — Daniel Alvarez',
+    description: 'Huit projets d’identité visuelle, d’affiche, d’édition et d’interface : packaging, signalétique, systèmes graphiques et applications, avec cas d’étude.',
+    eyebrow: 'Projets · 2018 — 2026',
+    h1: 'Le travail, discipline par discipline.',
+    filterLabel: 'Filtrer par discipline',
+    countOne: 'projet', countMany: 'projets', countIn: 'en',
+    filters: { all: 'Tous', identity: 'Identité visuelle', graphic: 'Design graphique', 'art-direction': 'Direction artistique', editorial: 'Édition', 'ux-ui': 'UX/UI' },
+    categories: {
+      ombelle: 'Identité visuelle · Packaging', lisiere: 'Identité visuelle · Affiches', veriane: 'Identité visuelle · UX/UI', 'nuit-oblique': 'Direction artistique · Festival',
+      'basse-ville': 'Édition · Collection Rive', sorbier: 'Identité visuelle · Packaging', rivard: 'Design graphique · Signalétique', lierre: 'Identité visuelle',
+    },
+  },
 };
 export type Dictionary = typeof fr;

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { CONTACT_LIMITS } from '../../config/contact';
 import { allowRequest } from '../../utils/rate-limit';
+import { fr } from '../../i18n/ui/fr';
 import { validateContact, type ContactPayload } from '../../utils/contact-validation';
 
 export const prerender = false;
@@ -22,6 +23,7 @@ function toPayload(raw: any): ContactPayload {
     consentement: raw?.consentement === true,
     website: String(raw?.website ?? ''),
     elapsedMs: Number(raw?.elapsedMs) || 0,
+    lang: raw?.lang === 'en' || raw?.lang === 'es' ? raw.lang : 'fr',
   };
 }
 
@@ -64,13 +66,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const { RESEND_API_KEY, CONTACT_FROM, CONTACT_TO, RESEND_API_URL } = process.env;
   if (!RESEND_API_KEY || !CONTACT_FROM || !CONTACT_TO) return json({ ok: false, error: 'unavailable' }, 500);
 
+  // Le courriel reçu par Daniel est toujours en français ; le client envoie des identifiants.
+  const label = (group: 'type' | 'budget' | 'delay', id?: string) => (id ? (fr.options[group] as Record<string, string>)[id] : '') || '—';
   const text = [
+    `Langue : ${p.lang}`,
     `Nom : ${oneLine(p.nom)}`,
     `Courriel : ${oneLine(p.mail)}`,
     `Entreprise : ${oneLine(p.entreprise) || '—'}`,
-    `Type de projet : ${p.type || '—'}`,
-    `Budget : ${p.budget || '—'}`,
-    `Délai : ${p.delai || '—'}`,
+    `Type de projet : ${label('type', p.type)}`,
+    `Budget : ${label('budget', p.budget)}`,
+    `Délai : ${label('delay', p.delai)}`,
     '',
     p.message.trim(),
   ].join('\n');
@@ -83,7 +88,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         from: CONTACT_FROM,
         to: [CONTACT_TO],
         reply_to: oneLine(p.mail),
-        subject: `Nouveau message — ${oneLine(p.type) || 'Autre'} — ${oneLine(p.nom) || 'Anonyme'}`,
+        subject: `Nouveau message — ${p.type ? label('type', p.type) : 'Autre'} — ${oneLine(p.nom) || 'Anonyme'}`,
         text,
       }),
     });

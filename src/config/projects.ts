@@ -6,26 +6,19 @@ import { basseVille } from './projects/basse-ville';
 import { sorbier } from './projects/sorbier';
 import { rivard } from './projects/rivard';
 import { lierre } from './projects/lierre';
-import type { CaseStudy, Discipline, GalleryItem, LocaleCode, Project, VisualId } from '../types';
+import type { CaseStudy, DisciplineId, GalleryItem, LocaleCode, Project, VisualId } from '../types';
 
-export const DISCIPLINES: Array<'Tous' | Discipline> = [
-  'Tous',
-  'Identité visuelle',
-  'Design graphique',
-  'Direction artistique',
-  'Édition',
-  'UX/UI',
-];
+export const DISCIPLINES: Array<'all' | DisciplineId> = ['all', 'identity', 'graphic', 'art-direction', 'editorial', 'ux-ui'];
 
 export const PROJECTS: Project[] = [
-  { num: '01', title: 'Brûlerie Ombelle', disciplines: ['Identité visuelle', 'Design graphique'], category: 'Identité visuelle · Packaging', year: '2025', visual: 'ombelle', href: '/projets/ombelle' },
-  { num: '02', title: 'Galerie Lisière', disciplines: ['Identité visuelle', 'Design graphique'], category: 'Identité visuelle · Affiches', year: '2024', visual: 'lisiere', href: '/projets/lisiere' },
-  { num: '03', title: 'Vériane', disciplines: ['Identité visuelle', 'UX/UI'], category: 'Identité visuelle · UX/UI', year: '2025', visual: 'veriane', href: '/projets/veriane' },
-  { num: '04', title: 'Nuit Oblique', disciplines: ['Direction artistique', 'Design graphique'], category: 'Direction artistique · Festival', year: '2024', visual: 'nuit', href: '/projets/nuit-oblique' },
-  { num: '05', title: 'Éditions Basse-Ville', disciplines: ['Édition', 'Design graphique'], category: 'Édition · Collection Rive', year: '2023', visual: 'basseville', href: '/projets/basse-ville' },
-  { num: '06', title: 'Maison Sorbier', disciplines: ['Identité visuelle'], category: 'Identité visuelle · Packaging', year: '2025', visual: 'sorbier', href: '/projets/sorbier' },
-  { num: '07', title: 'Fonderie Rivard', disciplines: ['Design graphique'], category: 'Design graphique · Signalétique', year: '2022', visual: 'rivard', href: '/projets/rivard' },
-  { num: '08', title: 'Coop Habitat Lierre', disciplines: ['Identité visuelle'], category: 'Identité visuelle', year: '2021', visual: 'lierre', href: '/projets/lierre' },
+  { num: '01', title: 'Brûlerie Ombelle', disciplines: ['identity', 'graphic'], year: '2025', visual: 'ombelle', slug: 'ombelle' },
+  { num: '02', title: 'Galerie Lisière', disciplines: ['identity', 'graphic'], year: '2024', visual: 'lisiere', slug: 'lisiere' },
+  { num: '03', title: 'Vériane', disciplines: ['identity', 'ux-ui'], year: '2025', visual: 'veriane', slug: 'veriane' },
+  { num: '04', title: 'Nuit Oblique', disciplines: ['art-direction', 'graphic'], year: '2024', visual: 'nuit', slug: 'nuit-oblique' },
+  { num: '05', title: 'Éditions Basse-Ville', disciplines: ['editorial', 'graphic'], year: '2023', visual: 'basseville', slug: 'basse-ville' },
+  { num: '06', title: 'Maison Sorbier', disciplines: ['identity'], year: '2025', visual: 'sorbier', slug: 'sorbier' },
+  { num: '07', title: 'Fonderie Rivard', disciplines: ['graphic'], year: '2022', visual: 'rivard', slug: 'rivard' },
+  { num: '08', title: 'Coop Habitat Lierre', disciplines: ['identity'], year: '2021', visual: 'lierre', slug: 'lierre' },
 ];
 
 export const GALLERY: GalleryItem[] = [
@@ -57,13 +50,11 @@ export function getCase(_lang: LocaleCode, slug: string): CaseStudy {
 
 /** Projet suivant dans l'ordre de PROJECTS (circulaire), en sautant ceux sans cas d'étude. */
 export function getNextProject(_lang: LocaleCode, slug: string): { title: string; slug: string; visual?: VisualId } | undefined {
-  const slugOf = (href: string) => (href.startsWith('/projets/') ? href.slice('/projets/'.length) : undefined);
-  const start = PROJECTS.findIndex((p) => slugOf(p.href) === slug);
+  const start = PROJECTS.findIndex((p) => p.slug === slug);
   if (start < 0) return undefined;
   for (let i = 1; i < PROJECTS.length; i++) {
     const p = PROJECTS[(start + i) % PROJECTS.length];
-    const s = slugOf(p.href);
-    if (s && s !== slug && CASES[s]) return { title: p.title, slug: s, visual: p.visual };
+    if (p.slug !== slug && CASES[p.slug]) return { title: p.title, slug: p.slug, visual: p.visual };
   }
   return undefined;
 }

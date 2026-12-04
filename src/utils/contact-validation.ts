@@ -1,16 +1,18 @@
-import { CONTACT_LIMITS, CONTACT_TYPES } from '../config/contact';
+import { CONTACT_BUDGET_IDS, CONTACT_DELAY_IDS, CONTACT_LIMITS, CONTACT_TYPE_IDS } from '../config/contact';
+import type { LocaleCode } from '../types';
 
 export interface ContactPayload {
   nom: string;
   mail: string;
   entreprise?: string;
-  type: string; // '' ou une valeur de CONTACT_TYPES
-  budget?: string; // '' ou une valeur de CONTACT_BUDGETS
-  delai?: string; // '' ou une valeur de CONTACT_DELAYS
+  type: string; // '' ou un id de CONTACT_TYPE_IDS
+  budget?: string; // '' ou un id de CONTACT_BUDGET_IDS
+  delai?: string; // '' ou un id de CONTACT_DELAY_IDS
   message: string;
   consentement: boolean;
   website: string; // honeypot : doit arriver vide
   elapsedMs: number; // temps entre le chargement du formulaire et l'envoi
+  lang: LocaleCode;
 }
 
 export type ContactErrors = Partial<Record<'mail' | 'message' | 'consentement' | 'type', string>>;
@@ -26,6 +28,7 @@ export function validateContact(p: ContactPayload): ContactErrors {
   if (String(p.message ?? '').trim().length < CONTACT_LIMITS.messageMin) errors.message = 'Message trop court';
   else if (String(p.message).length > CONTACT_LIMITS.messageMax) errors.message = 'Message trop long';
   if (p.consentement !== true) errors.consentement = 'Consentement requis';
-  if (p.type && !(CONTACT_TYPES as readonly string[]).includes(p.type)) errors.type = 'Type de projet invalide';
+  const isId = (ids: readonly string[], v?: string) => !v || ids.includes(v);
+  if (!isId(CONTACT_TYPE_IDS, p.type) || !isId(CONTACT_BUDGET_IDS, p.budget) || !isId(CONTACT_DELAY_IDS, p.delai)) errors.type = 'invalid_option';
   return errors;
 }

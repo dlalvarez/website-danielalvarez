@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Visuel from '../components/Visuel.astro';
 import { DISCIPLINES, PROJECTS } from '../config/projects';
+import { t, localizedPath } from '../i18n/utils';
 import type { LocaleCode } from '../types';
 
 interface Props {
@@ -9,25 +10,27 @@ interface Props {
   urls: Record<LocaleCode, string>;
 }
 const { lang, urls } = Astro.props;
+const d = t(lang).projects;
 ---
 
-<Layout lang={lang} urls={urls} title="Projets — Daniel Alvarez"
-  description="Huit projets d’identité visuelle, d’affiche, d’édition et d’interface : packaging, signalétique, systèmes graphiques et applications, avec cas d’étude." actif="projets">
+<Layout lang={lang} urls={urls} title={d.title}
+  description={d.description} actif="projets">
   <main class="wrap page">
     <div class="intro">
       <div class="intro-text">
-        <p class="lbl">Projets · 2018 — 2026</p>
-        <h1 class="serif">Le travail, discipline par discipline.</h1>
+        <p class="lbl">{d.eyebrow}</p>
+        <h1 class="serif">{d.h1}</h1>
       </div>
-      <p role="status" class="count" data-count>{PROJECTS.length} projets</p>
+      <p role="status" class="count" data-count data-one={d.countOne} data-many={d.countMany} data-in={d.countIn}>{PROJECTS.length} {d.countMany}</p>
     </div>
 
-    <div role="group" aria-label="Filtrer par discipline" class="filters">
-      {DISCIPLINES.map((d) => {
-        const n = d === 'Tous' ? PROJECTS.length : PROJECTS.filter((p) => p.disciplines.includes(d)).length;
+    <div role="group" aria-label={d.filterLabel} class="filters">
+      {DISCIPLINES.map((f) => {
+        const n = f === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.disciplines.includes(f)).length;
+        const label = d.filters[f];
         return (
-          <button type="button" class="flt" data-filter={d} aria-pressed={d === 'Tous' ? 'true' : 'false'}>
-            {d} <span class="n">{n}</span>
+          <button type="button" class="flt" data-filter={f} data-label={label} aria-pressed={f === 'all' ? 'true' : 'false'}>
+            {label} <span class="n">{n}</span>
           </button>
         );
       })}
@@ -36,19 +39,17 @@ const { lang, urls } = Astro.props;
     <ul class="grid">
       {PROJECTS.map((p) => (
         <li data-disciplines={p.disciplines.join('|')}>
-          <a href={p.href} class="card">
+          <a href={localizedPath('projects', lang, p.slug)} class="card">
             <div class="media" style="aspect-ratio:4/3">
               {p.visual ? (
                 <div class="zoom"><Visuel projet={p.visual} /></div>
-              ) : (
-                <span class="lbl ph">{p.placeholder}</span>
-              )}
+              ) : null}
             </div>
             <div class="meta">
               <span class="lbl">{p.num}</span>
               <span class="titles">
                 <span class="serif tt">{p.title}</span>
-                <span class="mut cat">{p.category}</span>
+                <span class="mut cat">{d.categories[p.slug as keyof typeof d.categories]}</span>
               </span>
               <span class="mut yr">{p.year}</span>
             </div>

@@ -47,6 +47,7 @@ export function initContactForm() {
       consentement: ok.checked,
       website: str('website'),
       elapsedMs: Date.now() - loadedAt,
+      lang: (document.documentElement.lang || 'fr') as ContactPayload['lang'],
     };
   }
 
@@ -98,9 +99,14 @@ export function initContactForm() {
     setBusy(false);
     const data = new FormData(form!);
     $('[data-name]', success!).textContent = String(data.get('nom') || '').split(' ')[0] || 'vous';
-    $('[data-type]', success!).textContent = String(data.get('type') || '—') + (data.get('entreprise') ? ` — ${data.get('entreprise')}` : '');
-    $('[data-budget]', success!).textContent = String(data.get('budget') || '—');
-    $('[data-delai]', success!).textContent = String(data.get('delai') || '—');
+    // Libellés visibles (pas les identifiants) pour le récapitulatif.
+    const label = (name: string) => {
+      const sel = form!.elements.namedItem(name) as HTMLSelectElement;
+      return sel.value ? sel.selectedOptions[0].textContent || '—' : '—';
+    };
+    $('[data-type]', success!).textContent = label('type') + (data.get('entreprise') ? ` — ${data.get('entreprise')}` : '');
+    $('[data-budget]', success!).textContent = label('budget');
+    $('[data-delai]', success!).textContent = label('delai');
     $('[data-demo]', success!).hidden = !demo;
     form!.hidden = true;
     success!.hidden = false;

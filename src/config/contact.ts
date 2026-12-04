@@ -1,7 +1,8 @@
-// Listes d'options et limites du formulaire de contact (partagées client / serveur, SPEC 06).
-export const CONTACT_TYPES = ['Identité visuelle', 'Refonte de marque', 'Design graphique', 'Direction artistique', 'UX/UI', 'Autre'] as const;
-export const CONTACT_BUDGETS = ['Moins de 15 000 $', '15 000 – 30 000 $', '30 000 – 60 000 $', 'Plus de 60 000 $', 'À définir ensemble'] as const;
-export const CONTACT_DELAYS = ['Dans les 3 mois', 'Printemps 2027', 'Été 2027 ou plus tard', 'Pas de date fixe'] as const;
+// Options (par identifiant stable) et limites du formulaire de contact, partagées client / serveur.
+// Les libellés vivent dans les dictionnaires (src/i18n/ui) ; le serveur écrit le courriel en français.
+export const CONTACT_TYPE_IDS = ['identity', 'rebrand', 'graphic', 'art-direction', 'ux-ui', 'other'] as const;
+export const CONTACT_BUDGET_IDS = ['lt-15k', '15-30k', '30-60k', 'gt-60k', 'tbd'] as const;
+export const CONTACT_DELAY_IDS = ['3-months', 'spring-2027', 'summer-2027-plus', 'flexible'] as const;
 export const CONTACT_LIMITS = {
   messageMin: 20,
   messageMax: 1000,

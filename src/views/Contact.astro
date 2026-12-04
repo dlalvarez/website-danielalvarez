@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config/site';
 
-import { CONTACT_TYPES as TYPES, CONTACT_BUDGETS as BUDGETS, CONTACT_DELAYS as DELAIS, CONTACT_LIMITS } from '../config/contact';
+import { CONTACT_TYPE_IDS, CONTACT_BUDGET_IDS, CONTACT_DELAY_IDS, CONTACT_LIMITS } from '../config/contact';
+import { t } from '../i18n/utils';
 import type { LocaleCode } from '../types';
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
   urls: Record<LocaleCode, string>;
 }
 const { lang, urls } = Astro.props;
+const opt = t(lang).options as Record<'type' | 'budget' | 'delay', Record<string, string>>;
 ---
 
 <Layout lang={lang} urls={urls} title="Contact — Daniel Alvarez"
@@ -48,15 +50,15 @@ const { lang, urls } = Astro.props;
             <div class="fld"><label for="c-ent">Entreprise <span class="opt">(facultatif)</span></label><input id="c-ent" name="entreprise" type="text" autocomplete="organization" placeholder="Nom de l'organisation" /></div>
             <div class="fld">
               <label for="c-type">Type de projet *</label>
-              <div class="sel"><select id="c-type" name="type"><option value="">Choisir…</option>{TYPES.map((t) => <option>{t}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
+              <div class="sel"><select id="c-type" name="type"><option value="">Choisir…</option>{CONTACT_TYPE_IDS.map((id) => <option value={id}>{opt.type[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
             </div>
             <div class="fld">
               <label for="c-bud">Budget <span class="opt">(indicatif)</span></label>
-              <div class="sel"><select id="c-bud" name="budget"><option value="">Choisir…</option>{BUDGETS.map((t) => <option>{t}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
+              <div class="sel"><select id="c-bud" name="budget"><option value="">Choisir…</option>{CONTACT_BUDGET_IDS.map((id) => <option value={id}>{opt.budget[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
             </div>
             <div class="fld">
               <label for="c-del">Délai souhaité</label>
-              <div class="sel"><select id="c-del" name="delai"><option value="">Choisir…</option>{DELAIS.map((t) => <option>{t}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
+              <div class="sel"><select id="c-del" name="delai"><option value="">Choisir…</option>{CONTACT_DELAY_IDS.map((id) => <option value={id}>{opt.delay[id]}</option>)}</select><svg class="chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#161616" stroke-width="1.5"></path></svg></div>
             </div>
             <div class="fld full">
               <label for="c-msg">Votre projet *</label>
