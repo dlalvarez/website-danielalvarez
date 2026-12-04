@@ -1,6 +1,6 @@
 # SPEC 08 — Títulos fluidos en el hero y en "Projet suivant" de los casos
 
-> **Status:** Borrador
+> **Status:** Aprobado
 > **Depends on:** SPEC 01, SPEC 02
 > **Date:** 2026-12-04
 > **Objective:** Hacer fluidos el título del hero (`CaseHero`) y el título de "Projet suivant" (`NextProject`) para que los 8 casos no desborden horizontalmente a 320 px, sin cambio visual a partir de 768 px.

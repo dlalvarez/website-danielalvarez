@@ -1,0 +1,27 @@
+---
+import { JOURNAL_CATEGORIES, type JournalCategory } from '../../config/journal';
+import { categoryHref } from '../../utils/journal';
+
+interface Props {
+  /** Catégorie active ; absente sur l'index ("Tout"). */
+  current?: JournalCategory;
+}
+const { current } = Astro.props;
+const items = [
+  { href: '/journal', label: 'Tout', active: !current },
+  ...(Object.entries(JOURNAL_CATEGORIES) as [JournalCategory, { label: string }][]).map(([slug, c]) => ({
+    href: categoryHref(slug), label: c.label, active: slug === current,
+  })),
+];
+---
+
+<nav aria-label="Catégories" class="cats">
+  {items.map((i) => <a href={i.href} aria-current={i.active ? 'page' : undefined} class:list={{ on: i.active }}>{i.label}</a>)}
+</nav>
+
+<style>
+.cats{display:flex;gap:24px;flex-wrap:wrap;font-size:15px;padding:20px 0;border-top:1px solid #DDD8CE;border-bottom:1px solid #DDD8CE;margin-bottom:72px}
+.cats a{text-decoration:none}
+.cats a.on{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#2F4858}
+.cats a:focus-visible{outline:2px solid #2F4858;outline-offset:3px}
+</style>

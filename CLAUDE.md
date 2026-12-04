@@ -31,4 +31,15 @@ One dynamic route, `src/pages/projets/[slug].astro`, renders every case study. I
 - **Styles:** shared case styles live in `src/styles/case.css`, imported only by `[slug].astro` (`.cap`, `.ph`, `.next` clash with other pages, so keep them out of `global.css`).
 - **Next project:** `getNextProject(slug)` follows `PROJECTS` order, circular, skipping projects without an entry in `CASES`.
 
+### Journal (`/journal`)
+
+Articles are a content collection, not pages: never add a per-article `.astro` page.
+
+- **Content:** one Markdown file per article in `src/content/journal/<slug>.md`; file name = `id` = URL slug. Frontmatter is validated by the Zod schema in `src/content.config.ts` (`title`, `description`, `date`, `category`, `readingMinutes`, `hero`, optional `note`). An unknown `category` fails the build. Markdown only: `##` subtitle, `>` pull quote, `-` lists. `smartypants` is off in `astro.config.mjs` to keep straight quotes.
+- **Categories and paging:** `src/config/journal.ts` (`JOURNAL_CATEGORIES`, `JOURNAL_PAGE_SIZE = 4`). Helpers (sorted by date desc, read-next, links, date format) in `src/utils/journal.ts`.
+- **Routes:** `journal/index.astro` (page 1, newest article featured), `journal/page/[page].astro` (pages 2..N, manual `slice`, no `paginate()` because it clashes with `[slug]`), `journal/categorie/[categorie].astro`, `journal/[slug].astro` (article, "À lire ensuite" = next two by date, circular).
+- **Components** (`src/components/journal/`): `JournalVisual` (6 `hero.kind` visuals, `card` or `header` variant), `ArticleCard`, `CategoryNav`, `Pagination`, `JournalList` (shared listing layout).
+- **Styles:** `.prose` (article body, Markdown output) lives in `src/styles/global.css`.
+- New articles with invented text start with `<!-- PLACEHOLDER: texte fictif -->`.
+
 Docs: https://docs.astro.build (routing, components, content collections, styling, i18n guides linked from `AGENTS.md`).

@@ -22,7 +22,7 @@ Identity systems built to last ("des identités qui durent", "penser au jour mil
 
 ## Operating Context
 
-Static Astro site (Astro 7, strict TypeScript, Tailwind 4 via Vite). Pages: home, projets (index, plus `/projets/[slug]`: one dynamic route that renders each case study from a typed block list in `src/config/projects/`), journal (index, one article), à propos, parcours, distinctions, galerie, contact, légal, 404. Components: Header, Footer, LangSwitch, Visuel, case/. i18n configured for fr (default, unprefixed), en, es.
+Static Astro site (Astro 7, strict TypeScript, Tailwind 4 via Vite). Pages: home, projets (index, plus `/projets/[slug]`: one dynamic route that renders each case study from a typed block list in `src/config/projects/`), journal (content collection of Markdown articles in `src/content/journal/`: index and `/journal/page/N` with 4 per page, `/journal/categorie/<slug>`, `/journal/<slug>`), à propos, parcours, distinctions, galerie, contact, légal, 404. Components: Header, Footer, LangSwitch, Visuel, case/. i18n configured for fr (default, unprefixed), en, es.
 
 ## Capabilities and Constraints
 

@@ -1,0 +1,23 @@
+---
+interface Props {
+  page: number;
+  total: number;
+}
+const { page, total } = Astro.props;
+const href = (n: number) => (n === 1 ? '/journal' : `/journal/page/${n}`);
+---
+
+{total > 1 && (
+<nav aria-label="Pagination" class="pag">
+  {page > 1 ? <a href={href(page - 1)} rel="prev">← Plus récents</a> : <span aria-disabled="true" class="off">← Plus récents</span>}
+  <span class="mut">Page {page} sur {total}</span>
+  {page < total ? <a href={href(page + 1)} rel="next">Plus anciens →</a> : <span aria-disabled="true" class="off">Plus anciens →</span>}
+</nav>
+)}
+
+<style>
+.pag{display:flex;justify-content:space-between;align-items:center;margin-top:96px;padding-top:24px;border-top:1px solid #DDD8CE;font-size:15px}
+.pag a{text-decoration:none}
+.pag a:focus-visible{outline:2px solid #2F4858;outline-offset:3px}
+.off{color:#A8A39A}
+</style>
