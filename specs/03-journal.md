@@ -1,6 +1,6 @@
 # SPEC 03 — Journal con content collection, categorías y paginación
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** —
 > **Date:** 2026-12-03
 > **Objective:** Convertir el Journal en una content collection de Markdown con 6 artículos, páginas por categoría y paginación real de 4 artículos por página.
@@ -102,22 +102,22 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] `npm run build` termina sin errores y valida los 6 artículos contra el esquema.
-- [ ] Existen `/journal/<slug>/` para los 6 slugs.
-- [ ] Existen `/journal/`, `/journal/page/2/` y no existe `/journal/page/3/`.
-- [ ] La página 1 muestra 4 artículos y la página 2 muestra 2, en orden de fecha descendente.
-- [ ] El destacado de la página 1 es el artículo del 12 de noviembre de 2026.
-- [ ] Existen `/journal/categorie/methode/`, `typographie/`, `matiere/`, `couleur/` y `coulisses/`, y cada una lista al menos 1 artículo.
-- [ ] La página de categoría `methode` lista 2 artículos.
-- [ ] La barra de categorías marca la categoría actual con `aria-current="page"` y "Tout" en el índice.
-- [ ] La paginación muestra "Page 1 sur 2" en la página 1 y "Page 2 sur 2" en la 2; "Plus récents" no es un enlace en la 1 y "Plus anciens" no lo es en la 2.
-- [ ] Ninguna tarjeta, filtro ni enlace de paginación del Journal tiene `href="#"`.
-- [ ] "À lire ensuite" de cada artículo muestra 2 artículos distintos de él mismo, con enlace real.
-- [ ] El texto del artículo `pourquoi-un-logo-nest-jamais-termine` coincide con el actual, salvo la figura ancha interior eliminada.
-- [ ] No existe `src/pages/journal/pourquoi-un-logo-nest-jamais-termine.astro`.
-- [ ] El enlace de categoría en el fil d'Ariane del artículo apunta a `/journal/categorie/<slug>`.
-- [ ] Los 5 artículos nuevos contienen el comentario `<!-- PLACEHOLDER: texto ficticio -->`.
-- [ ] Un frontmatter con categoría inexistente hace fallar el build.
+- [x] `npm run build` termina sin errores y valida los 6 artículos contra el esquema.
+- [x] Existen `/journal/<slug>/` para los 6 slugs.
+- [x] Existen `/journal/`, `/journal/page/2/` y no existe `/journal/page/3/`.
+- [x] La página 1 muestra 4 artículos y la página 2 muestra 2, en orden de fecha descendente.
+- [x] El destacado de la página 1 es el artículo del 12 de noviembre de 2026.
+- [x] Existen `/journal/categorie/methode/`, `typographie/`, `matiere/`, `couleur/` y `coulisses/`, y cada una lista al menos 1 artículo.
+- [x] La página de categoría `methode` lista 2 artículos.
+- [x] La barra de categorías marca la categoría actual con `aria-current="page"` y "Tout" en el índice.
+- [x] La paginación muestra "Page 1 sur 2" en la página 1 y "Page 2 sur 2" en la 2; "Plus récents" no es un enlace en la 1 y "Plus anciens" no lo es en la 2.
+- [x] Ninguna tarjeta, filtro ni enlace de paginación del Journal tiene `href="#"`.
+- [x] "À lire ensuite" de cada artículo muestra 2 artículos distintos de él mismo, con enlace real.
+- [x] El texto del artículo `pourquoi-un-logo-nest-jamais-termine` coincide con el actual, salvo la figura ancha interior eliminada.
+- [x] No existe `src/pages/journal/pourquoi-un-logo-nest-jamais-termine.astro`.
+- [x] El enlace de categoría en el fil d'Ariane del artículo apunta a `/journal/categorie/<slug>`.
+- [x] Los 5 artículos nuevos contienen el comentario `<!-- PLACEHOLDER: texto ficticio -->`.
+- [x] Un frontmatter con categoría inexistente hace fallar el build.
 
 ## Decisions
 
