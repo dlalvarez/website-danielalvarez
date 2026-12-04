@@ -1,6 +1,5 @@
 ---
 import { LOCALES, t } from '../i18n/utils';
-import { ACTIVE_LANGS } from '../i18n/active';
 import type { LocaleCode } from '../types';
 
 interface Props {
@@ -16,7 +15,6 @@ const is404 = Astro.url.pathname.replace(/\/$/, '') === '/404';
 const links = LOCALES.map((code) => ({
   code,
   current: code === lang,
-  available: ACTIVE_LANGS.includes(code),
   href: is404 && code === lang ? '/' : urls[code],
   name: d.lang.names[code],
 }));
@@ -28,12 +26,8 @@ const links = LOCALES.map((code) => ({
       {variant === 'header' && i > 0 && <span aria-hidden="true" class="sep">/</span>}
       {l.current ? (
         <a href={l.href} lang={l.code} hreflang={l.code} aria-current="true" class="cur" title={l.name}>{l.code.toUpperCase()}</a>
-      ) : l.available ? (
-        <a href={l.href} lang={l.code} hreflang={l.code} title={l.name}>{l.code.toUpperCase()}</a>
       ) : (
-        <span lang={l.code} aria-disabled="true" class="off" title={d.langSwitch.unavailable}>
-          {l.code.toUpperCase()}<span class="sr-only-text">{d.langSwitch.unavailableSr}</span>
-        </span>
+        <a href={l.href} lang={l.code} hreflang={l.code} title={l.name}>{l.code.toUpperCase()}</a>
       )}
     </>
   ))}
@@ -41,16 +35,15 @@ const links = LOCALES.map((code) => ({
 
 <style>
   .lang { display: flex; align-items: center; }
-  .lang a, .lang .off { text-decoration: none; color: var(--color-ink-muted); transition: color var(--t-fast) var(--ease-out); }
+  .lang a { text-decoration: none; color: var(--color-ink-muted); transition: color var(--t-fast) var(--ease-out); }
   .lang a:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 5px; }
   .lang .cur { color: var(--color-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--color-accent); }
-  .lang .off { color: #A8A39A; text-decoration: line-through; }
-  .lang .sep { color: var(--color-line); }
+    .lang .sep { color: var(--color-line); }
   .header { gap: 4px; font-size: 13px; line-height: 1; }
-  .header a, .header .off { padding: 8px 6px; }
+  .header a { padding: 8px 6px; }
   .footer { gap: 12px; font-size: 13px; }
   .menu { gap: 8px; }
-  .menu a, .menu .off {
+  .menu a {
     min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
     border: 1px solid var(--color-line); font-size: 14px; box-sizing: border-box; text-decoration: none;
   }

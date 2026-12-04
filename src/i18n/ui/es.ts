@@ -6,9 +6,9 @@ export const es: Dictionary = {
   nav: { projects: 'Proyectos', career: 'Trayectoria', awards: 'Distinciones', journal: 'Diario', about: 'Acerca', contact: 'Contacto' },
   common: { skip: 'Ir al contenido', newTab: 'nueva pestaña' },
   site: { tagline: 'Diseñador gráfico — identidad visual', availability: 'Disponible — primavera 2027', city: 'Montreal, Quebec', defaultDescription: 'Portafolio de Daniel Alvarez, diseñador gráfico en Montreal — identidad visual, dirección de arte, UX/UI.' },
+  cvLabel: 'PDF · {n} KB',
   header: { home: 'inicio', mainNav: 'Navegación principal', menu: 'Menú', close: 'Cerrar', mobileNav: 'Menú móvil', cityShort: 'Montreal' },
   footer: { write: 'Escribir', elsewhere: 'En otros sitios', studio: 'Estudio', inCity: 'en Montreal', legalNav: 'Enlaces legales', privacy: 'Privacidad', legalNotice: 'Aviso legal', top: 'Subir ↑' },
-  langSwitch: { unavailable: 'Esta página aún no está traducida', unavailableSr: ' — no disponible para esta página' },
   options: {
     type: { identity: 'Identidad visual', rebrand: 'Renovación de marca', graphic: 'Diseño gráfico', 'art-direction': 'Dirección de arte', 'ux-ui': 'UX/UI', other: 'Otro' },
     budget: { 'lt-15k': 'Menos de 15 000 $', '15-30k': '15 000 – 30 000 $', '30-60k': '30 000 – 60 000 $', 'gt-60k': 'Más de 60 000 $', tbd: 'A definir juntos' },

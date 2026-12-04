@@ -8,12 +8,6 @@ export type NavId =
   | 'apropos'
   | 'contact';
 
-export interface NavItem {
-  id: NavId;
-  label: string;
-  href: string;
-}
-
 export type VisualId =
   | 'ombelle'
   | 'lisiere'

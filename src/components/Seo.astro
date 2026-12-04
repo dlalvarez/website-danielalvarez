@@ -1,6 +1,5 @@
 ---
 import { SITE } from '../config/site';
-import { ACTIVE_LANGS } from '../i18n/active';
 import { LOCALES, OG_LOCALES, DEFAULT_LOCALE } from '../i18n/utils';
 import type { LocaleCode } from '../types';
 
@@ -24,7 +23,7 @@ const ogImage = new URL(image, Astro.site).href;
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{urls && LOCALES.filter((l) => ACTIVE_LANGS.includes(l)).map((l) => <link rel="alternate" hreflang={l} href={abs(urls[l])} />)}
+{urls && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(urls[l])} />)}
 {urls && <link rel="alternate" hreflang="x-default" href={abs(urls[DEFAULT_LOCALE])} />}
 <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'} />
 
@@ -34,7 +33,7 @@ const ogImage = new URL(image, Astro.site).href;
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:locale" content={OG_LOCALES[lang]} />
-{urls && LOCALES.filter((l) => l !== lang && ACTIVE_LANGS.includes(l)).map((l) => <meta property="og:locale:alternate" content={OG_LOCALES[l]} />)}
+{urls && LOCALES.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALES[l]} />)}
 <meta property="og:site_name" content={SITE.name} />
 
 <meta name="twitter:card" content="summary_large_image" />

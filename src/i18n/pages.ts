@@ -4,7 +4,6 @@ import { JOURNAL_CATEGORIES, JOURNAL_CATEGORY_IDS, JOURNAL_PAGE_SIZE } from '../
 import { entryLang, entrySlug, getAllJournalEntries } from '../utils/journal';
 import { alternates, journalCategoryPath, journalPagePath, localizedPath, prototypePath, DEFAULT_LOCALE, LOCALES } from './utils';
 import type { RouteId } from './routes';
-import { ACTIVE_LANGS } from './active';
 
 
 export type ViewId =
@@ -27,7 +26,7 @@ const VIEW_OF_ROUTE: Record<RouteId, ViewId> = {
 export async function allPages(): Promise<PageDef[]> {
   const pages: PageDef[] = [];
   const add = (lang: LocaleCode, view: ViewId, urls: Record<LocaleCode, string>, props: Record<string, unknown> = {}) => {
-    if (ACTIVE_LANGS.includes(lang)) pages.push({ lang, view, urls, props });
+    pages.push({ lang, view, urls, props });
   };
   const forLangs = (fn: (lang: LocaleCode) => void) => LOCALES.forEach(fn);
 

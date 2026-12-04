@@ -10,12 +10,12 @@ export const fr = {
     city: 'Montréal, Québec',
     defaultDescription: 'Portfolio de Daniel Alvarez, designer graphique à Montréal — identité visuelle, direction artistique, UX/UI.',
   },
+  cvLabel: 'PDF · {n} Ko',
   header: { home: 'accueil', mainNav: 'Navigation principale', menu: 'Menu', close: 'Fermer', mobileNav: 'Menu mobile', cityShort: 'Montréal' },
   footer: {
     write: 'Écrire', elsewhere: 'Ailleurs', studio: 'Atelier', inCity: 'à Montréal', legalNav: 'Liens légaux',
     privacy: 'Confidentialité', legalNotice: 'Mentions légales', top: 'Haut de page ↑',
   },
-  langSwitch: { unavailable: 'Cette page n’est pas encore traduite', unavailableSr: ' — non disponible pour cette page' },
   options: {
     type: { identity: 'Identité visuelle', rebrand: 'Refonte de marque', graphic: 'Design graphique', 'art-direction': 'Direction artistique', 'ux-ui': 'UX/UI', other: 'Autre' },
     budget: { 'lt-15k': 'Moins de 15 000 $', '15-30k': '15 000 – 30 000 $', '30-60k': '30 000 – 60 000 $', 'gt-60k': 'Plus de 60 000 $', tbd: 'À définir ensemble' },
