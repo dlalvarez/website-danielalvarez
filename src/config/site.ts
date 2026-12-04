@@ -14,7 +14,7 @@ export const SITE = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danielalvarez-design' },
     { label: 'Behance', href: 'https://www.behance.net/danielalvarez' },
   ],
-  cv: { href: '/cv-daniel-alvarez.pdf', label: 'PDF · 0 Ko' }, // el tamaño real se escribe en el paso 2
+  cv: { href: '/cv-daniel-alvarez.pdf', label: 'PDF · 2 Ko' }, // tamaño real del archivo (2202 bytes)
 } as const;
 
 export const NAV: NavItem[] = [
