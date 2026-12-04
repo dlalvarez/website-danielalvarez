@@ -1,0 +1,43 @@
+---
+import Visuel from '../../Visuel.astro';
+import type { GalleryBlockItem } from '../../../types';
+
+interface Props {
+  columns: 2 | 3;
+  items: GalleryBlockItem[];
+  label?: string;
+  joinPrev?: number;
+  tight?: boolean;
+}
+const { columns, items, label, joinPrev, tight = false } = Astro.props;
+const linked = items.some((i) => i.href);
+const grid = `display:grid;grid-template-columns:repeat(${columns},minmax(0,1fr));gap:24px`;
+---
+
+<section class:list={['wrap', 'blk', { tight }]} style={joinPrev ? `margin-top:${joinPrev}px` : undefined} aria-label={linked ? undefined : label}>
+  {linked ? (
+    <ul aria-label={label} style={`list-style:none;margin:0;padding:0;${grid}`}>
+      {items.map((it) => (
+        <li>
+          <a href={it.href} aria-label={it.alt ? `Agrandir : ${it.alt}` : undefined} style="display:block">
+            <div class="media" style={`aspect-ratio:${it.ratio}`}>
+              {it.visual ? <Visuel projet={it.visual} /> : <span class="lbl ph">{it.placeholder}</span>}
+            </div>
+          </a>
+          <p class="cap">{it.caption}</p>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <div style={grid}>
+      {items.map((it) => (
+        <figure style="margin:0">
+          <div class="media" style={`aspect-ratio:${it.ratio}`}>
+            {it.visual ? <Visuel projet={it.visual} /> : <span class="lbl ph">{it.placeholder}</span>}
+          </div>
+          <figcaption class="cap">{it.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+</section>

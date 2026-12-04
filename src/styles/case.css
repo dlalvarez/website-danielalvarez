@@ -1,0 +1,15 @@
+/* Styles partagés des pages de cas d'étude — importé uniquement par src/pages/projets/[slug].astro.
+   (.cap, .ph et .next existent aussi sur d'autres pages : ne pas les mettre dans global.css.) */
+.ph { position: absolute; left: 16px; bottom: 14px; }
+.txt { padding: 40px 0 0; border-top: 1px solid var(--color-line); row-gap: 24px; }
+.txt h2 { grid-column: 1/5; margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 56px; line-height: 1.05; letter-spacing: -0.015em; }
+.txt .body { grid-column: 6/12; display: flex; flex-direction: column; gap: 20px; font-size: 19px; line-height: 1.6; }
+.txt .body p { margin: 0; max-width: 36em; }
+.blk { padding-bottom: 144px; }
+.blk.tight { padding-bottom: 0; }
+.bh { row-gap: 16px; padding-top: 40px; border-top: 1px solid var(--color-line); margin-bottom: 40px; }
+.bh h2 { grid-column: 4/12; margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 40px; line-height: 1.1; }
+.cap { font-size: 13px; color: var(--color-ink-muted); margin-top: 12px; }
+.play { position: absolute; inset: 0; margin: auto; width: 96px; height: 96px; border-radius: 50%; background: var(--color-paper); border: 1px solid var(--color-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.next:hover .zoom { transform: scale(1.03); }
+@media (max-width: 1099px) { .txt h2, .txt .body, .bh h2 { grid-column: 1/-1 !important; } }

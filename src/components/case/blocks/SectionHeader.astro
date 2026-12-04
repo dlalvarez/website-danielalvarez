@@ -1,0 +1,18 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  eyebrow?: string;
+}
+const { id, title, eyebrow } = Astro.props;
+---
+
+<div class="g12 bh">
+  {eyebrow && <p class="lbl" style="grid-column:1/4">{eyebrow}</p>}
+  <h2 id={id}>{title}</h2>
+</div>
+
+<style>
+@media (max-width:1099px){.g12{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:20px}.g12>*{grid-column:1/-1 !important}}
+@media (max-width:699px){.g12{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}}
+</style>

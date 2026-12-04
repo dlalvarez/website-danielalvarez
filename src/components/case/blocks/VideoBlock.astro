@@ -1,0 +1,22 @@
+---
+interface Props {
+  placeholder: string;
+  ratio: string;
+  caption: string;
+  playLabel?: string;
+  background?: string;
+  joinPrev?: number;
+  tight?: boolean;
+}
+const { placeholder, ratio, caption, playLabel = 'Lire la vidéo', background, joinPrev, tight = false } = Astro.props;
+---
+
+<section class:list={['wrap', 'blk', { tight }]} style={joinPrev ? `margin-top:${joinPrev}px` : undefined} aria-label="Vidéo">
+  <figure style="margin:0">
+    <div class="media" style={`aspect-ratio:${ratio}${background ? `;background:${background}` : ''}`}>
+      <span class="lbl ph">{placeholder}</span>
+      <button type="button" class="play" aria-label={playLabel}><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 6 L22 14 L9 22 Z" fill="#161616"></path></svg></button>
+    </div>
+    <figcaption class="cap">{caption}</figcaption>
+  </figure>
+</section>
