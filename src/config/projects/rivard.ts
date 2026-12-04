@@ -25,7 +25,7 @@ export const rivard: CaseStudy = {
       paragraphs: [
         "La Fonderie Rivard coule du métal à Trois-Rivières depuis 1948. L'atelier a grandi par morceaux : un hangar, puis une extension, puis une cour couverte. Au fil des décennies, la signalétique s'est accumulée de la même façon, avec des panneaux de couleurs et de tailles différentes, posés au fur et à mesure des besoins et des accidents.",
         "En 2022, la direction a lancé une refonte complète de la sécurité. Un audit avait révélé un problème précis : les nouveaux employés mettaient plusieurs semaines à comprendre le sens de circulation, et les visiteurs, techniciens ou clients, se perdaient régulièrement entre la réception et le hangar.",
-        "Je suis venu passer deux jours à l'atelier, casque sur la tête, à suivre le métal depuis sa réception jusqu'à l'expédition. J'ai noté chaque endroit où quelqu'un hésitait.",
+        "Je suis venu passer deux jours à l'atelier, casque sur la tête, à suivre le métal depuis sa réception jusqu'à l'expédition. J'ai noté chaque endroit où quelqu'un hésitait. Il y en avait quarante-deux, presque tous à une intersection, devant une porte identique à dix autres, ou au pied d'un escalier sans aucune indication de destination.",
       ],
     },
     {
@@ -42,7 +42,7 @@ export const rivard: CaseStudy = {
       title: 'Processus',
       paragraphs: [
         "J'ai d'abord cartographié le parcours réel du métal et défini cinq points de passage obligatoires, de la réception à l'expédition. Chaque point reçoit un numéro, toujours le même, visible de loin. Le numéro est la clé du système : on peut dire « va au trois » à quelqu'un qui n'a jamais mis les pieds dans l'atelier, et il trouve.",
-        "Côté matière, une palette réduite : un noir de fonte, un ocre signal et un blanc d'os, choisis pour tenir sur l'émail sans jaunir. La typographie est une grotesque épaisse, espacée, lisible en sept mètres. Les pictogrammes sont dessinés sur une grille de huit unités, avec des traits assez épais pour survivre aux projections. Nous avons posé des prototypes pendant un mois, en les retouchant après chaque poste.",
+        "Côté matière, une palette réduite : un noir de fonte, un ocre signal et un blanc d'os, choisis pour tenir sur l'émail sans jaunir. La typographie est une grotesque épaisse, espacée, lisible en sept mètres. Les pictogrammes sont dessinés sur une grille de huit unités, avec des traits assez épais pour survivre aux projections. Nous avons posé des prototypes pendant un mois, en les retouchant après chaque poste. Les ouvriers les plus anciens ont été les critiques les plus utiles : ils me disaient en deux mots ce que les visiteurs mettaient une journée à comprendre.",
       ],
     },
     {

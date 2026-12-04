@@ -42,7 +42,7 @@ export const nuitOblique: CaseStudy = {
       title: 'Processus',
       paragraphs: [
         "J'ai testé une dizaine d'angles sur la même affiche, de 3 à 30 degrés. En dessous de dix, l'inclinaison passait pour une erreur ; au-dessus de vingt, le texte devenait pénible à lire. À quatorze degrés, le titre penchait franchement tout en restant déchiffrable à vingt mètres. J'ai fixé la règle : tout est incliné de quatorze degrés, sans exception.",
-        "La palette tient en quatre couleurs : un violet de nuit, un orange d'enseigne, un rose de néon et un crème de papier. La typographie est une grotesque lourde, serrée jusqu'à la limite de la collision. Pour la signalétique, nous avons appliqué la même inclinaison aux flèches et aux numéros de salle, ce qui a donné au parcours une identité physique, presque un sens de circulation.",
+        "La palette tient en quatre couleurs : un violet de nuit, un orange d'enseigne, un rose de néon et un crème de papier. La typographie est une grotesque lourde, serrée jusqu'à la limite de la collision. Pour la signalétique, nous avons appliqué la même inclinaison aux flèches et aux numéros de salle, ce qui a donné au parcours une identité physique, presque un sens de circulation. Les équipes de bénévoles ont retrouvé leurs repères en une soirée, sans plan, simplement en suivant la pente des flèches d'une salle à l'autre, et sans que personne ait besoin de leur expliquer le système.",
       ],
     },
     {

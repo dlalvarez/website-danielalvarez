@@ -25,7 +25,7 @@ export const lisiere: CaseStudy = {
       paragraphs: [
         "La Galerie Lisière s'est installée dans un ancien entrepôt du Mile-Ex, entre un atelier de menuiserie et une voie ferrée. Sa directrice voulait un lieu d'art contemporain qui ne ressemble ni à un cube blanc ni à un loft décoré : un endroit où l'on entre sans y être invité.",
         "Quand je l'ai rencontrée, la galerie avait déjà un nom, quatre expositions programmées et aucune image. Tout restait à dessiner, avec un budget d'impression serré et une contrainte assumée : chaque exposition aurait sa propre affiche, produite en petite série, sans jamais perdre l'air de famille de la maison.",
-        "Ma première visite a décidé de la suite. Une ligne de lumière traversait le plancher à midi, coupant la grande salle en deux : un côté dans l'ombre, l'autre dans le soleil. C'était déjà le nom du lieu.",
+        "Ma première visite a décidé de la suite. Une ligne de lumière traversait le plancher à midi, coupant la grande salle en deux : un côté dans l'ombre, l'autre dans le soleil. C'était déjà le nom du lieu. Le reste du projet n'a été que la tentative de lui donner une forme imprimable, sur du papier.",
       ],
     },
     {
@@ -42,7 +42,7 @@ export const lisiere: CaseStudy = {
       title: 'Processus',
       paragraphs: [
         "J'ai commencé par la ligne : une coupe horizontale qui divise toute affiche en deux champs, l'un noir, l'autre blanc. Le nom de la galerie la traverse et change de couleur en la franchissant, comme un texte lu à travers une fenêtre mi-obscure. Il a fallu une trentaine de tests de contraste, à l'échelle réelle, pour que le mot reste lisible des deux côtés.",
-        "Côté typographie, une serif contrastée pour les titres d'exposition et une grotesque discrète pour les informations. Côté fabrication, nous avons choisi la sérigraphie pour la grande affiche et la risographie pour les tirages d'appoint, afin de garder la même coupe d'une technique à l'autre. Aiko Tremblay-Sato a prêté ses négatifs pour les premiers essais d'encre : c'est son exposition, « Hors champ », qui a servi de modèle.",
+        "Côté typographie, une serif contrastée pour les titres d'exposition et une grotesque discrète pour les informations. Côté fabrication, nous avons choisi la sérigraphie pour la grande affiche et la risographie pour les tirages d'appoint, afin de garder la même coupe d'une technique à l'autre. Aiko Tremblay-Sato a prêté ses négatifs pour les premiers essais d'encre : c'est son exposition, « Hors champ », qui a servi de modèle. Elle a aussi insisté pour qu'on garde les accidents d'impression : un léger décalage entre les deux passes fait désormais partie de la signature de la galerie.",
       ],
     },
     {

@@ -25,7 +25,7 @@ export const sorbier: CaseStudy = {
       paragraphs: [
         "Maison Sorbier fabrique des soins de la peau à partir de plantes cueillies autour du lac Saint-Jean : sorbier, avoine, camomille sauvage. Les produits existaient depuis cinq ans et se vendaient bien au marché de Chicoutimi, dans des contenants récupérés et des étiquettes imprimées à la maison.",
         "La fondatrice préparait son passage en boutiques indépendantes et en ligne. Elle savait ce qu'elle ne voulait pas : un emballage « nature » plein de feuilles et de vert, les mêmes que ses concurrentes. Elle voulait quelque chose de plus sobre, de plus précis, qui ressemble à son laboratoire plutôt qu'à une carte postale.",
-        "Je suis monté au Saguenay pour passer une journée dans l'atelier. Entre deux macérations, j'ai surtout regardé une chose : la baie de sorbier, ce petit point rouge accroché à la branche, seul élément vif dans un paysage de sapins et de neige.",
+        "Je suis monté au Saguenay pour passer une journée dans l'atelier. Entre deux macérations, j'ai surtout regardé une chose : la baie de sorbier, ce petit point rouge accroché à la branche, seul élément vif dans un paysage de sapins et de neige. Elle est devenue le point de départ de tout le travail, avant même le choix des contenants.",
       ],
     },
     {
@@ -42,7 +42,7 @@ export const sorbier: CaseStudy = {
       title: 'Processus',
       paragraphs: [
         "Le dessin de la baie est venu en dernier. J'ai commencé par la structure : une étiquette réduite au strict nécessaire, le nom de la maison tracé en lettres espacées, le nom du produit en serif, une ligne pour le format. Puis j'ai cherché l'ornement qui pourrait remplacer toute illustration. Une dizaine de variantes de baies, de la silhouette réaliste au simple point, jusqu'à la version retenue : un cercle rouge posé sur une courte tige.",
-        "Pour les contenants, nous avons choisi trois pièces de catalogue en verre ambré et en grès, pour le flacon, le pot et le tube. La même étiquette s'adapte à chacun en changeant simplement d'échelle. Le rouge de la baie est le seul ton vif de toute la gamme, ce qui lui donne une vraie présence en rayon.",
+        "Pour les contenants, nous avons choisi trois pièces de catalogue en verre ambré et en grès, pour le flacon, le pot et le tube. La même étiquette s'adapte à chacun en changeant simplement d'échelle. Le rouge de la baie est le seul ton vif de toute la gamme, ce qui lui donne une vraie présence en rayon. Le blanc de l'étiquette laisse respirer le verre ambré, et le noir des bouchons donne à la gamme une sobriété de laboratoire plutôt que de boutique de campagne.",
       ],
     },
     {

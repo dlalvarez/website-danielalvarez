@@ -25,7 +25,7 @@ export const lierre: CaseStudy = {
       paragraphs: [
         "La coopérative Lierre regroupe vingt-quatre ménages dans un immeuble de quatre étages du Plateau, repris collectivement après dix ans de démarches. Les résidents avaient tout fait eux-mêmes : les statuts, la rénovation, jusqu'au potager sur le toit. Il leur manquait une image qui dise ce qu'ils avaient construit ensemble.",
         "Le nom était déjà là, choisi en assemblée parce que le lierre recouvrait la façade arrière bien avant l'achat. Le comité d'identité, composé de cinq habitants dont une ancienne enseignante et un menuisier, souhaitait un logotype simple, fabricable à peu de frais, et que chaque habitant puisse reproduire sans formation.",
-        "J'ai travaillé en atelier avec eux pendant trois soirées, autour d'une longue table de cuisine commune, avec des feuilles de papier et du fusain. Les meilleures idées sont venues des enfants, qui dessinaient la feuille sans se poser de questions.",
+        "J'ai travaillé en atelier avec eux pendant trois soirées, autour d'une longue table de cuisine commune, avec des feuilles de papier et du fusain. Les meilleures idées sont venues des enfants, qui dessinaient la feuille sans se poser de questions. L'une d'elles a même dessiné la feuille d'un seul trait continu, ce qui est devenu la règle de construction du logotype.",
       ],
     },
     {
@@ -42,7 +42,7 @@ export const lierre: CaseStudy = {
       title: 'Processus',
       paragraphs: [
         "Nous avons éliminé d'emblée les représentations trop littérales : la feuille réaliste, la maison, la poignée de mains. Il fallait un signe plus simple, fabricable à la main. Je suis parti de la feuille de lierre vue de profil, réduite à une goutte pointue, puis à une courbe fermée sur elle-même : une forme qu'on peut tracer en un seul geste, au pinceau, au pochoir ou à la scie.",
-        "Trois versions du logotype sont sorties de l'atelier : une principale, avec le nom, pour la façade et les documents ; une compacte, la feuille seule dans un cercle, pour les boîtes aux lettres et les réseaux ; une monochrome, noir sur blanc, pour les photocopies et les formulaires. Chaque version a une taille minimale et une règle d'usage écrites noir sur blanc dans un guide de quatre pages.",
+        "Trois versions du logotype sont sorties de l'atelier : une principale, avec le nom, pour la façade et les documents ; une compacte, la feuille seule dans un cercle, pour les boîtes aux lettres et les réseaux ; une monochrome, noir sur blanc, pour les photocopies et les formulaires. Chaque version a une taille minimale et une règle d'usage écrites noir sur blanc dans un guide de quatre pages. Le comité l'a relu ligne par ligne, en rayant tout ce qui ressemblait à du jargon de graphiste.",
       ],
     },
     {

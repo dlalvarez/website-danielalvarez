@@ -25,7 +25,7 @@ export const basseVille: CaseStudy = {
       paragraphs: [
         "Les Éditions Basse-Ville publient une douzaine de titres par année, depuis une petite librairie du quartier Saint-Roch. Romans, poésie, essais : chaque livre avait jusqu'ici sa propre couverture, dessinée à la pièce par un illustrateur différent. Le catalogue était riche, mais sur une table de librairie, rien ne disait qu'ils appartenaient à la même maison.",
         "Les éditeurs préparaient le lancement d'une nouvelle collection, Rive, consacrée aux voix contemporaines du Québec. C'était l'occasion de repenser l'ensemble : un système assez fort pour qu'on reconnaisse la maison de loin, assez souple pour que le roman ne ressemble pas au recueil de poèmes.",
-        "J'ai passé une semaine à la librairie, à regarder comment les gens prennent un livre : ils lisent la tranche, retournent le volume, cherchent le nom de l'auteur avant celui de l'éditeur. J'en ai tiré les premières règles du système.",
+        "J'ai passé une semaine à la librairie, à regarder comment les gens prennent un livre : ils lisent la tranche, retournent le volume, cherchent le nom de l'auteur avant celui de l'éditeur. J'en ai tiré les premières règles du système. Ces gestes d'une demi-seconde ont décidé de l'ordre des éléments sur la couverture, bien avant la couleur ou la typographie.",
       ],
     },
     {
@@ -42,7 +42,7 @@ export const basseVille: CaseStudy = {
       title: 'Processus',
       paragraphs: [
         "J'ai dessiné d'abord la grille, avant toute couleur : une marge fixe de seize pixels à l'échelle de la maquette, un repère pour la marque en haut à gauche, le titre ancré au tiers inférieur, un filet, puis l'auteur et le genre. Tout est à la même place d'un livre à l'autre. C'est la couleur de fond qui fait la différence : un vert forêt pour le roman, un terre cuite pour la poésie, un noir presque pur pour l'essai.",
-        "La typographie associe une serif de lecture pour les titres, en romain ou en italique selon le genre, et une grotesque étroite pour les noms. Nous avons imprimé une vingtaine d'épreuves avant d'arrêter les trois couleurs de départ, en testant chacune sur le papier définitif et sous la lumière d'une vitrine.",
+        "La typographie associe une serif de lecture pour les titres, en romain ou en italique selon le genre, et une grotesque étroite pour les noms. Nous avons imprimé une vingtaine d'épreuves avant d'arrêter les trois couleurs de départ, en testant chacune sur le papier définitif et sous la lumière d'une vitrine. Une couverture qui tient sous le néon d'un commerce de quartier tient aussi sur l'écran d'un téléphone, ce qui nous a aidés pour la version numérique du catalogue.",
       ],
     },
     {
