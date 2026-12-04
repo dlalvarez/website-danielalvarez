@@ -1,5 +1,8 @@
 ---
+import { t } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
 interface Props {
+  lang: LocaleCode;
   placeholder: string;
   ratio: string;
   caption: string;
@@ -8,10 +11,10 @@ interface Props {
   joinPrev?: number;
   tight?: boolean;
 }
-const { placeholder, ratio, caption, playLabel = 'Lire la vidéo', background, joinPrev, tight = false } = Astro.props;
+const { lang, placeholder, ratio, caption, playLabel = t(lang).caseUi.play, background, joinPrev, tight = false } = Astro.props;
 ---
 
-<section class:list={['wrap', 'blk', { tight }]} style={joinPrev ? `margin-top:${joinPrev}px` : undefined} aria-label="Vidéo">
+<section class:list={['wrap', 'blk', { tight }]} style={joinPrev ? `margin-top:${joinPrev}px` : undefined} aria-label={t(lang).caseUi.video}>
   <figure style="margin:0">
     <div class="media" style={`aspect-ratio:${ratio}${background ? `;background:${background}` : ''}`}>
       <span class="lbl ph">{placeholder}</span>

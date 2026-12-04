@@ -1,4 +1,6 @@
 ---
+import { t } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
 interface Props {
   pieces: Array<{ name: string; format: string; note: string }>;
 }
@@ -6,9 +8,10 @@ const { pieces } = Astro.props;
 
 // La silhouette dépend du format : « pot », « tube », sinon flacon.
 const kind = (format: string) => (/tube/i.test(format) ? 'tube' : /pot/i.test(format) ? 'pot' : 'flacon');
+const { lang = 'fr' } = Astro.props as { lang?: LocaleCode };
 ---
 
-<ul aria-label="Gamme de produits" class="range">
+<ul aria-label={t(lang).caseUi.aria.range} class="range">
   {pieces.map((p, i) => (
     <li>
       <figure>

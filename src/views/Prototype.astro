@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PrototypeScreen from '../components/case/veriane/PrototypeScreen.astro';
 import { getCase } from '../config/projects';
-import { localizedPath } from '../i18n/utils';
+import { t, fmt, localizedPath } from '../i18n/utils';
 import type { LocaleCode } from '../types';
 
 interface Props {
@@ -12,22 +12,23 @@ interface Props {
 }
 const { lang, urls, slug } = Astro.props;
 const cas = getCase(lang, slug);
-const description = `Prototype de ${cas.title} en plein écran : aperçu agrandi de l'écran d'accueil, par Daniel Alvarez, designer graphique.`;
+const ui = t(lang).caseUi;
+const description = fmt(ui.protoDescription, { title: cas.title });
 ---
 
-<Layout lang={lang} urls={urls} title={`Prototype — ${cas.title}`} description={description} noindex bare>
+<Layout lang={lang} urls={urls} title={fmt(ui.protoTitle, { title: cas.title })} description={description} noindex bare>
   <main class="proto">
     <header class="top">
-      <p class="t"><span class="lbl">Prototype</span> <span class="serif">{cas.title}</span></p>
+      <p class="t"><span class="lbl">{ui.protoLabel}</span> <span class="serif">{cas.title}</span></p>
       <a href={localizedPath('projects', lang, cas.slug)} class="close">
-        Fermer
+        {ui.protoClose}
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="currentColor" fill="none" stroke-width="1.5"></path></svg>
       </a>
     </header>
     <div class="stage">
       <div class="screen"><PrototypeScreen /></div>
     </div>
-    <p class="meta">Écran 1 / 12 — aperçu agrandi (prototype interactif à venir).</p>
+    <p class="meta">{ui.protoMeta}</p>
   </main>
 </Layout>
 

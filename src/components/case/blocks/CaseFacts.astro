@@ -1,20 +1,24 @@
 ---
+import { t } from '../../../i18n/utils';
+import type { LocaleCode } from '../../../types';
 import type { CaseStudy } from '../../../types';
 
 interface Props {
+  lang: LocaleCode;
   facts: CaseStudy['facts'];
 }
-const { facts } = Astro.props;
+const { lang, facts } = Astro.props;
+const d = t(lang).caseUi;
 const rows = [
-  { label: 'Client', value: facts.client, span: 2 },
-  { label: 'Année', value: facts.year, span: 2 },
-  { label: 'Rôle', value: facts.role, span: 2 },
-  { label: 'Disciplines', value: facts.disciplines, span: 3 },
-  { label: 'Équipe', value: facts.team, span: 3 },
+  { label: d.client, value: facts.client, span: 2 },
+  { label: d.year, value: facts.year, span: 2 },
+  { label: d.role, value: facts.role, span: 2 },
+  { label: d.disciplines, value: facts.disciplines, span: 3 },
+  { label: d.team, value: facts.team, span: 3 },
 ];
 ---
 
-<section class="wrap blk" aria-label="Fiche technique">
+<section class="wrap blk" aria-label={d.factsLabel}>
   <dl class="g12" style="margin:0;row-gap:32px;padding:32px 0;border-top:1px solid #161616;border-bottom:1px solid #DDD8CE">
     {rows.map((r) => (
       <div style={`grid-column:span ${r.span};display:flex;flex-direction:column;gap:6px`}><dt class="lbl">{r.label}</dt><dd style="margin:0;font-size:15px">{r.value}</dd></div>
