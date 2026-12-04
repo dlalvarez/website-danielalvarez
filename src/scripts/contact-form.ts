@@ -94,6 +94,8 @@ export function initContactForm() {
   }
 
   function showSuccess(demo: boolean) {
+    // Réactiver les champs d'abord : FormData ignore les <select> désactivés.
+    setBusy(false);
     const data = new FormData(form!);
     $('[data-name]', success!).textContent = String(data.get('nom') || '').split(' ')[0] || 'vous';
     $('[data-type]', success!).textContent = String(data.get('type') || '—') + (data.get('entreprise') ? ` — ${data.get('entreprise')}` : '');
@@ -102,7 +104,6 @@ export function initContactForm() {
     $('[data-demo]', success!).hidden = !demo;
     form!.hidden = true;
     success!.hidden = false;
-    setBusy(false);
     success!.focus?.();
   }
 
