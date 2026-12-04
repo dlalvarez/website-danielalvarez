@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 // Vérifie les liens du site construit (dist/). Sans dépendances.
-// Échoue si : href="#" (sauf exception), lien interne sans fichier dans dist/,
+// Échoue si : href="#", lien interne sans fichier dans dist/,
 // ancre #id absente de la même page.
 // Limitation : seuls les `id` présents dans le HTML statique comptent ; les ancres
 // générées par JavaScript produiraient des faux positifs.
-// Exception documentée : <a lang="en" href="#"> dans dist/journal/ (lien EN de « Lire en », SPEC 07).
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
@@ -39,7 +38,6 @@ for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
   const rel = relative(DIST, file).split(sep).join('/');
   const html = readFileSync(file, 'utf8');
   const ids = new Set([...html.matchAll(/\sid\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => m[1] ?? m[2]));
-  const isJournal = rel.startsWith('journal/');
 
   for (const [tag] of html.matchAll(/<(?:a|area|link)\b[^>]*>/gi)) {
     const href = attr(tag, 'href');
@@ -47,7 +45,6 @@ for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
     const fail = (msg) => errors.push(`${rel}: ${msg} → ${tag.slice(0, 120)}`);
 
     if (href === '#') {
-      if (isJournal && attr(tag, 'lang') === 'en') continue;
       fail('href="#"');
     } else if (href.startsWith('#')) {
       if (!ids.has(decodeURIComponent(href.slice(1)))) fail(`ancre inexistante ${href}`);

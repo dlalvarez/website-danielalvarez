@@ -1,7 +1,7 @@
 ---
 translationKey: five-questions
 title: "Las cinco preguntas que hago antes de cada brief"
-description: "La primera reunión decide la mitad del proyecto. Así la preparo."
+description: "La primera reunión decide la mitad del proyecto. Así la preparo, con cinco preguntas sencillas."
 date: 2026-09-14
 category: methode
 readingMinutes: 5

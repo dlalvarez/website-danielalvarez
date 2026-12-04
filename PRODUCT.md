@@ -22,12 +22,12 @@ Identity systems built to last ("des identités qui durent", "penser au jour mil
 
 ## Operating Context
 
-Static Astro site (Astro 7, strict TypeScript, Tailwind 4 via Vite). Pages: home, projets (index, plus `/projets/[slug]`: one dynamic route that renders each case study from a typed block list in `src/config/projects/`), journal (content collection of Markdown articles in `src/content/journal/`: index and `/journal/page/N` with 4 per page, `/journal/categorie/<slug>`, `/journal/<slug>`), à propos, parcours, distinctions, galerie, contact, légal, 404. Components: Header, Footer, LangSwitch, Visuel, case/. i18n configured for fr (default, unprefixed), en, es.
+Static Astro site (Astro 7, strict TypeScript, Tailwind 4 via Vite). Pages: home, projects (index, plus one case-study view per project from a typed block list in `src/config/projects/<slug>/<lang>.ts`), journal (content collection in `src/content/journal/<lang>/`: index, pages of 4, categories, articles), about, career, awards, gallery, contact, legal, 404. All pages exist in French (default, unprefixed), English (`/en/`) and Spanish (`/es/`) with translated URLs, served by a single router (`src/pages/[...path].astro`) over views in `src/views/`. Components: Header, Footer, LangSwitch, Visuel, case/.
 
 ## Capabilities and Constraints
 
-- French is the primary language; EN and ES translations are planned, not built. Keep the i18n routing config.
-- Case studies are data, not pages: each is a `CaseStudy` (ordered typed blocks) in `src/config/projects/<slug>.ts`, rendered by `/projets/[slug]`. Ombelle and Vériane exist; other home-page project cards link to `#` and are unfinished.
+- French is the primary and source language; EN and ES are full translations drafted by Claude and pending native review by Daniel (see `docs/i18n-review.md`). Texts live in `src/i18n/ui/`, never in views.
+- Case studies are data, not pages: each is a `CaseStudy` (ordered typed blocks) in `src/config/projects/<slug>.ts`, rendered by the case view. All eight case studies exist in the three languages.
 - Contact form and CV download are placeholders; the destination and backend are undecided.
 - Project visuals come from a `Visuel` component (placeholder renderings), not real photography.
 

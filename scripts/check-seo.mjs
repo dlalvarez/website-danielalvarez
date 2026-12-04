@@ -42,6 +42,10 @@ for (const f of walk(DIST).filter((f) => /sitemap-\d+\.xml$/.test(f))) {
 }
 if (!inSitemap.size) console.warn('check-seo: aucun sitemap-N.xml trouvé dans dist/client/.');
 
+const LANGS = ['fr', 'en', 'es'];
+const OG_LOCALE = { fr: 'fr_CA', en: 'en_CA', es: 'es_LA' };
+const langOf = (rel) => (rel.startsWith('en/') || rel === 'en/index.html' ? 'en' : rel.startsWith('es/') || rel === 'es/index.html' ? 'es' : 'fr');
+const pages = new Map(); // canonique -> { rel, alternates }
 const errors = [];
 const seenDescriptions = new Map();
 const prod = process.env.NODE_ENV === 'production';
@@ -78,6 +82,25 @@ for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
   if (ogImage && !isAbsolute(ogImage)) fail(`og:image non absolue : ${ogImage}`);
   if (!metaContent(html, 'name', 'twitter:card')) fail('twitter:card manquant');
 
+  // Langue : <html lang>, og:locale, hreflang (404 : page unique, hors règle).
+  const lang = langOf(rel);
+  const is404 = rel === '404.html';
+  const htmlLang = html.match(/<html[^>]*\slang="([^"]*)"/i)?.[1];
+  if (!is404 && htmlLang !== lang) fail(`<html lang="${htmlLang}" attendu "${lang}"`);
+  if (!is404 && metaContent(html, 'property', 'og:locale') !== OG_LOCALE[lang]) fail(`og:locale incorrect (attendu ${OG_LOCALE[lang]})`);
+  const alternates = {};
+  for (const [tag] of html.matchAll(/<link\b[^>]*rel="alternate"[^>]*>/gi)) {
+    const l = tag.match(/hreflang="([^"]*)"/i)?.[1];
+    const h = tag.match(/href="([^"]*)"/i)?.[1];
+    if (l && h) alternates[l] = h;
+  }
+  if (!is404) {
+    for (const l of [...LANGS, 'x-default']) if (!alternates[l]) fail(`hreflang="${l}" manquant`);
+    if (alternates['x-default'] && alternates.fr && alternates['x-default'] !== alternates.fr) fail('x-default doit pointer vers la version française');
+    if (alternates[lang] && canonical && alternates[lang] !== canonical) fail(`hreflang="${lang}" (${alternates[lang]}) différent de la canonique`);
+    if (canonical) pages.set(canonical, { rel, alternates });
+  }
+
   const robots = metaContent(html, 'name', 'robots');
   if (!robots) fail('meta robots manquante');
   else if (canonical && inSitemap.size) {
@@ -85,6 +108,26 @@ for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
     const listed = inSitemap.has(normalize(canonical));
     if (noindex && listed) fail('noindex mais présente dans le sitemap');
     if (!noindex && !listed) fail('indexable mais absente du sitemap');
+  }
+}
+
+// Réciprocité : chaque alternative existe et renvoie vers la page d'origine.
+for (const [canonical, { rel, alternates }] of pages) {
+  for (const l of LANGS) {
+    const target = alternates[l];
+    if (!target || target === canonical) continue;
+    const back = pages.get(target);
+    if (!back) errors.push(`${rel}: hreflang="${l}" pointe vers une page inconnue (${target})`);
+    else if (!Object.values(back.alternates).includes(canonical)) errors.push(`${rel}: ${target} ne renvoie pas vers cette page (réciprocité hreflang)`);
+  }
+}
+
+// Sitemap : alternatives xhtml:link pour chaque page indexable.
+for (const f of walk(DIST).filter((f) => /sitemap-\d+\.xml$/.test(f))) {
+  const xml = readFileSync(f, 'utf8');
+  for (const [, loc, body] of xml.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g)) {
+    const n = (body.match(/<xhtml:link\b/g) ?? []).length;
+    if (n < LANGS.length + 1) errors.push(`sitemap: ${loc} n'a que ${n} alternative(s) xhtml:link (attendu ${LANGS.length + 1})`);
   }
 }
 
