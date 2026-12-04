@@ -411,7 +411,7 @@ export const en: Dictionary = {
     },
     cookies: {
       h3: "Cookies",
-      p: "The site uses a single technical cookie to remember the chosen language. Anonymous, cookie-free audience measurement is done with a self-hosted tool. External content (videos, prototypes) is loaded only after you click.",
+      p: "The site uses no cookies and no audience-measurement tool. The language is part of each page’s address; nothing is stored on your device. External content (videos, prototypes) is loaded only after you click.",
     },
     rights: {
       h3: "Your rights",

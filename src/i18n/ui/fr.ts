@@ -418,7 +418,7 @@ export const fr = {
     },
     cookies: {
       h3: "Témoins",
-      p: "Le site utilise un seul témoin technique pour mémoriser la langue choisie. Les mesures de fréquentation, anonymes et sans témoin, sont réalisées avec un outil auto-hébergé. Les contenus externes (vidéos, prototypes) ne sont chargés qu'après votre clic.",
+      p: "Le site n'utilise aucun témoin et aucun outil de mesure de fréquentation. La langue est indiquée dans l'adresse de chaque page ; rien n'est mémorisé sur votre appareil. Les contenus externes (vidéos, prototypes) ne sont chargés qu'après votre clic.",
     },
     rights: {
       h3: "Vos droits",
