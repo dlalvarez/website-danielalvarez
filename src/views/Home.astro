@@ -28,15 +28,8 @@ const jsonLd = {
   address: { '@type': 'PostalAddress', addressLocality: 'Montréal', addressRegion: 'QC', addressCountry: 'CA' },
 };
 
-// Sélection : mise en page éditoriale (colonnes, décalages) propre à chaque carte.
-const SELECTION = [
-  { slug: 'ombelle', cls: 't-p1', style: 'grid-column:1/8', ratio: '4/5' },
-  { slug: 'lisiere', cls: 't-p2', style: 'grid-column:9/13;margin-top:280px', ratio: '3/4' },
-  { slug: 'veriane', cls: 't-p3', style: 'grid-column:3/13', ratio: '16/10' },
-  { slug: 'nuit-oblique', cls: 't-p4', style: 'grid-column:1/6', ratio: '4/5' },
-  { slug: 'basse-ville', cls: 't-p5', style: 'grid-column:7/13;margin-top:200px', ratio: '1/1' },
-  { slug: 'sorbier', cls: 't-p6', style: 'grid-column:4/11', ratio: '3/2' },
-];
+// Sélection : zigzag de deux tailles (7+5 puis 5+7 colonnes), même hauteur par rangée ; colonnes dans le CSS (.t-p1…6).
+const SELECTION = ['ombelle', 'lisiere', 'veriane', 'nuit-oblique', 'basse-ville', 'sorbier'];
 const entries = await getJournalEntries(lang);
 const teaser = (key: string) => {
   const e = entries.find((x) => x.data.translationKey === key)!;
@@ -72,16 +65,16 @@ const j3 = teaser('paper-and-screen');
 <h2 id="sel-t" class="serif ts-h2" style="grid-column:4/11;margin:0;font-size:56px;line-height:1.05;letter-spacing:-0.015em">{d.selection.h2}</h2>
 <a href={projectsHref} class="ul" style="grid-column:11/13;justify-self:end;font-size:15px;line-height:1.4;color:var(--color-ink)">{d.selection.all}</a>
 </div>
-<div class="g12" style="row-gap:120px">
-{SELECTION.map((it) => {
-  const p = byslug(it.slug);
+<div class="g12 sel">
+{SELECTION.map((slug, i) => {
+  const p = byslug(slug);
   return (
-<article class={it.cls} style={it.style}>
-<a href={href(it.slug)} class="card pcard" aria-label={fmt(d.caseAria, { title: p.title })}>
-<div class="media" style={`aspect-ratio:${it.ratio}`}><div class="zoom"><Visuel projet={p.visual!} /></div></div>
+<article class={`t-p${i + 1}`}>
+<a href={href(slug)} class="card pcard" aria-label={fmt(d.caseAria, { title: p.title })}>
+<div class="media sel-media"><div class="zoom"><Visuel projet={p.visual!} /></div></div>
 <div class="pm">
 <span class="lbl">{p.num}</span>
-<div class="pt"><h3 class="serif">{p.title}</h3><span class="psub">{t(lang).projects.categories[it.slug as keyof ReturnType<typeof t>['projects']['categories']]}</span></div>
+<div class="pt"><h3 class="serif">{p.title}</h3><span class="psub">{t(lang).projects.categories[slug as keyof ReturnType<typeof t>['projects']['categories']]}</span></div>
 <span class="pyr">{p.year}</span>
 </div>
 </a>
@@ -240,6 +233,13 @@ li:hover>.idx-prev,li:has(.idx:focus-visible)>.idx-prev{opacity:1;transform:tran
 .psub{font-size:14px;line-height:1.5;color:var(--color-ink-muted)}
 .pyr{font-size:14px;color:var(--color-ink-muted)}
 .pcard{display:block;text-decoration:none;color:inherit}
+/* Sélection en zigzag : rangées de deux cartes (7+5 puis 5+7), même hauteur, proportionnelle à la largeur. */
+.sel{row-gap:96px}
+.sel-media{height:min(44.4vw,640px)}
+.t-p1,.t-p5{grid-column:1/8}
+.t-p2,.t-p6{grid-column:8/13}
+.t-p3{grid-column:1/6}
+.t-p4{grid-column:6/13}
 .jcard{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:inherit}
 .clients,.awards{display:grid}
 .clients{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -263,12 +263,10 @@ li:hover>.idx-prev,li:has(.idx:focus-visible)>.idx-prev{opacity:1;transform:tran
 .ts-h2b{font-size:32px !important}
 .ts-quote{font-size:40px !important}
 .ts-xl{font-size:clamp(88px,13vw,112px) !important}
-.t-p1{grid-column:1/7 !important}
-.t-p2{grid-column:4/9 !important}
-.t-p3{grid-column:1/9 !important}
-.t-p4{grid-column:1/5 !important}
-.t-p5{grid-column:5/9 !important;margin-top:120px !important}
-.t-p6{grid-column:2/8 !important}
+.sel{row-gap:72px}
+/* Tablette : deux colonnes égales (en 8 colonnes, la carte étroite coupait les titres sur deux lignes). */
+.sel>.t-p1,.sel>.t-p3,.sel>.t-p5{grid-column:1/5 !important}
+.sel>.t-p2,.sel>.t-p4,.sel>.t-p6{grid-column:5/9 !important}
 .t-a1{grid-column:1/4 !important}
 .t-a2{grid-column:4/9 !important}
 .t-j1{grid-column:1/5 !important}
@@ -299,6 +297,8 @@ li:hover>.idx-prev,li:has(.idx:focus-visible)>.idx-prev{opacity:1;transform:tran
 .ts-xl{font-size:clamp(56px,18vw,72px) !important}
 .idx>span:nth-child(2){grid-column:2/4 !important;font-size:26px !important}
 .clients{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sel{row-gap:64px}
+.sel-media{height:auto;aspect-ratio:4/5}
 .awards{grid-template-columns:minmax(0,1fr);row-gap:32px}
 .idx>span:nth-child(4){grid-column:4/5 !important}
 }
