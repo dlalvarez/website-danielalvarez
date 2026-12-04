@@ -55,4 +55,6 @@ const newTab = t(lang).common.newTab;
 a:focus-visible,button:focus-visible{outline:2px solid #2F4858;outline-offset:3px}
 @media (max-width:1099px){.wrap{padding-inline:40px}.g12{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:20px}.grp h2,.grp ul,.g12>*{grid-column:1/-1 !important}}
 @media (max-width:699px){.wrap{padding-inline:20px}.grp li{grid-template-columns:1fr}}
+/* Les mots espagnols (« conferencias ») sont plus longs que les français : titre réduit sur mobile. */
+@media (max-width:699px){:global(html[lang='es']) h1{font-size:56px !important}}
 </style>
