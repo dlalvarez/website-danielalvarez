@@ -12,6 +12,7 @@ import Case from '../views/Case.astro';
 import Prototype from '../views/Prototype.astro';
 import JournalIndex from '../views/JournalIndex.astro';
 import JournalArticle from '../views/JournalArticle.astro';
+import Bientot from '../views/Bientot.astro';
 import { allPages, pathParam, type PageDef, type ViewId } from '../i18n/pages';
 
 export async function getStaticPaths() {
@@ -19,7 +20,7 @@ export async function getStaticPaths() {
   return pages.map((page) => ({ params: { path: pathParam(page.urls[page.lang]) }, props: { page } }));
 }
 
-const VIEWS = { Home, Projects, Career, Awards, About, Gallery, Contact, Legal, Case, Prototype, JournalIndex, JournalArticle } as Record<ViewId, any>;
+const VIEWS = { Home, Projects, Career, Awards, About, Gallery, Contact, Legal, Case, Prototype, JournalIndex, JournalArticle, Bientot } as Record<ViewId, any>;
 const { page } = Astro.props as { page: PageDef };
 const View = VIEWS[page.view];
 ---

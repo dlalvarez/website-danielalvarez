@@ -1,7 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Visuel from '../components/Visuel.astro';
+import BientotRedirect from '../components/BientotRedirect.astro';
+import { SITE_MODE } from 'astro:env/server';
 ---
+
+{SITE_MODE === 'construction' ? <BientotRedirect /> : (
 
 <Layout urls={{ fr: '/', en: '/en', es: '/es' }} title="Page introuvable — Daniel Alvarez"
   description="Cette page n’existe pas ou a été déplacée. Retournez à l’accueil du portfolio de Daniel Alvarez, designer graphique à Montréal." noindex>
@@ -31,6 +35,7 @@ import Visuel from '../components/Visuel.astro';
 </section>
 </main>
 </Layout>
+)}
 
 <style>
 .wrap{max-width:1440px;margin:0 auto;padding-inline:80px;box-sizing:border-box}
