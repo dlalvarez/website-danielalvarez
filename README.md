@@ -29,6 +29,16 @@ Sitio web para publicar el portafolio personal de un diseñador de branding, ide
 
 Más abajo, en "Filesystem a implementar", están las carpetas previstas.
 
+## Marca y favicon
+
+Marca **provisional**: monograma «Da.» (Instrument Serif, convertido a trazos). Se sustituye cuando exista la identidad definitiva; basta con reemplazar los archivos manteniendo los nombres.
+
+- `public/`: `favicon.ico` (16/32/48), `favicon.svg`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `site.webmanifest`.
+- `public/img/`: `logo-da-positif.svg` y `logo-da-inverse.svg` (fondo transparente, web e impresión).
+- Etiquetas `<head>` en `src/layouts/Layout.astro` (plantilla única de todas las páginas, FR/EN/ES); `theme-color` `#F7F5F0`.
+- Cabeceras en `vercel.json`: `site.webmanifest` como `application/manifest+json` y caché larga (`max-age=31536000, immutable`) para los iconos. Si cambia la marca sin cambiar los nombres, la caché del navegador puede mostrar la antigua hasta un año: renombrar los archivos o quitar `immutable`.
+- Archivo fuente: `favicon-da.zip` (no versionado). Colores: tinta `#161616`, papel `#F7F5F0`, acento `#2F4858`, acento sobre tinta `#8FB3C6`.
+
 ## 🧞 Commands
 
 All commands are run from the root of the project, from a terminal:
