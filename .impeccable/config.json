@@ -21,6 +21,33 @@
         "value": "instrument serif",
         "createdAt": "2026-12-04T11:08:18.819Z",
         "reason": "Site-wide display typeface set in Layout.astro before SPEC 04; SPEC 04 reuses it and excludes redesign. Not a user confirmation."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "coming-soon/site/index.html"
+        ],
+        "createdAt": "2026-12-05T00:18:34.049Z",
+        "reason": "user's task brief specifies --color-paper #F7F5F0 and theme-color #F7F5F0; design-system token from Fondations.dc.html"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "coming-soon/site/en/index.html"
+        ],
+        "createdAt": "2026-12-05T00:18:34.062Z",
+        "reason": "user's task brief specifies --color-paper #F7F5F0 and theme-color #F7F5F0; design-system token from Fondations.dc.html"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "coming-soon/site/es/index.html"
+        ],
+        "createdAt": "2026-12-05T00:18:34.075Z",
+        "reason": "user's task brief specifies --color-paper #F7F5F0 and theme-color #F7F5F0; design-system token from Fondations.dc.html"
       }
     ]
   }
