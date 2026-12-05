@@ -195,7 +195,7 @@ const j3 = teaser('paper-and-screen');
 <p style="grid-column:1/6;margin:0;font-size:19px;line-height:1.6">{d.cta.text}</p>
 <div style="grid-column:7/13;display:flex;align-items:center;gap:32px;flex-wrap:wrap;justify-self:end;align-self:end">
 <a href={localizedPath('contact', lang)} class="btn btn-primary">{d.cta.button} <span aria-hidden="true">→</span></a>
-<a href="mailto:hola@danielalvarez.ca" class="ul" style="font-size:17px;line-height:1.4;color:var(--color-ink)">hola@danielalvarez.ca</a>
+<a href={`mailto:${SITE.email}`} class="ul" style="font-size:17px;line-height:1.4;color:var(--color-ink)">{SITE.email}</a>
 </div>
 </div>
 </div>
