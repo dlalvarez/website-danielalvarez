@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { CONTACT_LIMITS } from '../../config/contact';
 import { allowRequest } from '../../utils/rate-limit';
+import { mailConfigured, sendMail } from '../../utils/resend';
 import { fr } from '../../i18n/ui/fr';
 import { validateContact, type ContactPayload } from '../../utils/contact-validation';
 
@@ -63,8 +64,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress || 'unknown';
   if (!allowRequest(ip, CONTACT_LIMITS.perIpPerHour)) return json({ ok: false, error: 'rate_limited' }, 429);
 
-  const { RESEND_API_KEY, CONTACT_FROM, CONTACT_TO, RESEND_API_URL } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_FROM || !CONTACT_TO) return json({ ok: false, error: 'unavailable' }, 500);
+  if (!mailConfigured()) return json({ ok: false, error: 'unavailable' }, 500);
 
   // Le courriel reçu par Daniel est toujours en français ; le client envoie des identifiants.
   const label = (group: 'type' | 'budget' | 'delay', id?: string) => (id ? (fr.options[group] as Record<string, string>)[id] : '') || '—';
@@ -80,21 +80,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     p.message.trim(),
   ].join('\n');
 
-  try {
-    const res = await fetch(RESEND_API_URL || 'https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: CONTACT_FROM,
-        to: [CONTACT_TO],
-        reply_to: oneLine(p.mail),
-        subject: `Nouveau message — ${p.type ? label('type', p.type) : 'Autre'} — ${oneLine(p.nom) || 'Anonyme'}`,
-        text,
-      }),
-    });
-    if (!res.ok) return json({ ok: false, error: 'unavailable' }, 502);
-  } catch {
-    return json({ ok: false, error: 'unavailable' }, 502);
-  }
+  const sent = await sendMail({
+    replyTo: oneLine(p.mail),
+    subject: `Nouveau message — ${p.type ? label('type', p.type) : 'Autre'} — ${oneLine(p.nom) || 'Anonyme'}`,
+    text,
+  });
+  if (sent !== 'sent') return json({ ok: false, error: 'unavailable' }, sent === 'unconfigured' ? 500 : 502);
   return json({ ok: true });
 };

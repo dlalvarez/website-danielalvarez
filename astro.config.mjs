@@ -64,6 +64,11 @@ export default defineConfig({
   env: {
     schema: {
       SITE_MODE: envField.enum({ context: 'server', access: 'public', values: ['construction', 'maintenance', 'production'], default: 'production' }),
+      // Formulaires (src/utils/resend.ts) : lus à l'exécution, jamais inclus dans le build. Absents → les endpoints répondent 500 `unavailable`.
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CONTACT_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CONTACT_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
+      RESEND_API_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
   integrations: [

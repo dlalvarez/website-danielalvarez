@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE_MODE } from 'astro:env/server';
 import { allowRequest } from '../../utils/rate-limit';
+import { mailConfigured, sendMail } from '../../utils/resend';
 
 // « Me prévenir » de la page d'attente (modes construction et maintenance, docs/mode-construction.md) : envoie à Daniel, via Resend,
 // le courriel laissé par le visiteur. Mêmes variables que /api/contact : RESEND_API_KEY, CONTACT_FROM, CONTACT_TO.
@@ -51,38 +52,27 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress || 'unknown';
   if (!allowRequest(`bientot:${ip}`, PER_IP_PER_HOUR)) return json({ ok: false, error: 'rate_limited' }, 429);
 
-  const { RESEND_API_KEY, CONTACT_FROM, CONTACT_TO, RESEND_API_URL } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_FROM || !CONTACT_TO) return json({ ok: false, error: 'unavailable' }, 500);
+  if (!mailConfigured()) return json({ ok: false, error: 'unavailable' }, 500);
 
   const date = new Intl.DateTimeFormat('fr-CA', { timeZone: 'America/Toronto', dateStyle: 'long', timeStyle: 'short' }).format(new Date());
-  try {
-    const res = await fetch(RESEND_API_URL || 'https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: CONTACT_FROM,
-        to: [CONTACT_TO],
-        reply_to: email,
-        // Le courriel reçu par Daniel est toujours en français, comme pour /api/contact.
-        subject: maintenance
-          ? `Maintenance — ${email} veut être prévenu du retour du site`
-          : `Bientôt — ${email} veut être prévenu à l’ouverture`,
-        text: [
-          maintenance ? 'Nouvelle inscription sur la page de maintenance (prévenir au retour du site).' : 'Nouvelle inscription sur la page d’attente (prévenir à l’ouverture).',
-          '',
-          `Courriel : ${email}`,
-          `Langue : ${lang}`,
-          `Mode : ${SITE_MODE}`,
-          `Date : ${date} (Montréal)`,
-          '',
-          'Répondre à ce message écrit directement à cette personne.',
-        ].join('\n'),
-      }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) return json({ ok: false, error: 'send_failed' }, 502);
-  } catch {
-    return json({ ok: false, error: 'send_failed' }, 502);
-  }
+  const sent = await sendMail({
+    replyTo: email,
+    // Le courriel reçu par Daniel est toujours en français, comme pour /api/contact.
+    subject: maintenance
+      ? `Maintenance — ${email} veut être prévenu du retour du site`
+      : `Bientôt — ${email} veut être prévenu à l’ouverture`,
+    text: [
+      maintenance ? 'Nouvelle inscription sur la page de maintenance (prévenir au retour du site).' : 'Nouvelle inscription sur la page d’attente (prévenir à l’ouverture).',
+      '',
+      `Courriel : ${email}`,
+      `Langue : ${lang}`,
+      `Mode : ${SITE_MODE}`,
+      `Date : ${date} (Montréal)`,
+      '',
+      'Répondre à ce message écrit directement à cette personne.',
+    ].join('\n'),
+  });
+  if (sent === 'unconfigured') return json({ ok: false, error: 'unavailable' }, 500);
+  if (sent === 'failed') return json({ ok: false, error: 'send_failed' }, 502);
   return done();
 };
