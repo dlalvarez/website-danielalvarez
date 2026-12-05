@@ -31,10 +31,10 @@ export async function allPages(): Promise<PageDef[]> {
   };
   const forLangs = (fn: (lang: LocaleCode) => void) => LOCALES.forEach(fn);
 
-  // Mode construction (SITE_MODE, docs/mode-construction.md) : seule la page d'attente existe, à l'accueil de
-  // chaque langue. Toute autre URL tombe sur 404.astro, qui renvoie vers la page d'attente de sa langue.
-  if (SITE_MODE === 'construction') {
-    forLangs((lang) => add(lang, 'Bientot', alternates('home')));
+  // Modes construction et maintenance (SITE_MODE, docs/mode-construction.md) : seule la page d'attente existe, à
+  // l'accueil de chaque langue. Toute autre URL tombe sur 404.astro, qui renvoie vers la page d'attente de sa langue.
+  if (SITE_MODE !== 'production') {
+    forLangs((lang) => add(lang, 'Bientot', alternates('home'), { mode: SITE_MODE }));
     return pages;
   }
 

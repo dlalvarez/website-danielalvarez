@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { SITE_MODE } from 'astro:env/server';
 import { allowRequest } from '../../utils/rate-limit';
 
-// « Me prévenir » de la page d'attente (mode construction, docs/mode-construction.md) : envoie à Daniel, via Resend,
+// « Me prévenir » de la page d'attente (modes construction et maintenance, docs/mode-construction.md) : envoie à Daniel, via Resend,
 // le courriel laissé par le visiteur. Mêmes variables que /api/contact : RESEND_API_KEY, CONTACT_FROM, CONTACT_TO.
 export const prerender = false;
 
@@ -15,7 +15,8 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
-  if (SITE_MODE !== 'construction') return new Response(null, { status: 404 });
+  if (SITE_MODE === 'production') return new Response(null, { status: 404 });
+  const maintenance = SITE_MODE === 'maintenance';
   const native = (request.headers.get('content-type') || '').startsWith('application/x-www-form-urlencoded');
 
   // Origin, s'il est présent, doit correspondre à l'hôte de la requête.
@@ -63,12 +64,15 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         to: [CONTACT_TO],
         reply_to: email,
         // Le courriel reçu par Daniel est toujours en français, comme pour /api/contact.
-        subject: `Bientôt — ${email} veut être prévenu à l’ouverture`,
+        subject: maintenance
+          ? `Maintenance — ${email} veut être prévenu du retour du site`
+          : `Bientôt — ${email} veut être prévenu à l’ouverture`,
         text: [
-          'Nouvelle inscription sur la page d’attente.',
+          maintenance ? 'Nouvelle inscription sur la page de maintenance (prévenir au retour du site).' : 'Nouvelle inscription sur la page d’attente (prévenir à l’ouverture).',
           '',
           `Courriel : ${email}`,
           `Langue : ${lang}`,
+          `Mode : ${SITE_MODE}`,
           `Date : ${date} (Montréal)`,
           '',
           'Répondre à ce message écrit directement à cette personne.',

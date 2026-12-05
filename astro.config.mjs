@@ -13,10 +13,11 @@ import { fileURLToPath } from 'node:url';
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 const { SITE_URL } = env;
 
-// Interrupteur du site (voir docs/mode-construction.md) : `construction` → page d'attente « Bientôt » sur
-// toutes les URL ; `production` (par défaut) → site complet. Lu au build : sur Vercel, changer la variable puis Redeploy.
+// Interrupteur du site (voir docs/mode-construction.md) : `construction` → page d'attente « Bientôt » ;
+// `maintenance` → même page, textes de maintenance ; `production` (par défaut) → site complet. Lu au build : sur Vercel, changer la variable puis Redeploy.
 const SITE_MODE = process.env.SITE_MODE || env.SITE_MODE || 'production';
-const construction = SITE_MODE === 'construction';
+// construction et maintenance : seule la page d'attente existe (accueil de chaque langue).
+const waiting = SITE_MODE !== 'production';
 
 /**
  * Ajoute au sitemap les alternatives de langue (xhtml:link) en lisant les <link rel="alternate" hreflang>
@@ -62,13 +63,13 @@ export default defineConfig({
   adapter: process.env.VERCEL ? vercel() : node({ mode: 'standalone' }),
   env: {
     schema: {
-      SITE_MODE: envField.enum({ context: 'server', access: 'public', values: ['construction', 'production'], default: 'production' }),
+      SITE_MODE: envField.enum({ context: 'server', access: 'public', values: ['construction', 'maintenance', 'production'], default: 'production' }),
     },
   },
   integrations: [
     sitemap({
       // La 404 est déjà exclue par Astro ; on écarte aussi la galerie, les prototypes et les pages 2..N du Journal (noindex).
-      filter: (page) => (construction ? /^https?:\/\/[^/]+\/(en\/?|es\/?)?$/.test(page) : true) && !/\/(galerie|gallery|galeria)\/?$/.test(page) && !/\/(prototype|prototipo)\/?$/.test(page) && !/\/(journal|diario)\/(page|pagina)\/\d+\/?$/.test(page),
+      filter: (page) => (waiting ? /^https?:\/\/[^/]+\/(en\/?|es\/?)?$/.test(page) : true) && !/\/(galerie|gallery|galeria)\/?$/.test(page) && !/\/(prototype|prototipo)\/?$/.test(page) && !/\/(journal|diario)\/(page|pagina)\/\d+\/?$/.test(page),
     }),
     sitemapAlternates(),
   ],

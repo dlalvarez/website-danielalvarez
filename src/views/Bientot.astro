@@ -1,5 +1,6 @@
 ---
-// Page d'attente « Bientôt » (mode construction, docs/mode-construction.md).
+// Page d'attente « Bientôt » (modes construction et maintenance, docs/mode-construction.md).
+// Même mise en page dans les deux modes ; seuls les textes changent (clés `bientot` / `maintenance` des dictionnaires).
 // Traduction du tableau Claude Design project/Bientot.dc.html : valeurs, textes et mouvements identiques.
 import Layout from '../layouts/Layout.astro';
 import { t, LOCALES } from '../i18n/utils';
@@ -10,17 +11,24 @@ import type { LocaleCode } from '../types';
 interface Props {
   lang: LocaleCode;
   urls: Record<LocaleCode, string>;
+  mode?: 'construction' | 'maintenance';
 }
-const { lang, urls } = Astro.props;
-const b = t(lang).bientot;
-// Mesures des guides relevées dans un navigateur avec la vraie police ; le script les recalcule après chargement.
-const g = (metrics as Record<LocaleCode, Record<string, string>>)[lang];
+const { lang, urls, mode = 'construction' } = Astro.props;
+const b = mode === 'maintenance' ? t(lang).maintenance : t(lang).bientot;
+// Mesures des guides relevées dans un navigateur avec la vraie police, par mot ; le script les recalcule après chargement.
+const g = (metrics as Record<string, Record<string, string>>)[b.mot];
+if (!g) throw new Error(`Bientot.astro : mesures manquantes pour « ${b.mot} » dans src/config/bientot-metrics.json`);
 const ar = (Number(g.W) / Number(g.H)).toFixed(4);
+// Avancement : étapes terminées (2) sur le total ; 3 / 5 et 60 % comme dans le tableau.
+const done = b.etapes.filter(([, , n]) => n === 2).length;
+const progress = `${Math.round((done / b.etapes.length) * 100)}%`;
+// Image de partage : celle du tableau en construction, celle du site en maintenance.
+const image = mode === 'maintenance' ? SITE.ogImage : `/bientot/og-${lang}.png`;
 // Pied de page : courriel et réseaux de la configuration du site (le tableau montre Instagram et LinkedIn).
 const social = SITE.social.filter((s) => s.label === 'Instagram' || s.label === 'LinkedIn');
 ---
 
-<Layout lang={lang} urls={urls} title={b.title} description={b.description} image={`/bientot/og-${lang}.png`} bare>
+<Layout lang={lang} urls={urls} title={b.title} description={b.description} image={image} bare>
 <div class="root">
   <svg class="crop crop-tl" aria-hidden="true" viewBox="0 0 20 20"><path d="M0 8 H8 V0"></path></svg>
   <svg class="crop crop-tr" aria-hidden="true" viewBox="0 0 20 20"><path d="M20 8 H12 V0"></path></svg>
@@ -69,8 +77,8 @@ const social = SITE.social.filter((s) => s.label === 'Instagram' || s.label === 
       </div>
 
       <section class="progress fade d110" aria-labelledby="av">
-        <h2 id="av" class="lbl"><span>{b.avancement}</span><span class="count">3 / 5</span></h2>
-        <div class="bar" aria-hidden="true"><span class="gl d130"></span></div>
+        <h2 id="av" class="lbl"><span>{b.avancement}</span><span class="count">{done} / {b.etapes.length}</span></h2>
+        <div class="bar" aria-hidden="true"><span class="gl d130" style={`width:${progress}`}></span></div>
         <ul class="etapes">
           {b.etapes.map(([nom, statut, n]) => <li class={`st-${n}`}><span>{nom}</span><span class="e-st">{statut}<span class="e-sq" aria-hidden="true"></span></span></li>)}
         </ul>
@@ -187,7 +195,7 @@ const social = SITE.social.filter((s) => s.label === 'Instagram' || s.label === 
   .progress h2 { display: flex; justify-content: space-between; }
   .progress h2 .count { color: var(--color-ink); }
   .bar { height: 1px; background: var(--color-line); position: relative; }
-  .bar span { position: absolute; left: 0; top: -1px; height: 3px; width: 60%; background: var(--color-accent); }
+  .bar span { position: absolute; left: 0; top: -1px; height: 3px; background: var(--color-accent); }
   .etapes { list-style: none; margin: 4px 0 0; padding: 0; font-size: 15px; }
   .etapes li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--color-line); }
   .e-st { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-ink); }
