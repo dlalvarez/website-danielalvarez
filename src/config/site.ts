@@ -2,7 +2,7 @@ import type { LocaleCode } from '../types';
 
 export const SITE = {
   name: 'Daniel Alvarez',
-  email: 'hola@danielalvarez.ca',
+  email: 'design@danielalvarez.ca',
   timezone: 'America/Toronto',
   year: 2026,
   social: [
@@ -12,7 +12,7 @@ export const SITE = {
     { label: 'Behance', href: 'https://www.behance.net/danielalvarez' },
   ],
   ogImage: '/og-default.png',
-  cv: { href: '/cv-daniel-alvarez.pdf', sizeKb: 2 }, // tamaño real del archivo (2202 bytes)
+  cv: { href: '/cv-daniel-alvarez.pdf', sizeKb: 2 }, // tamaño real del archivo (2204 bytes)
 } as const;
 
 export const LOCALES: LocaleCode[] = ['fr', 'en', 'es'];
