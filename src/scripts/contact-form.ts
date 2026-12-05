@@ -131,6 +131,8 @@ export function initContactForm() {
 
   async function submit() {
     sendError.hidden = true;
+    // Lire avant setBusy : FormData ignore les <select> désactivés (type, budget, délai arriveraient vides).
+    const payload = readPayload();
     setBusy(true);
     if (!ENDPOINT) {
       // Mode démo : aucun envoi réseau.
@@ -141,7 +143,7 @@ export function initContactForm() {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(readPayload()),
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => null);
       if (res.ok && data?.ok === true) {
