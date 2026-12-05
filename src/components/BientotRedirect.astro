@@ -1,0 +1,13 @@
+---
+// Mode construction : la 404 renvoie vers la page d'attente de la langue de l'URL (/en/… → /en, /es/… → /es, reste → /).
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout urls={{ fr: '/', en: '/en', es: '/es' }} title="Page introuvable — Daniel Alvarez"
+  description="Cette page n’existe pas ou a été déplacée. Retournez à l’accueil du portfolio de Daniel Alvarez, designer graphique à Montréal." noindex bare>
+  <script is:inline>
+    var p = location.pathname;
+    location.replace(/^\/en(\/|$)/.test(p) ? '/en' : /^\/es(\/|$)/.test(p) ? '/es' : '/');
+  </script>
+  <p style="padding:32px"><a href="/">Daniel Alvarez</a></p>
+</Layout>

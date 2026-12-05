@@ -4,11 +4,12 @@ import { JOURNAL_CATEGORIES, JOURNAL_CATEGORY_IDS, JOURNAL_PAGE_SIZE } from '../
 import { entryLang, entrySlug, getAllJournalEntries } from '../utils/journal';
 import { alternates, journalCategoryPath, journalPagePath, localizedPath, prototypePath, DEFAULT_LOCALE, LOCALES } from './utils';
 import type { RouteId } from './routes';
+import { SITE_MODE } from 'astro:env/server';
 
 
 export type ViewId =
   | 'Home' | 'Projects' | 'Career' | 'Awards' | 'About' | 'Gallery' | 'Contact' | 'Legal'
-  | 'Case' | 'Prototype' | 'JournalIndex' | 'JournalArticle';
+  | 'Case' | 'Prototype' | 'JournalIndex' | 'JournalArticle' | 'Bientot';
 
 export interface PageDef {
   lang: LocaleCode;
@@ -29,6 +30,13 @@ export async function allPages(): Promise<PageDef[]> {
     pages.push({ lang, view, urls, props });
   };
   const forLangs = (fn: (lang: LocaleCode) => void) => LOCALES.forEach(fn);
+
+  // Mode construction (SITE_MODE, docs/mode-construction.md) : seule la page d'attente existe, à l'accueil de
+  // chaque langue. Toute autre URL tombe sur 404.astro, qui renvoie vers la page d'attente de sa langue.
+  if (SITE_MODE === 'construction') {
+    forLangs((lang) => add(lang, 'Bientot', alternates('home')));
+    return pages;
+  }
 
   // Pages simples (journal : index, page 1)
   for (const id of Object.keys(VIEW_OF_ROUTE) as RouteId[]) {

@@ -1,9 +1,0 @@
-html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-.og{position:relative;width:1200px;height:630px;padding:44px 64px;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-text);display:flex;flex-direction:column;justify-content:space-between}
-.og .top{flex-wrap:nowrap}
-.og .wordmark{font-size:30px}
-.og .mot-box{width:min(100%,calc(330px * var(--ar,2.45)))}
-.og .titre{font-size:34px;max-width:none}
-.og .glab{font-size:12px}
-.og .l-note{font-size:13px}
-*,*::before,*::after{animation:none !important}

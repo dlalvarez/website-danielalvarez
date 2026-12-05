@@ -1,15 +1,22 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 import { loadEnv } from 'vite';
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // URL publique du site (canoniques, Open Graph, sitemap). À définir au déploiement.
-const { SITE_URL } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+const { SITE_URL } = env;
+
+// Interrupteur du site (voir docs/mode-construction.md) : `construction` → page d'attente « Bientôt » sur
+// toutes les URL ; `production` (par défaut) → site complet. Lu au build : sur Vercel, changer la variable puis Redeploy.
+const SITE_MODE = process.env.SITE_MODE || env.SITE_MODE || 'production';
+const construction = SITE_MODE === 'construction';
 
 /**
  * Ajoute au sitemap les alternatives de langue (xhtml:link) en lisant les <link rel="alternate" hreflang>
@@ -50,12 +57,18 @@ const sitemapAlternates = () => ({
 // https://astro.build/config
 export default defineConfig({
   site: process.env.SITE_URL || SITE_URL || 'http://localhost:4321',
-  // Site prérendu ; seule la route /api/contact s'exécute à la demande (serveur Node).
-  adapter: node({ mode: 'standalone' }),
+  // Site prérendu ; seules les routes /api/* s'exécutent à la demande.
+  // Sur Vercel (variable VERCEL définie pendant le build) : fonctions Vercel ; ailleurs : serveur Node.
+  adapter: process.env.VERCEL ? vercel() : node({ mode: 'standalone' }),
+  env: {
+    schema: {
+      SITE_MODE: envField.enum({ context: 'server', access: 'public', values: ['construction', 'production'], default: 'production' }),
+    },
+  },
   integrations: [
     sitemap({
       // La 404 est déjà exclue par Astro ; on écarte aussi la galerie, les prototypes et les pages 2..N du Journal (noindex).
-      filter: (page) => !/\/(galerie|gallery|galeria)\/?$/.test(page) && !/\/(prototype|prototipo)\/?$/.test(page) && !/\/(journal|diario)\/(page|pagina)\/\d+\/?$/.test(page),
+      filter: (page) => (construction ? /^https?:\/\/[^/]+\/(en\/?|es\/?)?$/.test(page) : true) && !/\/(galerie|gallery|galeria)\/?$/.test(page) && !/\/(prototype|prototipo)\/?$/.test(page) && !/\/(journal|diario)\/(page|pagina)\/\d+\/?$/.test(page),
     }),
     sitemapAlternates(),
   ],

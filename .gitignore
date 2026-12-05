@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Playwright MCP captures
 .playwright-mcp/
+
+# Vercel (Build Output API generada por scripts/vercel-build.mjs)
+.vercel/

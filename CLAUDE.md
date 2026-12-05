@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Portfolio website built on the Astro "basics" starter (Astro 7, Node >=22.23.4, strict TypeScript via `astro/tsconfigs/strict`). Trilingual (FR default, EN, ES). No tests, linter, or formatter configured. Integrations: `@astrojs/sitemap`; adapter `@astrojs/node` (`standalone`).
+Portfolio website built on the Astro "basics" starter (Astro 7, Node >=22.23.4, strict TypeScript via `astro/tsconfigs/strict`). Trilingual (FR default, EN, ES). No tests, linter, or formatter configured. Integrations: `@astrojs/sitemap`; adapter `@astrojs/vercel` when `VERCEL` is set (Vercel builds, hosting for now), otherwise `@astrojs/node` (`standalone`).
 
 ## Commands
 
@@ -13,6 +13,7 @@ Portfolio website built on the Astro "basics" starter (Astro 7, Node >=22.23.4, 
 - `npm run preview` — serve the built site
 - Build output is `dist/client` (static, what the check scripts read) and `dist/server`. Production: `HOST=0.0.0.0 PORT=4321 node dist/server/entry.mjs`.
 - `docker compose up --build` — container on `localhost:4321` (see `docs/deploy-synology.md`)
+- `SITE_MODE` (`astro:env`, read at build): `construction` → `allPages()` builds only the `Bientot` view (`src/views/Bientot.astro`) at `/`, `/en`, `/es`; `404.astro` redirects any other URL to the page of its language; `POST /api/bientot` emails the visitor's address to `CONTACT_TO` via Resend. `production` (default) → full site. Vercel: change the env var, then Redeploy. Local: `SITE_MODE=construction` in `.env`, restart dev. See `docs/mode-construction.md`.
 - `npm run check:i18n` — source-level trilingual consistency: same case block ids/types, same article `translationKey`/headings, same dictionary keys, `REVIEW` marks, entries in `docs/i18n-review.md`, no `non traduit` leftovers
 - `npm run check:links` — after `npm run build`, fail on `href="#"`, internal links with no file in `dist/`, and `#id` anchors missing on the same page
 - `npm run check` — `astro check` type check (must stay at 0 errors)
@@ -59,7 +60,7 @@ Articles are a content collection, not pages: never add a per-article `.astro` p
 
 ### Contact form (SPEC 06)
 
-- `output` stays `'static'`; only `src/pages/api/contact.ts` (`prerender = false`, POST) runs on demand under the Node adapter. Never add other on-demand routes without a reason.
+- `output` stays `'static'`; only `src/pages/api/contact.ts` and `src/pages/api/bientot.ts` (`prerender = false`, POST) run on demand (Vercel Functions on Vercel, Node server elsewhere). Never add other on-demand routes without a reason.
 - Shared validation: `src/utils/contact-validation.ts` (client + server), options and limits in `src/config/contact.ts`. The endpoint checks `Origin` vs `Host` (403), body size (413), honeypot `website` and `elapsedMs` (silent 200), per-IP limit via `src/utils/rate-limit.ts` (429, first `X-Forwarded-For` address), then sends through Resend with `fetch`. Env vars are read from `process.env` at runtime (`RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`, optional `RESEND_API_URL` for a local mock). Missing vars → 500 `unavailable`, never says which.
 - Client `src/scripts/contact-form.ts` reads `PUBLIC_CONTACT_ENDPOINT` at build time. Unset → demo mode (simulated success + "Mode démo" notice, no network). The Dockerfile defaults it to `/api/contact`.
 - Test the endpoint with a mock Resend server (`RESEND_API_URL=http://localhost:PORT/...`); never use a real key in versioned files.
